@@ -1,0 +1,314 @@
+/*
+ * Carousel styling for the replicated campaign landing pages.
+ *
+ * The original drove these with Slick and Swiper, which meant jQuery plus two
+ * more stylesheets. The components here are React (ClassicCarousel.tsx), so
+ * this file replaces only the layout those libraries contributed — slide
+ * widths, the track transform, arrows and dots. Everything *inside* a slide is
+ * still styled by the ported theme rules in classic.css.
+ *
+ * The per-slide values are the original's: `.swiper-slide` widths, the 1.7x
+ * scale on the active testimonial, the 0.5 opacity on its neighbours. They are
+ * reproduced here against `.is-active` instead of `.swiper-slide-active`.
+ */
+
+/* The arrows are absolutely positioned against this. The one exception is the
+   testimonial rail, where the original anchors them to the whole section — see
+   the override further down. */
+.lp-classic .cl-wrap { position: relative; }
+
+/* ---------- track carousel (was Slick: a strip of N equal slides) ---------- */
+
+/*
+ * Slick's geometry, reproduced: the viewport is widened by one gutter on each
+ * side with negative margins, each slide carries `margin: 0 <gutter>`, and the
+ * slide pitch is the *widened* width divided by the visible count. That is what
+ * makes the outermost cards sit flush with the section rail while the ones
+ * between them are still gutter-separated — a plain `gap` would inset the first
+ * and last card instead, which is the tell of a rebuilt Slick carousel.
+ */
+.lp-classic .cl-track-viewport {
+  overflow: hidden;
+  /* Slick's negative `.slick-list` margin. Independent of the slide margins
+     below, and NOT overridden at any breakpoint on the original. */
+  margin: 0 calc(-1 * var(--list-gutter));
+}
+
+.lp-classic .cl-track {
+  display: flex;
+  /* --visible is set per variant below and read back by the component to clamp
+     the last index; the transform itself stays in CSS so resizing between
+     breakpoints re-lays-out without a re-render. */
+  transform: translate3d(calc(var(--i, 0) * -100% / var(--visible)), 0, 0);
+  transition: transform 0.5s cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.lp-classic .cl-track > * {
+  flex: 0 0 calc(100% / var(--visible));
+  max-width: calc(100% / var(--visible));
+  /* `.slick-slide`'s own margins. Symmetric on desktop; below 767px the theme
+     drops the left one and widens the right, so they are separate vars. */
+  padding-left: var(--slide-ml);
+  padding-right: var(--slide-mr);
+}
+
+/* Slide counts and gutters per slider, mirroring each `responsive` config and
+   the theme's `.slick-list` / `.slick-slide` margins. */
+.lp-classic .cl-steps,
+.lp-classic .cl-cards {
+  --list-gutter: 0.52083vw;
+  --slide-ml: 0.52083vw;
+  --slide-mr: 0.52083vw;
+}
+.lp-classic .cl-doctors {
+  --list-gutter: 0.72083vw;
+  --slide-ml: 0.72083vw;
+  --slide-mr: 0.72083vw;
+}
+.lp-classic .cl-steps   { --visible: 5; }
+.lp-classic .cl-cards   { --visible: 4; }
+.lp-classic .cl-doctors { --visible: 3; }
+
+/* The steps rail is pushed down so a hovered card's shadow has room; on mobile
+   the theme also opens a large gap below it (`.slick-track` padding). */
+.lp-classic .cl-steps .cl-track { padding-top: 2.525vw; }
+
+@media only screen and (max-width: 767px) {
+  .lp-classic .cl-steps .cl-track { padding-top: 35px; padding-bottom: 25.125vw; }
+}
+
+@media only screen and (max-width: 1025px) {
+  .lp-classic .cl-steps   { --visible: 3; }
+  .lp-classic .cl-doctors { --visible: 3; }
+  .lp-classic .cl-cards   { --visible: 3; }
+}
+@media only screen and (max-width: 991px) {
+  .lp-classic .cl-steps   { --visible: 2; }
+  .lp-classic .cl-doctors { --visible: 2; }
+  .lp-classic .cl-cards   { --visible: 2; }
+}
+@media only screen and (max-width: 767px) {
+  .lp-classic .cl-steps   { --slide-ml: 0; --slide-mr: 34px; }
+  .lp-classic .cl-doctors { --slide-ml: 0; --slide-mr: 7.72083vw; }
+  .lp-classic .cl-cards   { --slide-ml: 2.52083vw; --slide-mr: 2.52083vw; }
+}
+@media only screen and (max-width: 480px) {
+  .lp-classic .cl-steps   { --visible: 1.5; }
+  .lp-classic .cl-doctors { --visible: 1.1; }
+  .lp-classic .cl-cards   { --visible: 1.1; }
+}
+
+/* Slick's dots, used only by the conditions slider. Absolutely positioned below
+   the rail (`bottom: -75px` on the original) so they add no height to the
+   section — which is why the slider box measures the same with or without them. */
+.lp-classic .cl-cards { margin-bottom: 30px; }
+.lp-classic .cl-dots {
+  position: absolute;
+  bottom: -75px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.lp-classic .cl-dots button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 100%;
+  background: #d9d9d9;
+  transition: background 0.3s ease;
+}
+.lp-classic .cl-dots button[aria-current="true"] { background: var(--theme-common-btn); }
+
+/* The doctors rail only gets dots below 480px, and sits them closer. */
+.lp-classic .cl-doctors .cl-dots { display: none; }
+@media only screen and (max-width: 480px) {
+  .lp-classic .cl-doctors { margin-bottom: 80px; }
+  .lp-classic .cl-doctors .cl-dots { display: flex; bottom: -45px; }
+  .lp-classic .cl-doctors .cl-dots button { width: 12px; height: 12px; }
+}
+
+/* ---------- centered carousel (was Swiper: loop + centred active slide) ---------- */
+
+.lp-classic .cl-centered-viewport { overflow: hidden; width: 100%; }
+
+.lp-classic .cl-centered {
+  display: flex;
+  align-items: center;
+  /* Offset is measured in JS (slides are not all the same width — the active
+     award slide is wider than its neighbours), so it arrives as a px var. */
+  transform: translate3d(var(--offset, 0px), 0, 0);
+  transition: transform 0.5s cubic-bezier(0.65, 0.05, 0.36, 1);
+  /* The original's `.swiper-wrapper` padding. It is not decoration: the active
+     testimonial is scaled 1.7x, and this is the room it grows into. */
+  padding: 4.323vw 0 6.25vw;
+}
+
+@media only screen and (max-width: 991px) {
+  .lp-classic .cl-centered { padding: 6.323vw 0 9.25vw; }
+}
+@media only screen and (max-width: 767px) {
+  .lp-classic .award_section_main .cl-centered { padding: 10.323vw 0 25.25vw; }
+}
+.lp-classic .cl-centered > * { flex: 0 0 auto; }
+
+/* ---------- arrows ---------- */
+
+.lp-classic .cl-arrow {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-classic .cl-arrow:disabled { opacity: 0.25; cursor: default; }
+
+/* Swiper's, on the two centred carousels: a black disc. The original draws the
+   glyph with an icon font on `:after`; an inline SVG replaces it. */
+.lp-classic .patient_testmonial .cl-arrow,
+.lp-classic .award_section_main .cl-arrow {
+  width: 2.604vw;
+  height: 2.604vw;
+  color: #fff;
+  background: #000;
+  border-radius: 50%;
+}
+.lp-classic .patient_testmonial .cl-arrow svg,
+.lp-classic .award_section_main .cl-arrow svg { width: 1.042vw; height: 1.042vw; }
+
+@media only screen and (max-width: 767px) {
+  .lp-classic .patient_testmonial .cl-arrow,
+  .lp-classic .award_section_main .cl-arrow { width: 30px; height: 30px; }
+  .lp-classic .patient_testmonial .cl-arrow svg,
+  .lp-classic .award_section_main .cl-arrow svg { width: 14px; height: 14px; }
+}
+
+/* Slick's, on the three track carousels. All three configs set `arrows: false`
+   and turn them on only at the 1025px breakpoint, so they are hidden above it —
+   the component always renders them and CSS decides, rather than the component
+   branching on viewport width. */
+.lp-classic .cl-arrow-track {
+  display: none;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: #fff;
+  background: transparent;
+}
+.lp-classic .cl-arrow-track svg { width: 20px; height: 20px; }
+.lp-classic .cl-arrow-track.cl-arrow-prev { left: -25px; }
+.lp-classic .cl-arrow-track.cl-arrow-next { right: -25px; }
+
+@media only screen and (max-width: 1025px) {
+  .lp-classic .cl-arrow-track { display: flex; }
+}
+
+/* Below 767px the steps rail swaps them for black discs beneath the cards. */
+@media only screen and (max-width: 767px) {
+  .lp-classic .cl-steps .cl-arrow-track {
+    top: auto;
+    bottom: 0;
+    z-index: 9;
+    width: 40px;
+    height: 40px;
+    transform: none;
+    background: #000;
+    border-radius: 50%;
+  }
+  .lp-classic .cl-steps .cl-arrow-track svg { width: 15px; height: 15px; }
+  .lp-classic .cl-steps .cl-arrow-track.cl-arrow-prev { left: 35%; }
+  .lp-classic .cl-steps .cl-arrow-track.cl-arrow-next { right: 35%; }
+}
+
+/* Testimonials: three across, the middle one scaled up and its neighbours
+   dimmed. The 1.7x scale is why the rail carries so much vertical padding.
+
+   The card chrome comes from the theme's `.swiper-slide .video_main` rule,
+   restated against `.cl-slide` — the generator drops anything selected through
+   a Swiper class. */
+.lp-classic .patient_testmonial .cl-slide .video_main {
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(165, 165, 165, 0.23);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 30px 0 rgba(1, 62, 125, 0.1);
+  transition: all 0.3s ease;
+}
+.lp-classic .patient_testmonial .cl-slide { width: calc(100% / 3); opacity: 0.5; }
+.lp-classic .patient_testmonial .cl-slide.is-active { opacity: 1; z-index: 2; }
+.lp-classic .patient_testmonial .cl-slide.is-active .video_main { transform: scale(1.7); }
+.lp-classic .patient_testmonial .cl-slide.is-active .video_cnt { padding: 1.29vw 1vw; }
+/* On the original these arrows sit outside the Swiper container, so their 30%
+   and 10% offsets resolve against the section, not the rail — which puts them
+   further out and a little higher than the rail alone would. */
+.lp-classic .patient_testmonial .cl-wrap { position: static; }
+.lp-classic .patient_testmonial .cl-arrow { bottom: 30%; }
+.lp-classic .patient_testmonial .cl-arrow-prev { left: 10%; }
+.lp-classic .patient_testmonial .cl-arrow-next { right: 10%; }
+
+@media only screen and (max-width: 1199px) {
+  .lp-classic .patient_testmonial .cl-arrow-prev { left: 4%; }
+  .lp-classic .patient_testmonial .cl-arrow-next { right: 4%; }
+}
+@media only screen and (max-width: 991px) {
+  .lp-classic .patient_testmonial .cl-arrow-prev { left: 2%; }
+  .lp-classic .patient_testmonial .cl-arrow-next { right: 2%; }
+  .lp-classic .patient_testmonial .cl-slide.is-active { margin: 0 20px; }
+  .lp-classic .patient_testmonial .cl-slide.is-active .video_main { transform: scale(1); }
+}
+@media only screen and (max-width: 767px) {
+  .lp-classic .patient_testmonial .cl-slide { width: 100%; opacity: 1; }
+  .lp-classic .patient_testmonial .cl-slide.is-active { margin: 0; }
+  .lp-classic .patient_testmonial .cl-slide.is-active .video_cnt { padding: 4.5vw 3.3vw; }
+}
+
+/* Awards: the centred slide is both wider and the only one showing its caption. */
+.lp-classic .award_section_main .cl-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38.583vw;
+  height: 21.875vw;
+  margin: 0;
+  background: #fff;
+  transition: width 0.3s ease;
+  position: relative;
+}
+.lp-classic .award_section_main .cl-slide.is-active { width: 45.292vw; z-index: 2; }
+
+/* Only the centred award is captioned, and only it swaps the white veil over
+   its image for a dark bottom gradient the caption can sit on. Both rules are
+   selected through `.swiper-slide-active` on the original. */
+.lp-classic .award_section_main .cl-slide.is-active .arward_cantent { display: block; }
+.lp-classic .award_section_main .cl-slide.is-active .award_img::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50.12%, #000 87.53%);
+  border-radius: 1.042vw;
+}
+.lp-classic .award_section_main .cl-arrow { bottom: 0; }
+.lp-classic .award_section_main .cl-arrow-prev { left: 47%; }
+.lp-classic .award_section_main .cl-arrow-next { right: 46%; }
+
+@media only screen and (max-width: 767px) {
+  .lp-classic .award_section_main .cl-slide { width: 100%; height: auto; }
+  .lp-classic .award_section_main .cl-slide.is-active { width: 100%; }
+  .lp-classic .award_section_main .cl-slide.is-active .arward_cantent { display: block; font-size: 16px; }
+}
+
+/* ---------- treatments: a slider only below 991px, tabs above ---------- */
+
+@media only screen and (max-width: 991px) {
+  .lp-classic .cl-specialties-viewport { overflow: hidden; width: 100%; }
+  .lp-classic .cl-specialties {
+    display: flex;
+    transform: translate3d(calc(var(--i, 0) * -100%), 0, 0);
+    transition: transform 0.5s cubic-bezier(0.65, 0.05, 0.36, 1);
+  }
+  .lp-classic .cl-specialties > * { flex: 0 0 100%; max-width: 100%; }
+}

@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="location 1">
+<g id="g2505">
+<g id="g2507">
+<g id="Clip path group">
+<mask id="mask0_80_984" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<g id="clipPath2513">
+<path id="path2511" d="M0 1.90735e-06H32V32H0V1.90735e-06Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_80_984)">
+<g id="g2509">
+<g id="g2515">
+<path id="path2517" d="M16 31.0625C12.25 25.4375 5.6875 17.8125 5.6875 11.25C5.6875 5.56369 10.3137 0.937502 16 0.937502C21.6863 0.937502 26.3125 5.56369 26.3125 11.25C26.3125 17.8125 19.75 25.4375 16 31.0625Z" stroke="#4EE7ED" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="g2519">
+<path id="path2521" d="M16 15.9375C13.4154 15.9375 11.3125 13.8346 11.3125 11.25C11.3125 8.66544 13.4154 6.5625 16 6.5625C18.5846 6.5625 20.6875 8.66544 20.6875 11.25C20.6875 13.8346 18.5846 15.9375 16 15.9375Z" stroke="#4EE7ED" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

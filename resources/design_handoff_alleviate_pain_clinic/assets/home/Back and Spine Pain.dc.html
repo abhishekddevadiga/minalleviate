@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  @font-face { font-family:'Canela'; font-weight:100 300; src: url('fonts/Canela-Thin.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-weight:301 900; src: url('fonts/Canela-Light.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-style:italic; font-weight:100 300; src: url('fonts/Canela-ThinItalic.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-style:italic; font-weight:301 900; src: url('fonts/Canela-LightItalic.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Circular Std'; font-weight:400; src: url('fonts/CircularStd-Book.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:'Circular Std'; font-weight:401 900; src: url('fonts/CircularStd-Medium.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:"Tom's Handwritten"; src: url('fonts/TomsHandwriting.ttf') format('truetype'); font-display:swap; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Circular Std','DM Sans',sans-serif; color:#2c2c2c; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  a { text-decoration:none; color:inherit; }
+  h1,h2 { font-family:'Canela','Playfair Display',serif; } h3,h4 { font-family:'Circular Std','DM Sans',sans-serif; }
+  image-slot { display:block; }
+  input,select { font-family:'Circular Std','DM Sans',sans-serif; }
+</style>
+</helmet>
+
+<div style="width:100%;overflow-x:clip;">
+
+  <div style="position:sticky;top:0;z-index:60;">
+  <!-- TOP BAR -->
+  <div style="background:#2c2c2c;color:#c6d4d8;font-size:13.5px;">
+    <div style="max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+      <span style="display:inline-flex;align-items:center;gap:7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96202 44761</span>
+      <span style="opacity:.85;">Whitefield · Indiranagar · Jayanagar · Sadashivanagar · Dasarahalli</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header style="position:relative;background:#3a8191;box-shadow:0 1px 0 rgba(35,70,84,.2);">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="Alleviate Pain Clinic.dc.html" style="display:flex;align-items:center;">
+        <span style="display:inline-flex;align-items:center;padding:4px 0;"><img src="images/logo-white.png" alt="Alleviate Pain Clinic" style="height:44px;width:auto;display:block;" /></span>
+      </a>
+      <nav style="display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px;color:#ffffff;">
+        <a href="Alleviate Pain Clinic.dc.html" style-hover="color:#d2fba4">Home</a>
+        <a href="Alleviate Pain Clinic.dc.html#conditions" style="color:#d2fba4;">Conditions</a>
+        <a href="Alleviate Pain Clinic.dc.html#treatments" style-hover="color:#d2fba4">Treatments</a>
+        <a href="Alleviate Pain Clinic.dc.html#fellowship" style-hover="color:#d2fba4">Fellowship</a>
+        <a href="Alleviate Pain Clinic.dc.html#about" style-hover="color:#d2fba4">About</a>
+        <a href="Alleviate Pain Clinic.dc.html#team" style-hover="color:#d2fba4">Doctors</a>
+      </nav>
+      <a href="#book" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 16px rgba(210,251,164,.35);" style-hover="background:#bfec8e">Book Appointment</a>
+    </div>
+  </header>
+  </div>
+
+  <!-- BREADCRUMB + HERO -->
+  <section style="background:#234654;color:#fff;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(1000px 500px at 85% -10%, rgba(210,251,164,.16), transparent 60%), radial-gradient(700px 500px at 0% 120%, rgba(58,129,145,.26), transparent 55%);"></div>
+    <div style="max-width:1200px;margin:0 auto;padding:22px 24px 0;position:relative;font-size:14px;color:#9fb6bd;">
+      <a href="Alleviate Pain Clinic.dc.html" style-hover="color:#fff">Home</a> <span style="opacity:.6;">/</span> <a href="Alleviate Pain Clinic.dc.html#conditions" style-hover="color:#fff">Conditions</a> <span style="opacity:.6;">/</span> <span style="color:#fff;">Back &amp; Spine Pain</span>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;padding:36px 24px 70px;position:relative;display:flex;gap:52px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:1 1 480px;min-width:320px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.4px;color:#e9f1f0;"><span style="width:7px;height:7px;border-radius:50%;background:#d2fba4;"></span>SURGERY-FREE SPINE CARE</div>
+        <h1 style="font-size:46px;line-height:1.1;font-weight:200;letter-spacing:-.2px;margin:20px 0 0;">Non-Surgical Back Pain Treatment &amp; Doctors in Bangalore</h1>
+        <p style="font-size:17.5px;line-height:1.7;color:#c9d8dc;margin:20px 0 0;max-width:600px;">Millions are affected by back pain — caused by lifestyle, ageing, injuries, and degenerative changes. At Alleviate Pain Clinic, our specialists deliver the latest non-surgical treatment and care, aimed at relieving pain and restoring mobility without the risks of surgery.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;">
+          <a href="#conditions" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border-radius:11px;" style-hover="background:#bfec8e">See Conditions We Treat</a>
+          <a href="#book" style="border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border-radius:11px;" style-hover="background:rgba(255,255,255,.08)">Book Consultation</a>
+        </div>
+      </div>
+      <!-- BOOKING FORM -->
+      <div id="book" style="flex:1 1 440px;min-width:320px;max-width:100%;background:#fff;border-radius:20px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.3);color:#2c2c2c;">
+        <h3 style="font-size:23px;font-weight:800;color:#234654;">Request an Appointment</h3>
+        <p style="font-size:14px;color:#66767c;margin-top:4px;">We'll get back to you within 24 hours.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;">
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Full Name</label>
+            <input placeholder="Your name" style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:12px 14px;font-size:15px;outline:none;" />
+          </div>
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Mobile Number</label>
+            <input placeholder="+91 00000 00000" style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:12px 14px;font-size:15px;outline:none;" />
+          </div>
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Email</label>
+            <input type="email" placeholder="you@email.com" style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:12px 14px;font-size:15px;outline:none;" />
+          </div>
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Select Branch</label>
+            <select style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:12px 14px;font-size:15px;outline:none;color:#2c2c2c;background:#fff;">
+              <option>Whitefield</option><option>Indiranagar</option><option>Jayanagar</option><option>Sadashivanagar</option><option>Dasarahalli</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Concern</label>
+            <select style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:12px 14px;font-size:15px;outline:none;color:#2c2c2c;background:#fff;">
+              <option>Back Pain</option><option>Neck Pain</option><option>Shoulder Pain</option><option>Knee Pain</option><option>Elbow Pain</option><option>Hip Pain</option><option>Foot &amp; Ankle Pain</option><option>Headaches</option><option>Chronic Pain</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:13px;color:#37474f;margin-bottom:6px;">Preferred Date</label>
+            <input type="date" style="width:100%;border:1px solid #d6d2c4;border-radius:10px;padding:11px 14px;font-size:15px;outline:none;color:#2c2c2c;background:#fff;" />
+          </div>
+          <button style="grid-column:1 / -1;background:#234654;color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:14px;border:none;border-radius:10px;cursor:pointer;margin-top:2px;" style-hover="background:#16303a">Request Appointment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANATOMY -->
+  <section style="background:#fff;padding:84px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:52px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1 1 440px;min-width:320px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">The Basics</div>
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;margin-top:12px;">Understanding Back &amp; Spine Anatomy</h2>
+        <p style="font-size:16.5px;color:#5c6b70;line-height:1.75;margin-top:16px;">The spine is a complex of vertebrae, discs, joints, and ligaments connected with numerous nerves and muscle tendons. It gives stability, mobility, and safety to the spinal cord.</p>
+        <p style="font-size:16.5px;color:#5c6b70;line-height:1.75;margin-top:14px;">Injury, degeneration, stress, or misalignment of any of these parts can result in constant pain and limited movement. Our team of back pain experts uses accurate anatomical knowledge to build an individualised diagnostic and treatment plan.</p>
+      </div>
+      <div style="flex:1 1 360px;min-width:300px;">
+        <image-slot id="spine-anatomy" style="width:100%;height:380px;border-radius:20px;box-shadow:0 20px 44px rgba(35,70,84,.14);" shape="rounded" radius="20" placeholder="Spine anatomy diagram"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS (image carousel) -->
+  <section id="conditions" style="background:#234654;color:#fff;padding:88px 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 0%, rgba(210,251,164,.14), transparent 60%), radial-gradient(700px 400px at 0% 100%, rgba(58,129,145,.26), transparent 55%);"></div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="max-width:820px;margin:0 auto 50px;text-align:center;">
+        <h2 style="font-size:38px;font-weight:300;letter-spacing:-.2px;line-height:1.15;"><span style="color:#d2fba4;">Best Clinic in Bangalore</span> for All Back Pain Conditions</h2>
+        <p style="font-size:16.5px;color:#c9d8dc;line-height:1.65;margin-top:16px;">Our experts at Alleviate Pain Clinic provide accurate diagnosis and proper therapy for a broad range of back pain problems — concentrating on non-invasive interventions:</p>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevCond }}" style="position:absolute;left:-14px;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:6px 2px;">
+          <div style="{{ condTrackStyle }}">
+            <sc-for list="{{ conditions }}" as="c" hint-placeholder-count="4">
+              <a href="#book" style="flex:0 0 360px;width:360px;border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28);">
+                <image-slot id="{{ c.slot }}" style="width:360px;height:290px;flex:0 0 290px;" shape="rect" placeholder="{{ c.name }} image"></image-slot>
+                <div style="flex:1 1 auto;padding:22px 24px 18px;border-bottom:4px solid #d2fba4;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                    <h3 style="font-size:20px;font-weight:800;color:#234654;">{{ c.name }}</h3>
+                    <span style="flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#e3eeea;display:flex;align-items:center;justify-content:center;color:#234654;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </div>
+                  <p style="font-size:14px;color:#5c6b70;line-height:1.6;margin-top:8px;">{{ c.desc }}</p>
+                </div>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextCond }}" style="position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEN TO SEE A DOCTOR -->
+  <section style="background:#fff;padding:84px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 46px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Warning Signs</div>
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;margin-top:12px;">When to See a Doctor for Back Pain</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+        <sc-for list="{{ warnings }}" as="w" hint-placeholder-count="4">
+          <div style="background:#f7f5f0;border:1px solid #e3e0d5;border-radius:16px;padding:28px 24px;border-left:4px solid #3a8191;">
+            <div style="width:48px;height:48px;border-radius:12px;background:#e7f0ec;display:flex;align-items:center;justify-content:center;color:#3a8191;margin-bottom:16px;">{{ w.icon }}</div>
+            <p style="font-size:15.5px;line-height:1.55;color:#37474f;font-weight:600;">{{ w.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section style="background:#fff;padding:84px 0;">
+    <div style="max-width:1000px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 46px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Our Process</div>
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;margin-top:12px;">How We Diagnose Back Pain</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <sc-for list="{{ diagnosis }}" as="d" hint-placeholder-count="5">
+          <div style="display:flex;gap:24px;padding:22px 0;border-bottom:1px solid #ebe8de;align-items:flex-start;">
+            <div style="flex:0 0 56px;width:56px;height:56px;border-radius:14px;background:#234654;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:20px;">{{ d.num }}</div>
+            <div>
+              <h3 style="font-size:20px;font-weight:700;color:#234654;">{{ d.title }}</h3>
+              <p style="font-size:16px;color:#5c6b70;line-height:1.65;margin-top:6px;">{{ d.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH / TABS -->
+  <section style="background:#f7f5f0;padding:84px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:680px;margin:0 auto 44px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Treatment Options</div>
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;margin-top:12px;">Our Approach to Non-Surgical Back Pain Treatment</h2>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:34px;">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+          <button onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:44px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e3e0d5;border-radius:22px;padding:34px;box-shadow:0 14px 34px rgba(35,70,84,.07);">
+        <div style="flex:1 1 320px;min-width:280px;">
+          <h3 style="font-size:26px;font-weight:800;color:#234654;">{{ activeTitle }}</h3>
+          <p style="font-size:16.5px;color:#5c6b70;line-height:1.75;margin-top:14px;">{{ activeText }}</p>
+          <a href="#book" style="display:inline-block;margin-top:22px;background:#234654;color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;" style-hover="background:#16303a">Discuss This Treatment</a>
+        </div>
+        <div style="flex:1 1 320px;min-width:280px;">
+          <image-slot id="spine-approach" style="width:100%;height:300px;border-radius:16px;" shape="rounded" radius="16" placeholder="Treatment photo"></image-slot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section style="background:#fff;padding:84px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:680px;margin:0 auto 46px;">
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;">How We're Different from Other Clinics</h2>
+        <p style="font-size:16.5px;color:#5c6b70;margin-top:14px;">Alleviate specialises in back pain treatment without surgery, tailored to your individual needs.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+        <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="4">
+          <div style="border:1px solid #e3e0d5;border-radius:18px;padding:28px;text-align:center;box-shadow:0 10px 26px rgba(35,70,84,.05);">
+            <div style="width:56px;height:56px;border-radius:14px;background:#e3eeea;display:flex;align-items:center;justify-content:center;color:#234654;margin:0 auto 16px;">{{ d.icon }}</div>
+            <h3 style="font-size:17.5px;font-weight:700;color:#234654;">{{ d.title }}</h3>
+            <p style="font-size:14.5px;color:#5c6b70;line-height:1.6;margin-top:8px;">{{ d.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR DOCTORS -->
+  <section id="team" style="background:#234654;color:#fff;padding:88px 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(800px 400px at 15% 0%, rgba(58,129,145,.24), transparent 60%);"></div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="text-align:center;margin-bottom:50px;">
+        <h2 style="font-size:40px;font-weight:300;letter-spacing:-.2px;"><span style="color:#fff;">Our </span><span style="color:#d2fba4;">Doctors</span></h2>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevDoc }}" style="position:absolute;left:-14px;top:44%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:4px 2px;">
+          <div style="{{ docTrackStyle }}">
+            <sc-for list="{{ doctors }}" as="d" hint-placeholder-count="4">
+              <div style="flex:0 0 360px;width:360px;">
+                <image-slot id="{{ d.slot }}" src="{{ d.img }}" style="width:360px;height:380px;border-radius:16px;background:#fff;" shape="rounded" radius="16" placeholder="{{ d.name }}"></image-slot>
+                <h3 style="font-size:20px;font-weight:700;color:#fff;margin-top:16px;">{{ d.name }}</h3>
+                <p style="font-size:14px;color:#9fb6bd;line-height:1.5;margin-top:5px;">{{ d.quals }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextDoc }}" style="position:absolute;right:-14px;top:44%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO TESTIMONIALS -->
+  <section style="background:#f7f5f0;padding:88px 0;">
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;margin-bottom:46px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Video Testimonials</div>
+        <h2 style="font-size:40px;font-weight:300;letter-spacing:-.2px;margin-top:12px;"><span style="color:#3a8191;">Happy</span> <span style="color:#234654;">Patients</span></h2>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevRev }}" style="position:absolute;left:-10px;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:6px 0;">
+          <div style="{{ rvTrackStyle }}">
+            <sc-for list="{{ reviewVids }}" as="v" hint-placeholder-count="4">
+              <div style="position:relative;flex:0 0 280px;width:280px;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(35,70,84,.12);">
+                <image-slot id="{{ v.id }}" style="width:280px;height:340px;" shape="rect" placeholder="Drop patient video / thumbnail"></image-slot>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(to bottom, rgba(35,70,84,0), rgba(35,70,84,.28));">
+                  <div style="width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.92);background:rgba(35,70,84,.22);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextRev }}" style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINICS GALLERY -->
+  <section style="background:#234654;color:#fff;padding:88px 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(800px 400px at 50% 0%, rgba(58,129,145,.22), transparent 60%);"></div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="text-align:center;margin-bottom:50px;">
+        <h2 style="font-size:40px;font-weight:300;letter-spacing:-.2px;"><span style="color:#fff;">Our </span><span style="color:#d2fba4;">Clinics Gallery</span></h2>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevGal }}" style="position:absolute;left:-14px;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:4px 2px;">
+          <div style="{{ galTrackStyle }}">
+            <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="3">
+              <image-slot id="{{ g.slot }}" style="flex:0 0 380px;width:380px;height:270px;border-radius:16px;" shape="rounded" radius="16" placeholder="Clinic photo"></image-slot>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextGal }}" style="position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:rgba(255,255,255,.2)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:#f7f5f0;padding:84px 0;">
+    <div style="max-width:860px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;margin-bottom:40px;">
+        <h2 style="font-size:36px;font-weight:800;color:#234654;letter-spacing:-.8px;">Frequently Asked Questions</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #e3e0d5;border-radius:14px;overflow:hidden;">
+            <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:17px;color:#234654;">{{ f.q }}<span style="{{ f.iconStyle }}">+</span></button>
+            <div style="{{ f.bodyStyle }}"><p style="padding:0 24px 22px;font-size:15.5px;color:#5c6b70;line-height:1.7;">{{ f.a }}</p></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:#234654;color:#fff;padding:70px 0;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 120%, rgba(210,251,164,.16), transparent 60%);"></div>
+    <div style="max-width:800px;margin:0 auto;padding:0 24px;position:relative;">
+      <h2 style="font-size:38px;font-weight:300;letter-spacing:-.2px;">Take the First Step Toward a Pain-Free Back</h2>
+      <p style="font-size:18px;color:#c9d8dc;margin-top:14px;">Book a consultation with our back pain specialists today.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
+        <a href="#book" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:11px;" style-hover="background:#bfec8e">Book an Appointment</a>
+        <a href="tel:+919620244761" style="border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:11px;" style-hover="background:rgba(255,255,255,.08)">Call +91 96202 44761</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#2c2c2c;color:#aebfc5;padding:56px 0 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;">
+      <div>
+        <div style="margin-bottom:20px;"><img src="images/logo-white.png" alt="Alleviate Pain Clinic" style="height:52px;width:auto;display:block;" /></div>
+        <p style="font-size:14.5px;line-height:1.7;max-width:300px;">Non-surgical pain management in Bangalore. We treat chronic pain and restore mobility using modern, minimally invasive techniques.</p>
+      </div>
+      <div><h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Explore</h4><div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;"><a href="Alleviate Pain Clinic.dc.html#conditions" style-hover="color:#fff">Conditions</a><a href="Alleviate Pain Clinic.dc.html#treatments" style-hover="color:#fff">Treatments</a><a href="Alleviate Pain Clinic.dc.html#fellowship" style-hover="color:#fff">Fellowship</a><a href="Alleviate Pain Clinic.dc.html#about" style-hover="color:#fff">About Us</a></div></div>
+      <div><h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Conditions</h4><div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;"><a href="Back and Spine Pain.dc.html" style="color:#fff;">Back &amp; Spine</a><a href="#" style-hover="color:#fff">Neck Pain</a><a href="Shoulder Pain.dc.html" style-hover="color:#fff">Shoulder Pain</a><a href="Knee Pain.dc.html" style="color:#fff;">Knee Pain</a></div></div>
+      <div><h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Our Clinics</h4><div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;"><span>Whitefield</span><span>Indiranagar</span><span>Jayanagar</span><span>Sadashivanagar</span><span>Dasarahalli</span></div></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:44px;"><div style="max-width:1200px;margin:0 auto;padding:22px 24px;font-size:13.5px;color:#8b9ba1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;"><span>© 2026 Alleviate Pain Clinic. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div></div>
+  </footer>
+
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#234654">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#234654"/>
+    <g transform="translate(600 330)" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-190 0 h100 l55 130 l100 -300 l55 170 h130"/>
+    </g>
+    <text x="600" y="540" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="80" font-weight="800" fill="#ffffff" letter-spacing="-2">Alleviate</text>
+    <text x="600" y="606" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="600" letter-spacing="10" fill="#3a8191">BACK &amp; SPINE</text>
+  </svg>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: 0, faq: 0, cond: 0, doc: 0, gal: 0, rev: 0 };
+  componentDidMount() {
+    if (this._anim) return; this._anim = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = function () {
+      var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+      if (!secs.length) { setTimeout(start, 150); return; }
+      Array.prototype.slice.call(document.querySelectorAll('section [style*="box-shadow"]')).forEach(function (c) {
+        if (c.dataset.mi) return; c.dataset.mi = '1';
+        var base = c.style.transition ? c.style.transition + ', ' : '';
+        c.style.transition = base + 'transform .28s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease';
+        c.addEventListener('mouseenter', function () { c.style.transform = 'translateY(-7px)'; });
+        c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+      });
+      Array.prototype.slice.call(document.querySelectorAll('a, button')).forEach(function (b) {
+        if (b.dataset.mi) return; b.dataset.mi = '1';
+        if (!b.style.transition) b.style.transition = 'transform .18s ease, box-shadow .2s ease, background-color .2s ease, filter .2s ease';
+        b.addEventListener('mousedown', function () { b.style.transform = 'scale(.95)'; });
+        b.addEventListener('mouseup', function () { b.style.transform = ''; });
+        b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+      });
+      if (reduce) return;
+      secs.forEach(function (s) { s.style.opacity = '0'; s.style.transform = 'translateY(36px)'; s.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)'; });
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target; el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el);
+          var kids = Array.prototype.slice.call(el.querySelectorAll('[style*="grid-template-columns"] > *'));
+          kids.forEach(function (k, i) {
+            k.style.opacity = '0'; k.style.transform = 'translateY(28px) scale(.97)';
+            var d = (i % 12) * 0.09;
+            k.style.transition = 'opacity .55s ease ' + d + 's, transform .6s cubic-bezier(.22,.61,.36,1) ' + d + 's';
+            requestAnimationFrame(function () { requestAnimationFrame(function () { k.style.opacity = '1'; k.style.transform = 'none'; }); });
+          });
+        });
+      }, { threshold: 0.1 });
+      secs.forEach(function (s) { io.observe(s); });
+      setTimeout(function () {
+        secs.forEach(function (s) { s.style.opacity = '1'; s.style.transform = 'none'; });
+        Array.prototype.slice.call(document.querySelectorAll('[style*="grid-template-columns"] > *')).forEach(function (k) { k.style.opacity = '1'; k.style.transform = 'none'; });
+      }, 4000);
+    };
+    setTimeout(start, 60);
+  }
+  renderVals() {
+    const icon = (p) => React.createElement('svg', { width:24, height:24, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:1.9, strokeLinecap:'round', strokeLinejoin:'round', dangerouslySetInnerHTML:{ __html:p } });
+    const check = '<path d="M20 6 9 17l-5-5"/>';
+    const conditions = [
+      { name:'Low Back Pain', desc:'One of the most common musculoskeletal complaints — from muscle or disc strain or poor posture. Our back pain specialists diagnose accurately and use non-invasive treatment to restore spinal function and ease.', icon:icon('<path d="M9 3v18M15 3v18M9 8h6M9 14h6"/>') },
+      { name:'Tail Bone Pain', desc:'Coccydynia is often caused by trauma, prolonged sitting, or childbirth. We offer image-guided injections, manual therapy, and postural correction to reduce pain.', icon:icon('<path d="M12 3v10a4 4 0 0 1-4 4"/><path d="M12 6h4M12 10h3"/>') },
+      { name:'Sacroiliac Joint Dysfunction', desc:'When the SI joint becomes unstable or inflamed, causing lower back, hip, or leg pain. We use enhanced diagnostics, SI joint injections, and focused physical therapy.', icon:icon('<circle cx="8" cy="12" r="5"/><path d="M14 5v14"/>') },
+      { name:'Piriformis Syndrome', desc:'The sciatic nerve is compressed by the piriformis muscle, causing buttock and leg pain. We use trigger point therapy, stretching programs, and guided injections.', icon:icon('<path d="M7 4c4 2 6 5 6 9s-2 5-4 7"/><circle cx="8" cy="5" r="1.6"/>') },
+      { name:'Spondylolisthesis', desc:'When one vertebra slips over another, pressing on nerves. We focus on conservative care — core stabilization, bracing, and minimally invasive treatments.', icon:icon('<path d="M6 8h9M9 14h9"/><path d="M4 8v0M4 14v0"/>') },
+      { name:'Spinal Stenosis', desc:'Narrowing of the spinal canal squeezes the spinal cord, causing numbness, weakness, and difficulty walking. We use physical therapy, anti-inflammatory injections, and radiofrequency.', icon:icon('<path d="M12 3v18"/><path d="M8 7h8M8 12h8M8 17h8"/>') },
+      { name:'Scoliosis', desc:'A lateral deviation of the spine that can cause pain and muscle fatigue. We use posture correction, image-guided pain interventions, and physical therapy.', icon:icon('<path d="M10 3c4 3-4 6 0 9s-4 6 0 9"/>') },
+      { name:'Herniated Discs', desc:'A slipped disc irritates surrounding nerves, causing pain, numbness, or weakness — often causing sciatica. We use epidural injections, nerve blocks, and rehabilitation.', icon:icon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>') },
+      { name:'Degenerative Disc Disease', desc:'Age-related breakdown of spinal discs, causing pain, instability, and reduced flexibility. We use regenerative treatments, strengthening exercise, and non-intensive care.', icon:icon('<path d="M6 7h12M6 12h12M6 17h12"/>') },
+      { name:'Myofascial Pain Syndrome', desc:'Trigger points within muscles cause referred pain, mostly in the lower back. We combine dry needling, ultrasound treatment, and myofascial release.', icon:icon('<path d="M5 12c3-4 11-4 14 0-3 4-11 4-14 0z"/><circle cx="12" cy="12" r="1.6"/>') },
+      { name:'Facet Joint Syndrome', desc:'Localized back pain from facet joint arthritis or irritation. We offer medial branch block, radiofrequency ablation, and posture correction.', icon:icon('<path d="M9 5h6v14H9z"/><path d="M9 10h6M9 14h6"/>') },
+      { name:'Post Laminectomy Syndrome', desc:'Also called failed back surgery syndrome — persistent or recurrent pain after spinal surgery. We use nerve blocks, radiofrequency, and regenerative therapies.', icon:icon('<path d="M12 3v18"/><path d="M12 8l4-3M12 13l4 3"/>') },
+      { name:'Lumbar Radiculopathy', desc:'Commonly known as sciatica — nerve irritation at the base of the spine causing pain radiating down the leg. We use image-guided epidural injections, nerve ablation, and rehab.', icon:icon('<path d="M9 3v9c0 4 3 5 3 9"/><circle cx="9" cy="4" r="1.6"/>') },
+      { name:'Kyphosis', desc:'An extreme forward curve of the thoracic spine, most common in the elderly. We improve posture with spinal braces and physiotherapy — a non-surgical approach.', icon:icon('<path d="M8 4c0 6 8 6 8 14"/><circle cx="8" cy="4" r="1.6"/>') },
+    ];
+    conditions.forEach((c, i) => { c.slot = 'bsc' + (i + 1); });
+    const warnings = [
+      { text:'Persistent pain: discomfort lasting more than a few weeks.', icon:icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>') },
+      { text:"Severe pain that doesn't improve with rest.", icon:icon('<path d="M12 2 2 22h20L12 2z"/><path d="M12 9v5M12 18h.01"/>') },
+      { text:'Radiating pain spreading down the legs, especially below the knee.', icon:icon('<path d="M10 3v8c0 5 3 6 3 10"/><circle cx="10" cy="4" r="1.6"/>') },
+      { text:'Weakness or numbness in the legs or feet.', icon:icon('<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>') },
+      { text:'Unintended weight loss accompanied by back pain.', icon:icon('<path d="M12 3a4 4 0 0 0 0 8 4 4 0 0 0 0-8z"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/>') },
+    ];
+    const diagnosis = [
+      { num:'01', title:'Clinical History', text:"We start with a detailed discussion about your pain's location and intensity, and what makes it better or worse — building a complete picture of your health." },
+      { num:'02', title:'Physical Examination', text:'We test spinal mobility, perform neurologic tests, analyse posture, and identify trigger points — localising whether the source is muscular, structural, or nerve-related.' },
+      { num:'03', title:'Neurological Assessment', text:'We evaluate your nervous system by testing reflexes and muscle strength, helping pinpoint the source of your pain.' },
+      { num:'04', title:'Special Tests', text:'We may use advanced diagnostic tools to confirm the cause, ensuring an accurate, targeted treatment approach.' },
+      { num:'05', title:'Imaging Studies', text:'Advanced imaging helps exclude complex causes. Combined with physical findings, it guides specific, efficient treatment.' },
+    ];
+    const treatments = [
+      { label:'Nerve Blocks', title:'Nerve Blocks', text:'Nerve blocks involve precisely injecting an anaesthetic near specific nerves to interrupt pain signals. This provides immediate relief and helps us diagnose the exact source of your discomfort.' },
+      { label:'PRP Therapy', title:'PRP (Platelet-Rich Plasma)', text:'PRP therapy uses a concentration of your own blood platelets to accelerate healing of injured tendons, ligaments, muscles, and joints — promoting natural tissue repair and reducing inflammation.' },
+      { label:'Prolotherapy', title:'Prolotherapy', text:"Prolotherapy is a regenerative injection therapy that stimulates the body's natural healing process to strengthen and repair weak or injured ligaments and tendons, providing long-term relief." },
+      { label:'Radiofrequency', title:'Radiofrequency Ablation', text:'This minimally invasive procedure uses heat from radio waves to target specific nerves, blocking pain signals from reaching the brain and offering lasting relief from chronic conditions.' },
+      { label:'Physiotherapy', title:'Physiotherapy', text:'Our customized physiotherapy programs use targeted exercises and manual therapy to restore movement, improve strength, and reduce pain — empowering you to regain function and prevent future injuries.' },
+      { label:'Lifestyle Changes', title:'Lifestyle Changes', text:'We guide you in making sustainable lifestyle adjustments — nutrition, exercise, and stress management — to support your treatment, enhance recovery, and improve your overall quality of life.' },
+    ];
+    const tabStyle = (active) => 'font-family:\'Circular Std\',\'DM Sans\',sans-serif;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:100px;cursor:pointer;border:1px solid ' + (active ? '#234654' : '#d6d2c4') + ';background:' + (active ? '#234654' : '#fff') + ';color:' + (active ? '#fff' : '#37474f') + ';';
+    const tabs = treatments.map((t, i) => ({ label:t.label, style: tabStyle(i === this.state.tab), select: () => this.setState({ tab:i }) }));
+    const diffs = [
+      { title:'Non-Surgical Treatment', text:'Evidence-based regenerative medicine, physical therapy, and guided injections — no surgery.', icon:icon(check) },
+      { title:'Comprehensive Evaluation', text:'Thorough assessments to identify the true root cause of your back pain.', icon:icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>') },
+      { title:'Personalised Plans', text:'Combining physical therapy, medication, and advanced injection therapies for you.', icon:icon('<path d="M12 2a3 3 0 0 1 3 3v1h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V5a3 3 0 0 1 3-3z"/><path d="M9 13l2 2 4-4"/>') },
+      { title:'Expert Team', text:'A multidisciplinary team dedicated to compassionate, effective care.', icon:icon('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M4 20c0-3 2.5-5 5-5s5 2 5 5M15 20c0-2 1-3.5 3-3.5s3 1.5 3 3.5"/>') },
+    ];
+    const faqData = [
+      { q:'Can back pain really be treated without surgery?', a:'Yes. The majority of back and spine conditions — including herniated discs, sciatica, facet joint syndrome, and degenerative disc disease — respond very well to non-surgical care such as regenerative injections, physiotherapy, and image-guided procedures.' },
+      { q:'What non-surgical treatments do you offer for back pain?', a:'We offer nerve blocks, PRP therapy, prolotherapy, radiofrequency ablation, ozone therapy, ultrasound-guided injections, physiotherapy, and lifestyle guidance — tailored to your specific diagnosis.' },
+      { q:'How long is the recovery?', a:'Most of our procedures are outpatient with minimal downtime. Many patients resume normal activities within days, with progressive improvement over the following weeks.' },
+      { q:'How do I know if my back pain is serious?', a:'Seek care if pain persists more than a few weeks, is severe and unrelieved by rest, radiates down the legs below the knee, or comes with weakness, numbness, or unintended weight loss.' },
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = this.state.faq === i;
+      return { q:f.q, a:f.a, toggle: () => this.setState({ faq: open ? -1 : i }),
+        iconStyle:'font-size:26px;color:#3a8191;line-height:1;transition:transform .2s;transform:rotate(' + (open ? '45deg' : '0deg') + ');',
+        bodyStyle:'max-height:' + (open ? '260px' : '0') + ';overflow:hidden;transition:max-height .3s ease;' };
+    });
+    const doctors = [
+      { slot:'bsd1', name:'Dr. Swagatesh Bastia', quals:'MBBS, MS (Ortho), Fellow in Trauma & Orthopaedics (UK), Fellow in Pain Management' },
+      { slot:'bsd2', name:'Dr. Santoshi Kurada', quals:'MBBS, MD, Fellow in Critical Care and Pain Medicine (UK)' },
+      { slot:'bsd3', name:'Dr. Faraz Ahmed Syed', quals:'MBBS, MS (Orthopaedics), AO Spine Surgery Fellow (UK)' },
+      { slot:'bsd4', name:'Dr. Wiquar Ahmed', quals:'MBBS, DA, FIPM, CIPS' },
+      { slot:'bsd5', name:'Dr. Roshan Adappa', quals:'MBBS, MD (Anaesthesiology), FIASP, MMed–Pain Management (UK), EDPM (Belgium)' },
+      { slot:'bsd6', name:'Dr. Shubha V Hegde', quals:'MBBS, MD, DNB (Anaesthesia), EDPM-1 (Europe), FIAPM, FIPM, CCEPC' },
+      { slot:'bsd7', name:'Dr. Tejaswini', quals:'MBBS, MD, Fellowship in Interventional Pain Management (FIPM)' },
+    ];
+    const star = (k) => React.createElement('svg', { key:k, width:16, height:16, viewBox:'0 0 24 24', fill:'#d2fba4', dangerouslySetInnerHTML:{ __html:'<path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/>' } });
+    const stars = [0,1,2,3,4].map(star);
+    const reviews = [
+      { slot:'bsrv1', border:'rgba(255,255,255,.12)', text:'After so long, the pain is finally gone. I feel free, calm, and truly comfortable again — it is such a wonderful relief.' },
+      { slot:'bsrv2', border:'#d2fba4', text:'With the pain gone, I feel refreshed, relaxed, and ready to enjoy life again. What an incredible relief!' },
+      { slot:'bsrv3', border:'rgba(255,255,255,.12)', text:'My pain is finally gone, and I feel so peaceful and at ease. What a huge relief in my daily life.' },
+    ];
+    const gallery = ['bsg1','bsg2','bsg3','bsg4','bsg5','bsg6'].map(id => ({ slot:id }));
+    doctors.forEach((d, i) => { d.img = 'images/doctor-' + ((i % 3) + 1) + '.png'; });
+    const docMax = Math.max(0, doctors.length - 3);
+    const docPos = Math.min(this.state.doc, docMax);
+    const docTrackStyle = 'display:flex;gap:24px;transition:transform .45s ease;transform:translateX(-' + (docPos * 384) + 'px);';
+    const prevDoc = () => this.setState({ doc: Math.max(0, docPos - 1) });
+    const nextDoc = () => this.setState({ doc: Math.min(docMax, docPos + 1) });
+    const galMax = Math.max(0, gallery.length - 3);
+    const galPos = Math.min(this.state.gal, galMax);
+    const galTrackStyle = 'display:flex;gap:24px;transition:transform .45s ease;transform:translateX(-' + (galPos * 404) + 'px);';
+    const prevGal = () => this.setState({ gal: Math.max(0, galPos - 1) });
+    const nextGal = () => this.setState({ gal: Math.min(galMax, galPos + 1) });
+    const reviewVids = ['bsrv1','bsrv2','bsrv3','bsrv4','bsrv5','bsrv6'].map(id => ({ id }));
+    const rvMax = Math.max(0, reviewVids.length - 4);
+    const rvPos = Math.min(this.state.rev, rvMax);
+    const rvTrackStyle = 'display:flex;gap:18px;transition:transform .45s ease;transform:translateX(-' + (rvPos * 298) + 'px);';
+    const prevRev = () => this.setState({ rev: Math.max(0, rvPos - 1) });
+    const nextRev = () => this.setState({ rev: Math.min(rvMax, rvPos + 1) });
+    const condMax = Math.max(0, conditions.length - 3);
+    const condPos = Math.min(this.state.cond, condMax);
+    const condTrackStyle = 'display:flex;gap:24px;transition:transform .45s ease;transform:translateX(-' + (condPos * 384) + 'px);';
+    const prevCond = () => this.setState({ cond: Math.max(0, condPos - 1) });
+    const nextCond = () => this.setState({ cond: Math.min(condMax, condPos + 1) });
+    return { conditions, warnings, diagnosis, tabs, diffs, faqs, condTrackStyle, prevCond, nextCond,
+      doctors, docTrackStyle, prevDoc, nextDoc, reviewVids, rvTrackStyle, prevRev, nextRev, gallery, galTrackStyle, prevGal, nextGal,
+      activeTitle: treatments[this.state.tab].title, activeText: treatments[this.state.tab].text };
+  }
+}
+</script>
+</body>
+</html>

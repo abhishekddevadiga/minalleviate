@@ -1,0 +1,78 @@
+{
+  "whitefield": {
+    "gallery": [
+      "/images/branch/whitefield-1.06e1a9cb.webp",
+      "/images/branch/whitefield-2.0f0b3f94.webp",
+      "/images/branch/whitefield-3.826758e2.webp",
+      "/images/branch/whitefield-4.19726514.webp",
+      "/images/branch/whitefield-5.1b5054d4.webp",
+      "/images/branch/whitefield-6.f12f04dd.webp",
+      "/images/branch/whitefield-7.2a2a65fc.webp"
+    ],
+    "hero": "/images/branch/whitefield-hero.0a10c653.webp",
+    "heroMobile": "/images/branch/whitefield-hero-mobile.03dffd5e.webp",
+    "consult": "/images/branch/whitefield-consult.46513dc1.webp"
+  },
+  "sadashivanagar": {
+    "gallery": [
+      "/images/branch/sadashivanagar-1.04dc817a.webp",
+      "/images/branch/sadashivanagar-2.b26c4760.webp",
+      "/images/branch/sadashivanagar-3.c02ed5b5.webp",
+      "/images/branch/sadashivanagar-4.c4ee6c8b.webp",
+      "/images/branch/sadashivanagar-5.79134cd1.webp",
+      "/images/branch/sadashivanagar-6.5fde0b53.webp",
+      "/images/branch/sadashivanagar-7.fc1e1415.webp",
+      "/images/branch/sadashivanagar-8.f7dc639d.webp"
+    ],
+    "hero": "/images/branch/sadashivanagar-hero.a7583dfa.webp",
+    "heroMobile": "/images/branch/sadashivanagar-hero-mobile.473b4892.webp",
+    "consult": "/images/branch/sadashivanagar-consult.6082b624.webp"
+  },
+  "jayanagar": {
+    "gallery": [
+      "/images/branch/jayanagar-1.a44a8ba6.webp",
+      "/images/branch/jayanagar-2.120141f0.webp",
+      "/images/branch/jayanagar-3.1fd8b3a5.webp",
+      "/images/branch/jayanagar-4.1e8f1c64.webp",
+      "/images/branch/jayanagar-5.50cbed5b.webp"
+    ],
+    "hero": "/images/branch/jayanagar-hero.efc49298.webp",
+    "heroMobile": "/images/branch/jayanagar-hero-mobile.8998f259.webp",
+    "consult": "/images/branch/jayanagar-consult.b96192e7.webp"
+  },
+  "dasarahalli": {
+    "gallery": [
+      "/images/branch/dasarahalli-1.f864e5e4.webp",
+      "/images/branch/dasarahalli-2.5d4d7ddc.webp",
+      "/images/branch/dasarahalli-3.dbe37434.webp",
+      "/images/branch/dasarahalli-4.f039812e.webp",
+      "/images/branch/dasarahalli-5.cf0860f7.webp",
+      "/images/branch/dasarahalli-6.7d8c56fb.webp"
+    ],
+    "hero": "/images/branch/dasarahalli-hero.a1c385ee.webp",
+    "heroMobile": "/images/branch/dasarahalli-hero-mobile.363ed858.webp",
+    "consult": "/images/branch/dasarahalli-consult.993a799c.webp"
+  },
+  "indiranagar": {
+    "gallery": [
+      "/images/branch/indiranagar-reception.0acb3e52.webp",
+      "/images/branch/indiranagar-consultation-room.4a0acbaf.webp",
+      "/images/branch/indiranagar-procedure-room.c8e96379.webp",
+      "/images/branch/indiranagar-recovery-room.8ecfc314.webp",
+      "/images/branch/indiranagar-physiotherapy-room.1bf26e02.webp"
+    ],
+    "hero": "/images/branch/indiranagar-hero.d13afbc9.webp",
+    "heroMobile": "/images/branch/indiranagar-hero-mobile.9dafbc43.webp",
+    "consult": "/images/branch/indiranagar-consult.2ea60912.webp",
+    "thumb": "/images/branch/indiranagar-thumb.c473df01.webp",
+    "alt": {
+      "/images/branch/indiranagar-consult.2ea60912.webp": "Consultation room at Alleviate Indiranagar, with spine and knee models on the desk",
+      "/images/branch/indiranagar-thumb.c473df01.webp": "Reception and waiting sofas at Alleviate Indiranagar, with the Alleviate sign on the wall",
+      "/images/branch/indiranagar-reception.0acb3e52.webp": "Reception desk at Alleviate Indiranagar, with the Alleviate sign on the wall",
+      "/images/branch/indiranagar-consultation-room.4a0acbaf.webp": "Consultation room at Alleviate Indiranagar, with spine and knee models on the desk and an examination couch",
+      "/images/branch/indiranagar-procedure-room.c8e96379.webp": "Procedure room at Alleviate Indiranagar, with an operating table, a C-arm X-ray machine and an ultrasound machine",
+      "/images/branch/indiranagar-recovery-room.8ecfc314.webp": "Recovery room at Alleviate Indiranagar, with two beds",
+      "/images/branch/indiranagar-physiotherapy-room.1bf26e02.webp": "Physiotherapy room at Alleviate Indiranagar, with treatment couches, practice steps and an exercise bike"
+    }
+  }
+}

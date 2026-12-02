@@ -1,0 +1,440 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --azure: #234654;
+  --teal: #33707e;
+  --lime: #d2fba4;
+  --lime-hover: #bfec8e;
+  --ink: #2c2c2c;
+  --charcoal: #141414;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --card-border: #e3e0d5;
+  --body: #5c6b70;
+  --muted: #5f6f75;
+  --footer: #aebfc5;
+  --mint: #e3eeea;
+
+  /* Font stacks: Fraunces (display serif) + Satoshi (body sans), generic fallback. */
+  --font-display: var(--font-fraunces), serif;
+  --font-sans: var(--font-satoshi), sans-serif;
+
+  --maxw: 1200px;
+  --pad: 24px;
+  --section-y: 88px;
+  --radius-card: 18px;
+  --radius-btn: 11px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Height of the sticky site header. Anything that pins below it — the
+   /our-team role tabs, the blog sidebar rails, anchor scroll-margins — reads
+   this rather than a hard-coded offset, because the real height moves with the
+   breakpoint (logo lockup swap, top-bar wrapping). Header.tsx overwrites it
+   with its measured height on mount; these values only have to be close enough
+   for the first paint. */
+:root {
+  --site-header-h: 105px;
+}
+@media (max-width: 900px) {
+  :root {
+    --site-header-h: 92px;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+/* Global weight override — every section heading renders at 500 (per spec). */
+h2 {
+  font-weight: 500 !important;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
+}
+
+/* ---- Accent-word "Healing" lime highlighter swipe ---- */
+.accent-word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.18em;
+  color: var(--teal);
+}
+
+.accent-swipe {
+  background-image: linear-gradient(
+    transparent 80%,
+    #d2fba4 80%,
+    #d2fba4 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  padding: 0 0.08em;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes apc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+/* lp-shoulder-v2 hero cards: a few pixels and half a degree, so they read as
+   resting on the photo rather than moving. Tilt comes from --drift-tilt so
+   neighbouring cards lean opposite ways. Applied via motion-safe:, so reduced
+   motion never starts it. */
+@keyframes lp-chip-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate(0, -7px) rotate(var(--drift-tilt, 1deg));
+  }
+  70% {
+    transform: translate(2px, -2px) rotate(calc(var(--drift-tilt, 1deg) * -0.5));
+  }
+}
+/* The phone CTA bar of the v2 landing pages (MobileCTABar `afterScroll`)
+   slides up over the first 120px of scroll, so the first screen ends on the
+   hero's figures and not on the bar. A scroll timeline, so no script and no
+   listener. A browser without scroll timelines shows the bar from the start,
+   as every other page does. Hidden, not just moved, at the top: its links
+   take no tap and no focus until it shows. */
+@supports (animation-timeline: scroll()) {
+  .cta-after-scroll {
+    animation: cta-after-scroll auto linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 120px;
+  }
+  /* Reduced motion: no slide, the bar appears at the end of the range. */
+  @media (prefers-reduced-motion: reduce) {
+    .cta-after-scroll {
+      animation-timing-function: steps(1, end);
+    }
+  }
+}
+@keyframes cta-after-scroll {
+  from {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+  to {
+    transform: none;
+    visibility: visible;
+  }
+}
+@keyframes apc-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes apc-dotpulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+/* The lead-magnet ticker. The track holds the offer list twice, so sliding it
+   exactly half its width lands on an identical frame and the loop is seamless.
+   Percentages resolve against the track, not the viewport, which is why this
+   needs no width measurement in JS. */
+@keyframes apc-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.apc-float {
+  animation: apc-float 5s ease-in-out infinite;
+}
+.apc-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: apc-ping 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.apc-pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: apc-dotpulse 2.2s ease-in-out infinite;
+}
+
+/* ---------- Lead-magnet ticker ----------
+   A single strip of free-with-consultation offers that scrolls under the
+   landing-page header. .apc-ticker-track carries two copies of the list; see
+   the keyframes above for why the -50% shift loops cleanly. */
+.apc-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: apc-ticker 28s linear infinite;
+}
+/* Pausing on hover lets someone actually read an offer they half-caught. */
+.apc-ticker:hover .apc-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apc-float,
+  .apc-pulse-ring,
+  .apc-pulse-dot {
+    animation: none;
+  }
+  /* Motion off: freeze the track at the top of the loop. The first copy of the
+     list is fully readable there, so nothing is lost by not scrolling. */
+  .apc-ticker-track {
+    animation: none;
+  }
+}
+
+/* ---------- Scroll-reveal (JS-driven, respects reduced-motion) ----------
+   Every rule is gated on `data-reveal="on"`, which the boot script in
+   app/layout.tsx sets before first paint and drops again if the bundle never
+   arrives. Ungated, `opacity: 0` is a promise the stylesheet cannot keep on its
+   own: the section stays blank for as long as JS takes to boot, and forever if
+   it fails. On a blog post the one reveal-section is the ~700px reviews band
+   just above the footer, which is exactly the "large blank gap between the
+   cards and the footer" the client reported. Content is visible by default now;
+   the animation is the enhancement. */
+:root[data-reveal="on"] .reveal-section {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+:root[data-reveal="on"] .reveal-section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-reveal="on"] .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Hover lift + press interactions ---------- */
+.hover-lift {
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-7px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+.press {
+  transition: transform 0.18s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+.press:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Form controls ---------- */
+input,
+select {
+  font-family: var(--font-sans);
+}
+
+/* ---------- Blog article body (dangerouslySetInnerHTML content) ---------- */
+.blog-body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #234654;
+  margin: 22px 0 8px;
+}
+.blog-body p {
+  margin: 0 0 15px;
+}
+.blog-body a {
+  color: #33707e;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.blog-body ul,
+.blog-body ol {
+  margin: 0 0 15px;
+  padding-left: 20px;
+}
+.blog-body li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Migrated copy: the clinic's own inline markup ----------
+   Sections carried over from the old site keep the emphasis and internal links
+   the clinic wrote into them. Only <strong>, <em> and <a> can appear here —
+   inlineHtml() in scripts/lib/wp-extract.mjs escapes everything else — so this
+   is the whole of it. The bold is almost always a lead-in label ("Purpose:",
+   "Benefits:"), which is what makes a long passage scannable, so it is set in
+   the heading colour rather than just heavier. */
+.migrated-copy strong {
+  font-weight: 700;
+  color: #234654;
+}
+.migrated-copy em {
+  font-style: italic;
+}
+.migrated-copy a {
+  color: #33707e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.migrated-copy a:hover {
+  color: #234654;
+}
+
+/* ---------- Legal page prose ---------- */
+.legal-body h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #234654;
+  margin: 30px 0 10px;
+}
+.legal-body p {
+  color: #5c6b70;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+.legal-body ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.legal-body li {
+  color: #5c6b70;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.legal-body a {
+  color: #33707e;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.legal-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #234654;
+  margin: 22px 0 8px;
+}
+.legal-body table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  margin: 0 0 16px;
+  font-size: 14.5px;
+}
+.legal-body th,
+.legal-body td {
+  border: 1px solid #d8e0e3;
+  padding: 10px 12px;
+  color: #5c6b70;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+}
+.legal-body th {
+  color: #234654;
+  font-weight: 700;
+  background: #eef3f4;
+}
+
+/* ---------- Rail scroll ----------
+   Sidebar lists (blog TOC, recent posts) that scroll within a bounded height.
+   The default scrollbar is heavy against a white card, so it is thinned and
+   tinted to the card border colour.
+
+   .rail-scroll additionally traps overscroll, which is what you want for a list
+   inside a card — reaching its end should not yank the article along. The whole
+   sidebar rail uses the plain .thin-scroll instead, so scrolling past its end
+   carries on down the page as normal. */
+.rail-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rail-scroll,
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cdd8dc transparent;
+}
+.rail-scroll::-webkit-scrollbar,
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.rail-scroll::-webkit-scrollbar-thumb,
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #cdd8dc;
+  border-radius: 3px;
+}
+.rail-scroll::-webkit-scrollbar-thumb:hover,
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b3c2c7;
+}
+.rail-scroll::-webkit-scrollbar-track,
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Flex-fill <details> ----------
+   Chrome wraps a <details> element's non-summary children in a ::details-content
+   box, and that box — not the child — becomes the flex item. So a list marked
+   flex-1 inside a flex <details> never shrank to the card: it kept its full
+   content height and spilled out the bottom. Passing the constraint through the
+   pseudo-element fixes it; engines that don't implement it lay the child out as
+   the flex item directly and already behave. */
+.details-flex::details-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}

@@ -1,0 +1,116 @@
+{
+  "whitefield": {
+    "gallery": [
+      "/images/branch/whitefield-1.06e1a9cb.webp",
+      "/images/branch/whitefield-2.0f0b3f94.webp",
+      "/images/branch/whitefield-3.826758e2.webp",
+      "/images/branch/whitefield-4.19726514.webp",
+      "/images/branch/whitefield-5.1b5054d4.webp",
+      "/images/branch/whitefield-6.f12f04dd.webp",
+      "/images/branch/whitefield-7.2a2a65fc.webp"
+    ],
+    "hero": "/images/branch/whitefield-hero.40fe3d9c.webp",
+    "heroMobile": "/images/branch/whitefield-hero-mobile.eb7402b1.webp",
+    "consult": "/images/branch/whitefield-consult.46513dc1.webp",
+    "alt": {
+      "/images/branch/whitefield-consult.46513dc1.webp": "Consultation room at Alleviate Whitefield, with a desk, a spine model and two visitor chairs",
+      "/images/branch/whitefield-1.06e1a9cb.webp": "Reception at Alleviate Whitefield, with the neon Alleviate sign above the desk",
+      "/images/branch/whitefield-2.0f0b3f94.webp": "Waiting lounge at Alleviate Whitefield, with two armchairs, a screen and two framed treatment posters",
+      "/images/branch/whitefield-3.826758e2.webp": "Waiting sofa at Alleviate Whitefield, beside the name board of the clinic team and a framed poster",
+      "/images/branch/whitefield-4.19726514.webp": "Procedure room at Alleviate Whitefield, with an operating table and a C-arm X-ray machine",
+      "/images/branch/whitefield-5.1b5054d4.webp": "Day-care ward at Alleviate Whitefield, with two hospital beds",
+      "/images/branch/whitefield-6.f12f04dd.webp": "Consultation room at Alleviate Whitefield, with a desk, two chairs and a spine model",
+      "/images/branch/whitefield-7.2a2a65fc.webp": "Examination couch with storage cabinets and a step at Alleviate Whitefield"
+    }
+  },
+  "sadashivanagar": {
+    "gallery": [
+      "/images/branch/sadashivanagar-1.04dc817a.webp",
+      "/images/branch/sadashivanagar-2.b26c4760.webp",
+      "/images/branch/sadashivanagar-3.c02ed5b5.webp",
+      "/images/branch/sadashivanagar-4.c4ee6c8b.webp",
+      "/images/branch/sadashivanagar-5.79134cd1.webp",
+      "/images/branch/sadashivanagar-6.5fde0b53.webp",
+      "/images/branch/sadashivanagar-7.fc1e1415.webp",
+      "/images/branch/sadashivanagar-8.f7dc639d.webp"
+    ],
+    "hero": "/images/branch/sadashivanagar-hero.a7583dfa.webp",
+    "heroMobile": "/images/branch/sadashivanagar-hero-mobile.473b4892.webp",
+    "consult": "/images/branch/sadashivanagar-consult.6082b624.webp",
+    "alt": {
+      "/images/branch/sadashivanagar-consult.6082b624.webp": "Reception desk at Alleviate Sadashivanagar, seen from the waiting area, with the Alleviate logo on the wall",
+      "/images/branch/sadashivanagar-1.04dc817a.webp": "Street view of the Alleviate Sadashivanagar building, with the Alleviate signboard above the entrance",
+      "/images/branch/sadashivanagar-2.b26c4760.webp": "Waiting room at Alleviate Sadashivanagar, with two sofas facing the reception desk and framed posters on the walls",
+      "/images/branch/sadashivanagar-3.c02ed5b5.webp": "Reception desk at Alleviate Sadashivanagar, with the Alleviate logo on the wall behind it",
+      "/images/branch/sadashivanagar-4.c4ee6c8b.webp": "Corridor at Alleviate Sadashivanagar, with arched doors and a wooden sign for the physiotherapy room",
+      "/images/branch/sadashivanagar-5.79134cd1.webp": "Procedure room at Alleviate Sadashivanagar, with an operating table, a C-arm X-ray machine and a monitor",
+      "/images/branch/sadashivanagar-6.5fde0b53.webp": "Consultation room at Alleviate Sadashivanagar, with a desk, three chairs, a whiteboard and anatomical models",
+      "/images/branch/sadashivanagar-7.fc1e1415.webp": "Ultrasound examination room at Alleviate Sadashivanagar, with a couch and an ultrasound machine",
+      "/images/branch/sadashivanagar-8.f7dc639d.webp": "Curved counter with wooden slats beside a large indoor plant at Alleviate Sadashivanagar"
+    }
+  },
+  "jayanagar": {
+    "gallery": [
+      "/images/branch/jayanagar-1.a44a8ba6.webp",
+      "/images/branch/jayanagar-2.120141f0.webp",
+      "/images/branch/jayanagar-3.1fd8b3a5.webp",
+      "/images/branch/jayanagar-4.1e8f1c64.webp",
+      "/images/branch/jayanagar-5.50cbed5b.webp"
+    ],
+    "hero": "/images/branch/jayanagar-hero.efc49298.webp",
+    "heroMobile": "/images/branch/jayanagar-hero-mobile.8998f259.webp",
+    "consult": "/images/branch/jayanagar-consult.b96192e7.webp",
+    "alt": {
+      "/images/branch/jayanagar-consult.b96192e7.webp": "C-arm X-ray machine and monitors in the procedure room at Alleviate Jayanagar, with the operating table at the left edge",
+      "/images/branch/jayanagar-1.a44a8ba6.webp": "Reception at Alleviate Jayanagar, with a wooden Alleviate sign and a screen showing a treatment notice",
+      "/images/branch/jayanagar-2.120141f0.webp": "Ceiling of the reception at Alleviate Jayanagar, with wooden light strips and framed treatment posters",
+      "/images/branch/jayanagar-3.1fd8b3a5.webp": "Procedure room at Alleviate Jayanagar, wide view with an operating table, a C-arm X-ray machine and two monitors",
+      "/images/branch/jayanagar-4.1e8f1c64.webp": "Procedure room at Alleviate Jayanagar, closer view of the operating table, the monitors and the C-arm",
+      "/images/branch/jayanagar-5.50cbed5b.webp": "Operating table, monitors and the C-arm control unit in the procedure room at Alleviate Jayanagar"
+    }
+  },
+  "dasarahalli": {
+    "gallery": [
+      "/images/branch/dasarahalli-1.f864e5e4.webp",
+      "/images/branch/dasarahalli-2.5d4d7ddc.webp",
+      "/images/branch/dasarahalli-3.dbe37434.webp",
+      "/images/branch/dasarahalli-4.f039812e.webp",
+      "/images/branch/dasarahalli-5.cf0860f7.webp",
+      "/images/branch/dasarahalli-6.7d8c56fb.webp"
+    ],
+    "hero": "/images/branch/dasarahalli-hero.a1c385ee.webp",
+    "heroMobile": "/images/branch/dasarahalli-hero-mobile.363ed858.webp",
+    "consult": "/images/branch/dasarahalli-consult.993a799c.webp",
+    "alt": {
+      "/images/branch/dasarahalli-consult.993a799c.webp": "Wall-mounted shoulder wheel and a curtained treatment bay beside the assessment desk at Alleviate Dasarahalli",
+      "/images/branch/dasarahalli-1.f864e5e4.webp": "Reception at Alleviate Dasarahalli, with the Alleviate logo on the wall above the desk",
+      "/images/branch/dasarahalli-2.5d4d7ddc.webp": "Corridor at Alleviate Dasarahalli, with glass doors to consultation rooms 1 and 2 and a steel waiting bench",
+      "/images/branch/dasarahalli-3.dbe37434.webp": "Waiting area at Alleviate Dasarahalli, with sofas, steel benches and the consultation room doors",
+      "/images/branch/dasarahalli-4.f039812e.webp": "Day-care ward at Alleviate Dasarahalli, with two hospital beds and a curtain",
+      "/images/branch/dasarahalli-5.cf0860f7.webp": "Physiotherapy bays at Alleviate Dasarahalli, with two treatment couches and electrotherapy units",
+      "/images/branch/dasarahalli-6.7d8c56fb.webp": "Physiotherapy area at Alleviate Dasarahalli, with a wall-mounted shoulder wheel, a curtain and an assessment desk"
+    }
+  },
+  "indiranagar": {
+    "gallery": [
+      "/images/branch/indiranagar-reception.0acb3e52.webp",
+      "/images/branch/indiranagar-consultation-room.4a0acbaf.webp",
+      "/images/branch/indiranagar-procedure-room.c8e96379.webp",
+      "/images/branch/indiranagar-recovery-room.8ecfc314.webp",
+      "/images/branch/indiranagar-physiotherapy-room.1bf26e02.webp"
+    ],
+    "hero": "/images/branch/indiranagar-hero.d13afbc9.webp",
+    "heroMobile": "/images/branch/indiranagar-hero-mobile.9dafbc43.webp",
+    "consult": "/images/branch/indiranagar-consult.2ea60912.webp",
+    "thumb": "/images/branch/indiranagar-thumb.c473df01.webp",
+    "alt": {
+      "/images/branch/indiranagar-consult.2ea60912.webp": "Consultation room at Alleviate Indiranagar, with spine and knee models on the desk",
+      "/images/branch/indiranagar-thumb.c473df01.webp": "Reception and waiting sofas at Alleviate Indiranagar, with the Alleviate sign on the wall",
+      "/images/branch/indiranagar-reception.0acb3e52.webp": "Reception desk at Alleviate Indiranagar, with the Alleviate sign on the wall",
+      "/images/branch/indiranagar-consultation-room.4a0acbaf.webp": "Consultation room at Alleviate Indiranagar, with spine and knee models on the desk and an examination couch",
+      "/images/branch/indiranagar-procedure-room.c8e96379.webp": "Procedure room at Alleviate Indiranagar, with an operating table, a C-arm X-ray machine and an ultrasound machine",
+      "/images/branch/indiranagar-recovery-room.8ecfc314.webp": "Recovery room at Alleviate Indiranagar, with two beds",
+      "/images/branch/indiranagar-physiotherapy-room.1bf26e02.webp": "Physiotherapy room at Alleviate Indiranagar, with treatment couches, practice steps and an exercise bike"
+    }
+  }
+}

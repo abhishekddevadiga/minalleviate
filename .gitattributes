@@ -1,0 +1,9 @@
+# Line endings: keep LF in the repo, don't auto-convert.
+* text=auto eol=lf
+
+# Exclude the design-handoff reference material (huge inlined preview HTML,
+# .dc.html prototypes, fonts, imagery) from GitHub's language statistics.
+# This is reference material, not the application's own source — the app is
+# Next.js + TypeScript.
+resources/** linguist-vendored
+resources/** linguist-generated

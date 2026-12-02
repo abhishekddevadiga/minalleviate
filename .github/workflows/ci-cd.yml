@@ -1,0 +1,226 @@
+# CI on every pull request and push; CD to the EC2 origin on every push to main.
+# A manual run deploys main. With mode "diagnose" it only prints the state of
+# the server (scripts/diagnose.sh). With mode "deploy-only" it deploys main
+# without the test job, for a small change that already passed the tests on a
+# laptop. Push such a change with "[skip ci]" in the commit subject, then run
+# `gh workflow run ci-cd.yml -f mode=deploy-only`. This saves Actions minutes.
+#
+# Deploy reuses scripts/deploy.sh unchanged, so a deploy from here behaves
+# exactly like one from a laptop - including retaining the previous build's
+# chunks so CDN-cached HTML keeps hydrating.
+#
+# Required setup (repo Settings):
+#   Secrets  EC2_SSH_KEY            contents of hni-atlas-ap-south-1.pem
+#   Optional CLOUDFLARE_API_TOKEN   token with Zone > Cache Purge on the zone
+#            CLOUDFLARE_ZONE_ID     alleviatepainclinic.com zone id
+#   Environment "production" - add required reviewers there to make every
+#   deploy wait for a click instead of shipping on merge.
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "deploy: test, then deploy main. deploy-only: deploy main, no test job. diagnose: print the server's state, change nothing."
+        type: choice
+        options: [deploy, deploy-only, diagnose]
+        default: deploy
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Lint, typecheck, test
+    # A diagnose run tests nothing and deploys nothing. A deploy-only run
+    # trusts the tests that ran on a laptop.
+    if: inputs.mode != 'diagnose' && inputs.mode != 'deploy-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "1"
+      # Browsers are installed explicitly below, only Chromium.
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "0"
+
+      # Builds the production app and runs smoke, booking API and unit specs
+      # against it (see playwright.config.ts). No webhook is set, so no test
+      # lead ever leaves the runner.
+      - name: Build and test
+        run: npm test
+
+      - name: Upload test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  deploy:
+    name: Deploy to production
+    needs: verify
+    # !cancelled() lets this job run when verify is skipped (deploy-only).
+    # Otherwise it needs a green verify.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.verify.result == 'success' || inputs.mode == 'deploy-only') &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'diagnose'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://new.alleviatepainclinic.com
+    # Never run two deploys against the one origin at once, and never cancel
+    # one halfway through a build on the box.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Write SSH key
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy.pem"
+          printf '%s\n' "$EC2_SSH_KEY" > "$RUNNER_TEMP/deploy.pem"
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+
+      # The leads dashboard password (app/admin, lib/adminAuth.ts). Only its
+      # SHA-256 goes to the server's env file, never the password. To set or
+      # change it: `gh secret set ADMIN_PASSWORD --env production`, then run a
+      # deploy. Before Deploy, so the restart there loads the new value.
+      - name: Set the admin password hash
+        if: env.ADMIN_PASSWORD != ''
+        run: |
+          hash=$(printf '%s' "$ADMIN_PASSWORD" | sha256sum | cut -d' ' -f1)
+          ssh -i "$RUNNER_TEMP/deploy.pem" -o StrictHostKeyChecking=no -o BatchMode=yes \
+            ec2-user@3.7.246.242 "sudo bash -s -- $hash" <<'REMOTE'
+          set -euo pipefail
+          f=/root/.env.local
+          touch "$f"
+          { grep -v '^ADMIN_PASSWORD_SHA256=' "$f" || true; echo "ADMIN_PASSWORD_SHA256=$1"; } > "$f.new"
+          chmod 600 "$f.new"
+          mv "$f.new" "$f"
+          echo "ADMIN_PASSWORD_SHA256 set"
+          REMOTE
+
+      - name: Deploy
+        run: bash scripts/deploy.sh "$RUNNER_TEMP/deploy.pem"
+
+      - name: Purge Cloudflare cache
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ZONE_ID != ''
+        run: |
+          curl -fsS -X POST \
+            "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
+
+      # deploy.sh reports status codes but doesn't fail on them; fail the run
+      # here so a broken deploy shows red instead of green. The check runs on
+      # the origin itself: Cloudflare answers GitHub's runner IPs with 403, so
+      # a public curl from here can't tell a good deploy from a bad one. Going
+      # through nginx on 443 with the real hostname still exercises nginx, the
+      # origin certificate and the app.
+      - name: Verify origin
+        run: |
+          ssh -i "$RUNNER_TEMP/deploy.pem" -o StrictHostKeyChecking=no -o BatchMode=yes \
+            ec2-user@3.7.246.242 'bash -s' <<'REMOTE'
+          host=new.alleviatepainclinic.com
+          for path in / /lp/knee-pain/; do
+            code=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 60 \
+              --resolve "$host:443:127.0.0.1" "https://$host$path")
+            echo "$code  $host$path"
+            [ "$code" = "200" ] || failed=1
+          done
+          [ -z "${failed:-}" ]
+          REMOTE
+
+      # The same read-only site specs CI ran before merge (tests/site.spec.ts),
+      # now against production: every sitemap and landing page, redirects,
+      # chunk integrity, headers and a clean render of the key pages.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install test dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Post-deploy tests
+        run: |
+          ssh -i "$RUNNER_TEMP/deploy.pem" -o StrictHostKeyChecking=no -o BatchMode=yes \
+            -o ExitOnForwardFailure=yes -fN -L 3000:127.0.0.1:3000 ec2-user@3.7.246.242
+          DEPLOY_BASE_URL=http://localhost:3000 npx playwright test -c playwright.deploy.config.ts
+
+      - name: Upload post-deploy test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: post-deploy-results
+          path: test-results/
+          retention-days: 7
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/deploy.pem"
+
+  diagnose:
+    name: Diagnose production
+    # Manual only: Actions tab > CI/CD > Run workflow > mode "diagnose", or
+    # `gh workflow run ci-cd.yml -f mode=diagnose`. Reads the server, changes
+    # nothing on it. See scripts/diagnose.sh.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # EC2_SSH_KEY is a secret of this environment. It has no required
+    # reviewers, so the job does not wait for a click.
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Write SSH key
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy.pem"
+          printf '%s\n' "$EC2_SSH_KEY" > "$RUNNER_TEMP/deploy.pem"
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+
+      - name: Diagnose
+        run: bash scripts/diagnose.sh "$RUNNER_TEMP/deploy.pem"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/deploy.pem"

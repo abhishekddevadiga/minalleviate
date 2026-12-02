@@ -1,0 +1,186 @@
+/*
+ * The handful of rules the ported theme CSS can't supply on its own.
+ *
+ * Two kinds of thing live here:
+ *   1. Overlays the original toggled with jQuery `fadeIn()`, which means their
+ *      base rule is `display: none` and the visible state only ever existed as
+ *      an inline style. The components mount them conditionally instead, so
+ *      each needs an explicit open state.
+ *   2. The exit popup, which came from the Popups plugin — its styling was
+ *      inline on the page rather than in a stylesheet, so it is transcribed
+ *      here from that <style> block.
+ */
+
+/* ---------- overlays the original opened with fadeIn() ---------- */
+
+.lp-classic .book_an_appointment_popup-modal.is-open { display: block; }
+.lp-classic .popup.is-open { display: block; }
+
+/* The close control is a <span> on the original and a <button> here (it is a
+   control, and needed to be reachable by keyboard); reset the button chrome so
+   the ported positioning rules still land. */
+.lp-classic .book_an_appointment_close,
+.lp-classic .popup .popup__content .close {
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+}
+/* The theme positions the two bars of the X with `position: fixed` and no
+   offsets, so they paint at their static position — which looks right, but
+   leaves the parent zero-height and therefore impossible to click. The bars are
+   left exactly where the theme puts them; only a hit area is added. */
+.lp-classic .popup .popup__content .close { height: 20px; }
+.lp-classic .popup .popup__content .close span { display: block; }
+
+.lp-classic .video_popup video { width: 100%; border-radius: 6px; display: block; }
+
+/* The play control inside a testimonial card: `.video_icon` is positioned by
+   the ported rules; this is just the button reset and the icon fill. */
+.lp-classic .vdo_btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: #fff;
+}
+.lp-classic .vdo_btn svg { width: 100%; height: 100%; }
+
+/* ---------- treatments tabs ---------- */
+
+/* Each tab is a <button> here rather than the original's <a href="javascript:void(0)">.
+   The ported rules target `.specialties-a a`, so the button has to present the
+   same box. */
+.lp-classic .specialties-a button {
+  display: flex;
+  align-items: center;
+  gap: 22.5072px;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+/* Below 991px each panel carries its own tab header. The theme styles it
+   through `.mobile_tab_specialties a`; it is a <button> here for the same
+   reason as the desktop tabs, so the rule needs restating. */
+@media only screen and (max-width: 991px) {
+  .lp-classic .mobile_tab_specialties button {
+    display: flex;
+    align-items: center;
+    gap: 1.563vw;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 1.25vw;
+    font-weight: 400;
+    line-height: normal;
+    color: #545454;
+    text-align: left;
+  }
+  .lp-classic .mobile_tab_specialties.active button { color: #1c2135; font-weight: 500; }
+}
+
+/* Only the selected panel is shown; the ported `.tab-active` rule handles the
+   desktop tabs, and below 991px every panel is a slide instead. */
+.lp-classic .specialties_detail { display: none; }
+.lp-classic .specialties_detail.tab-active { display: block; }
+
+@media only screen and (max-width: 991px) {
+  .lp-classic .specialties_detail,
+  .lp-classic .specialties_detail.tab-active { display: block; }
+}
+
+/* ---------- FAQ ---------- */
+
+/* The question is a <button> inside the original's <h3> so it can be operated
+   from the keyboard; it must not look like one. */
+.lp-classic .faq_accordion-header h3 button {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  letter-spacing: inherit;
+}
+
+/* Questions past the fifth, until "View More" is clicked. On the original this
+   rule is in an inline <style> block on the page rather than a stylesheet. */
+.lp-classic .hidden-faq { display: none; }
+
+/* ---------- forms ---------- */
+
+/* Contact Form 7 nests its fields inside a plugin wrapper that carries a
+   1.2em bottom margin. That margin is the last 19px of the form card's height,
+   so it is restated on the form itself rather than reproducing an empty
+   wrapper element that would do nothing else. */
+.lp-classic .form_right form,
+.lp-classic .contact_us_form form { margin-bottom: 1.2em; }
+
+/* Submit is a <button> here; CF7 rendered an <input type="submit">, which the
+   theme's `.common_btn` rules already cover. */
+.lp-classic .form_section_btn .common_btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Contact Form 7 wraps every control in an inline <span>. That is not
+   cosmetic here: the inline wrapper puts the control on a text baseline, and
+   the descender space below it is ~7px of the form card's height. Reproduced
+   so the card measures what the original's does. */
+.lp-classic .wpcf7-form-control-wrap { display: inline; }
+
+.lp-classic .cl-form-error {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: #b0472f;
+}
+
+/* ---------- exit popup (Popups plugin, styled inline on the original) ---------- */
+
+.lp-classic .cl-spu-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.lp-classic .cl-spu-box {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: 25px;
+  color: #333;
+  background: #fff;
+  box-shadow: 0 0 10px 1px #666;
+}
+
+.lp-classic .cl-spu-close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: #888;
+}
+
+.lp-classic .cl-spu-content { text-align: center; }
+.lp-classic .cl-spu-content img { max-width: 150px; margin: 0 auto 20px; }
+.lp-classic .cl-spu-content h2 { font-size: 32px; font-weight: 600; text-transform: unset; }
+.lp-classic .cl-spu-content p { max-width: 80%; margin: 20px auto; font-size: 18px; }
+.lp-classic .cl-spu-content span { opacity: 0.6; }
+
+.lp-classic .cl-spu-btn {
+  display: inline-block;
+  padding: 15px 50px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-spacing: 2px;
+  color: #000;
+  background: #4ee7ed;
+  border-radius: 50px;
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<meta name="ext-resource-dependency" content="images/doctor-1.png" data-resource-id="doctor1" />
+<meta name="ext-resource-dependency" content="images/doctor-2.png" data-resource-id="doctor2" />
+<meta name="ext-resource-dependency" content="images/doctor-3.png" data-resource-id="doctor3" />
+<meta name="ext-resource-dependency" content="images/trust-1.jpeg" data-resource-id="trust1" />
+<meta name="ext-resource-dependency" content="images/trust-2.jpeg" data-resource-id="trust2" />
+<meta name="ext-resource-dependency" content="images/trust-3.jpeg" data-resource-id="trust3" />
+<style>
+  @font-face { font-family:'Canela'; font-weight:100 300; src: url('fonts/Canela-Thin.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-weight:301 900; src: url('fonts/Canela-Light.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-style:italic; font-weight:100 300; src: url('fonts/Canela-ThinItalic.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Canela'; font-style:italic; font-weight:301 900; src: url('fonts/Canela-LightItalic.otf') format('opentype'); font-display:swap; }
+  @font-face { font-family:'Circular Std'; font-weight:400; src: url('fonts/CircularStd-Book.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:'Circular Std'; font-weight:401 900; src: url('fonts/CircularStd-Medium.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:"Tom's Handwritten"; src: url('fonts/TomsHandwriting.ttf') format('truetype'); font-display:swap; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Circular Std','DM Sans',sans-serif; color:#2c2c2c; background:#ffffff; -webkit-font-smoothing:antialiased; }
+  a { text-decoration:none; color:inherit; }
+  h1,h2 { font-family:'Canela','Playfair Display',serif; } h2 { font-weight:500 !important; } h3,h4 { font-family:'Circular Std','DM Sans',sans-serif; }
+  image-slot { display:block; }
+  @keyframes apc-float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+  @keyframes apc-ping { 0%{ transform:scale(.5); opacity:.65; } 70%{ transform:scale(2.4); opacity:0; } 100%{ transform:scale(2.4); opacity:0; } }
+  @keyframes apc-dotpulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.3); } }
+  .apc-pulse-ring { transform-box:fill-box; transform-origin:center; animation:apc-ping 2.2s cubic-bezier(.4,0,.6,1) infinite; }
+  .apc-pulse-dot { transform-box:fill-box; transform-origin:center; animation:apc-dotpulse 2.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .apc-pulse-ring, .apc-pulse-dot { animation:none; } }
+  /* ---------- Responsive ---------- */
+  [data-hamburger]{ display:none; }
+  @media (max-width: 900px){
+    [style*="repeat(5, 1fr)"]{ grid-template-columns:repeat(3,1fr) !important; }
+    [style*="repeat(4, 1fr)"]{ grid-template-columns:repeat(2,1fr) !important; }
+    [style*="repeat(3, 1fr)"]{ grid-template-columns:repeat(2,1fr) !important; }
+    [style*="1.6fr 1fr 1fr 1.2fr"]{ grid-template-columns:1fr 1fr !important; }
+    [data-desktop-nav]{ display:none !important; }
+    [data-desktop-cta]{ display:none !important; }
+    [data-hamburger]{ display:inline-flex !important; }
+  }
+  @media (max-width: 600px){
+    [style*="repeat(5, 1fr)"]{ grid-template-columns:repeat(2,1fr) !important; }
+    [style*="repeat(4, 1fr)"]{ grid-template-columns:1fr !important; }
+    [style*="repeat(3, 1fr)"]{ grid-template-columns:1fr !important; }
+    [style*="grid-template-columns: 1fr 1fr"]{ grid-template-columns:1fr !important; }
+    [style*="1.6fr 1fr 1fr 1.2fr"]{ grid-template-columns:1fr 1fr !important; }
+    [data-split-card]{ flex-direction:column !important; }
+    [data-split-card] image-slot{ flex:0 0 auto !important; width:100% !important; min-height:0 !important; height:180px !important; }
+    section{ padding-top:58px !important; padding-bottom:58px !important; }
+    h1{ font-size:38px !important; }
+    h2{ font-size:29px !important; }
+    [data-hero-inner]{ padding-top:30px !important; padding-bottom:48px !important; gap:32px !important; }
+    [data-topbar-locations]{ display:none !important; }
+  }
+</style>
+</helmet>
+
+<div style="width:100%;overflow-x:clip;">
+
+  <div style="position:sticky;top:0;z-index:60;">
+  <!-- TOP BAR -->
+  <div style="background:#2c2c2c;color:#c6d4d8;font-size:13.5px;">
+    <div style="max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+        <span style="display:inline-flex;align-items:center;gap:7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96202 44761</span>
+        <span data-topbar-locations style="display:inline-flex;align-items:center;gap:7px;opacity:.85;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Whitefield · Indiranagar · Jayanagar · Sadashivanagar · Dasarahalli</span>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;">
+        <a href="#" style="display:inline-flex;align-items:center;gap:6px;color:#c6d4d8;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.7.9-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.9.9-.9 2.2-.6 3.4.9 2.6 3.2 4.5 5.8 5 .9.1 1.7.1 2.3-.3.4-.2.9-.8 1-1.3.1-.5.1-.9.1-1-.1-.1-.3-.1-.5-.2z"/></svg>Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header style="position:relative;background:#3a8191;box-shadow:0 1px 0 rgba(35,70,84,.2);">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="Alleviate Pain Clinic.dc.html" style="display:flex;align-items:center;">
+        <span style="display:inline-flex;align-items:center;padding:4px 0;"><img src="images/logo-white.png" alt="Alleviate Pain Clinic" style="height:44px;width:auto;display:block;" /></span>
+      </a>
+      <nav data-desktop-nav style="display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px;color:#ffffff;">
+        <a href="Alleviate Pain Clinic.dc.html" style="color:#d2fba4;">Home</a>
+        <a href="#conditions" style-hover="color:#d2fba4">Conditions</a>
+        <a href="#treatments" style-hover="color:#d2fba4">Treatments</a>
+        <a href="#how" style-hover="color:#d2fba4">How It Works</a>
+        <a href="#team" style-hover="color:#d2fba4">Doctors</a>
+        <a href="#locations" style-hover="color:#d2fba4">Clinics</a>
+      </nav>
+      <a data-desktop-cta href="#contact" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 16px rgba(210,251,164,.35);" style-hover="background:#bfec8e">Book Appointment</a>
+      <button data-hamburger onClick="{{ toggleMenu }}" aria-label="Menu" style="background:transparent;border:0;color:#ffffff;cursor:pointer;padding:6px;align-items:center;justify-content:center;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}">
+      <div onClick="{{ closeMenu }}" style="display:flex;flex-direction:column;background:#3a8191;border-top:1px solid rgba(255,255,255,.18);padding:6px 24px 18px;">
+        <a href="Alleviate Pain Clinic.dc.html" style="color:#d2fba4;font-weight:600;font-size:16px;padding:13px 0;">Home</a>
+        <a href="#conditions" style="color:#ffffff;font-weight:600;font-size:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);">Conditions</a>
+        <a href="#treatments" style="color:#ffffff;font-weight:600;font-size:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);">Treatments</a>
+        <a href="#how" style="color:#ffffff;font-weight:600;font-size:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);">How It Works</a>
+        <a href="#team" style="color:#ffffff;font-weight:600;font-size:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);">Doctors</a>
+        <a href="#locations" style="color:#ffffff;font-weight:600;font-size:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);">Clinics</a>
+        <a href="#contact" style="margin-top:14px;background:#d2fba4;color:#2c2c2c;font-weight:700;font-size:15px;padding:14px 20px;border-radius:10px;text-align:center;">Book Appointment</a>
+      </div>
+    </sc-if>
+  </header>
+  </div>
+
+  <!-- 1. HERO -->
+  <section style="{{ heroSecStyle }}">
+    <div style="{{ heroGlowStyle }}"></div>
+    <div data-hero-inner style="max-width:1200px;margin:0 auto;padding:70px 24px 80px;position:relative;display:flex;gap:56px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1 1 460px;min-width:320px;">
+        <div style="{{ heroBadgeStyle }}">
+          <span style="width:7px;height:7px;border-radius:50%;background:#d2fba4;"></span>THE NON-SURGICAL PAIN EXPERTS
+        </div>
+        <h1 style="font-family:'Circular Std','DM Sans',sans-serif;font-size:56px;line-height:1.06;font-weight:400;letter-spacing:-.2px;margin:22px 0 0;">Where Pain Ends<br>and <span style="{{ heroAccentStyle }}">Healing</span> Begins.</h1>
+        <p style="{{ heroSubStyle }}">Experience world-class care in interventional pain management. We relieve chronic pain and restore mobility — <strong style="{{ heroStrongStyle }}">without surgery.</strong></p>
+        <!-- RATING CHIP -->
+        <div style="{{ heroChipStyle }}">
+          <div style="display:flex;gap:2px;">{{ heroStars }}</div>
+          <div style="{{ heroChipTextStyle }}"><strong style="{{ heroChipStrongStyle }}">4.9/5</strong> · rated by 1,200+ patients</div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;">
+          <a href="#contact" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 28px;border-radius:11px;box-shadow:0 10px 24px rgba(210,251,164,.32);" style-hover="background:#bfec8e">Book an Appointment</a>
+          <a href="#conditions" style="{{ heroBtn2Style }}" style-hover="background:rgba(58,129,145,.12)">Explore Conditions We Treat</a>
+        </div>
+        <div style="display:flex;gap:36px;margin-top:40px;flex-wrap:wrap;">
+          <div><div style="{{ heroStatNumStyle }}">15k+</div><div style="{{ heroStatLabelStyle }}">Patients Treated</div></div>
+          <div style="{{ heroDividerStyle }}"></div>
+          <div><div style="{{ heroStatNumStyle }}">5</div><div style="{{ heroStatLabelStyle }}">Clinics in Bangalore</div></div>
+          <div style="{{ heroDividerStyle }}"></div>
+          <div><div style="{{ heroStatNumStyle }}">100%</div><div style="{{ heroStatLabelStyle }}">Non-Surgical Focus</div></div>
+        </div>
+      </div>
+      <div style="flex:1 1 380px;min-width:300px;position:relative;">
+        <image-slot id="apc-hero" src="images/hero.jpeg" style="width:100%;height:440px;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);" shape="rounded" radius="22" placeholder="Drop hero photo — active patient / clinician"></image-slot>
+        <div style="position:absolute;left:-18px;bottom:34px;background:#fff;color:#2c2c2c;padding:16px 20px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:flex;align-items:center;gap:13px;animation:apc-float 5s ease-in-out infinite;">
+          <div style="width:42px;height:42px;border-radius:11px;background:#e3eeea;display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div><div style="font-weight:800;font-family:'Circular Std','DM Sans',sans-serif;font-size:15px;">Cure Without Surgery</div><div style="font-size:13px;color:#66767c;">Regenerative & minimally invasive</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b. CREDIBILITY STRIP -->
+  <div style="background:#2c2c2c;color:#aebfc5;">
+    <div style="max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:center;font-weight:600;font-size:14.5px;">
+      <span style="display:inline-flex;gap:9px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interventional Pain Medicine</span>
+      <span style="display:inline-flex;gap:9px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Regenerative Therapies (PRP · Prolo · Stem Cell)</span>
+      <span style="display:inline-flex;gap:9px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ultrasound-Guided Precision</span>
+      <span style="display:inline-flex;gap:9px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d2fba4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fellowship-Trained Specialists</span>
+    </div>
+  </div>
+
+  <!-- 2. CONDITIONS (self-identification) -->
+  <section id="conditions" style="background:#ffffff;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 50px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Conditions We Treat</div>
+        <h2 style="font-size:40px;font-weight:800;color:#234654;letter-spacing:-1px;margin-top:12px;">Where Does It Hurt?</h2>
+        <p style="font-size:17px;color:#5c6b70;margin-top:14px;line-height:1.6;">Select your area of pain to see how we can help you find relief — without surgery.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;">
+        <sc-for list="{{ conditions }}" as="c" hint-placeholder-count="10">
+          <a href="{{ c.href }}" style="background:#fff;border:1px solid #e3e0d5;border-radius:16px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transition:all .2s;" style-hover="border-color:#234654;box-shadow:0 14px 30px rgba(35,70,84,.12);transform:translateY(-3px)">
+            <div style="width:70px;height:70px;border-radius:50%;background:#e9efe9;display:flex;align-items:center;justify-content:center;">{{ c.icon }}</div>
+            <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:15px;color:#2c2c2c;">{{ c.name }}</div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3a. CURE WITHOUT SURGERY BAND -->
+  <section style="background:#234654;color:#fff;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 50%, rgba(210,251,164,.18), transparent 60%);"></div>
+    <div style="max-width:1200px;margin:0 auto;padding:56px 24px;position:relative;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#d2fba4;text-transform:uppercase;">At Alleviate</div>
+        <h2 style="font-size:38px;font-weight:300;letter-spacing:-.2px;margin-top:10px;line-height:1.1;">We Believe in Cure — <span style="font-family:'Canela','Playfair Display',serif;font-style:italic;font-weight:500;color:#d2fba4;">Without Surgery</span></h2>
+      </div>
+      <a href="#treatments" style="background:#fff;color:#234654;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:11px;white-space:nowrap;" style-hover="background:#e9f1ef">See How We Treat Pain →</a>
+    </div>
+  </section>
+
+  <!-- 3b. REGENERATIVE TREATMENTS (solution) -->
+  <section id="treatments" style="background:#ffffff;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 52px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Regenerative Treatments</div>
+        <h2 style="font-size:40px;font-weight:800;color:#234654;letter-spacing:-1px;margin-top:12px;">Discover the Future of Healing</h2>
+        <p style="font-size:17px;color:#5c6b70;margin-top:14px;line-height:1.6;">Harness your body's own repair mechanisms to relieve pain, promote healing, and deliver lasting relief.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;">
+        <div style="border:1px solid #e3e0d5;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(35,70,84,.06);" style-hover="box-shadow:0 20px 44px rgba(35,70,84,.14)">
+          <image-slot id="apc-prp" style="width:100%;height:190px;" shape="rect" placeholder="PRP therapy photo"></image-slot>
+          <div style="padding:26px;">
+            <div style="width:46px;height:46px;border-radius:12px;background:#234654;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5.5 5 10a5 5 0 0 1-10 0c0-4.5 5-10 5-10z"/></svg></div>
+            <h3 style="font-size:21px;font-weight:700;color:#234654;">Platelet-Rich Plasma</h3>
+            <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:9px;">A concentration of your own platelets that accelerates natural tissue repair and reduces inflammation.</p>
+          </div>
+        </div>
+        <div style="border:1px solid #e3e0d5;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(35,70,84,.06);" style-hover="box-shadow:0 20px 44px rgba(35,70,84,.14)">
+          <image-slot id="apc-prolo" style="width:100%;height:190px;" shape="rect" placeholder="Prolotherapy photo"></image-slot>
+          <div style="padding:26px;">
+            <div style="width:46px;height:46px;border-radius:12px;background:#234654;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M8 12h8M12 8v8"/></svg></div>
+            <h3 style="font-size:21px;font-weight:700;color:#234654;">Prolotherapy</h3>
+            <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:9px;">Regenerative injections that stimulate the body to strengthen and repair weak ligaments and tendons.</p>
+          </div>
+        </div>
+        <div style="border:1px solid #e3e0d5;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(35,70,84,.06);" style-hover="box-shadow:0 20px 44px rgba(35,70,84,.14)">
+          <image-slot id="apc-stem" style="width:100%;height:190px;" shape="rect" placeholder="Stem cell therapy photo"></image-slot>
+          <div style="padding:26px;">
+            <div style="width:46px;height:46px;border-radius:12px;background:#234654;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></div>
+            <h3 style="font-size:21px;font-weight:700;color:#234654;">Stem Cell Therapy</h3>
+            <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:9px;">Advanced cellular therapy that supports regeneration of damaged joints, cartilage, and soft tissue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS (reduce uncertainty) -->
+  <section id="how" style="background:#f7f5f0;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:660px;margin:0 auto 52px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Simple & Reassuring</div>
+        <h2 style="font-size:40px;font-weight:800;color:#234654;letter-spacing:-1px;margin-top:12px;">Your Journey to Pain-Free Living</h2>
+        <p style="font-size:17px;color:#5c6b70;margin-top:14px;line-height:1.6;">Four clear steps — no confusion, no surprises, no surgery.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+        <div style="background:#fff;border:1px solid #e3e0d5;border-radius:18px;padding:30px 26px;position:relative;box-shadow:0 10px 26px rgba(35,70,84,.05);">
+          <div style="position:absolute;top:22px;right:24px;font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:38px;color:#e9ede2;">01</div>
+          <div style="width:52px;height:52px;border-radius:14px;background:#234654;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h.01M12 15h.01M16 15h.01"/></svg></div>
+          <h3 style="font-size:19px;font-weight:700;color:#234654;">Book a Consultation</h3>
+          <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:8px;">Reach out and we'll schedule you at your nearest Bangalore clinic — often same week.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e3e0d5;border-radius:18px;padding:30px 26px;position:relative;box-shadow:0 10px 26px rgba(35,70,84,.05);">
+          <div style="position:absolute;top:22px;right:24px;font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:38px;color:#e9ede2;">02</div>
+          <div style="width:52px;height:52px;border-radius:14px;background:#234654;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3 style="font-size:19px;font-weight:700;color:#234654;">Accurate Diagnosis</h3>
+          <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:8px;">A thorough clinical exam plus ultrasound/imaging to pinpoint the true root cause of your pain.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e3e0d5;border-radius:18px;padding:30px 26px;position:relative;box-shadow:0 10px 26px rgba(35,70,84,.05);">
+          <div style="position:absolute;top:22px;right:24px;font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:38px;color:#e9ede2;">03</div>
+          <div style="width:52px;height:52px;border-radius:14px;background:#234654;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v1h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V5a3 3 0 0 1 3-3z"/><path d="M9 13l2 2 4-4"/></svg></div>
+          <h3 style="font-size:19px;font-weight:700;color:#234654;">Personalised Treatment</h3>
+          <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:8px;">A non-surgical plan built around you — PRP, prolotherapy, radiofrequency, physiotherapy and more.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e3e0d5;border-radius:18px;padding:30px 26px;position:relative;box-shadow:0 10px 26px rgba(35,70,84,.05);">
+          <div style="position:absolute;top:22px;right:24px;font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:38px;color:#e9ede2;">04</div>
+          <div style="width:52px;height:52px;border-radius:14px;background:#234654;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <h3 style="font-size:19px;font-weight:700;color:#234654;">Recovery & Follow-up</h3>
+          <p style="font-size:15px;color:#5c6b70;line-height:1.6;margin-top:8px;">Guided rehabilitation and regular check-ins so your relief is real — and it lasts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. WHY PATIENTS TRUST US -->
+  <section id="trust" style="background:#fff;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 48px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:500;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Why Choose Us</div>
+        <h2 style="font-size:44px;line-height:1.05;font-weight:300;color:#234654;letter-spacing:-.2px;margin-top:12px;">Why Patients <span style="font-family:'Canela','Playfair Display',serif;font-style:italic;color:#3a8191;">Trust Us</span></h2>
+        <p style="font-size:16.5px;color:#5c6b70;line-height:1.6;margin-top:14px;">Expert specialists, modern techniques, and care built entirely around avoiding surgery.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;">
+        <sc-for list="{{ trust }}" as="t" hint-placeholder-count="3">
+          <div>
+            <div style="position:relative;border-radius:18px;overflow:hidden;">
+              <image-slot id="{{ t.slot }}" src="{{ t.img }}" style="width:100%;height:280px;" shape="rect" placeholder="{{ t.title }} photo"></image-slot>
+              <div style="position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#d2fba4;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(35,70,84,.2);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </div>
+            </div>
+            <h3 style="font-family:'Canela','Playfair Display',serif;font-weight:500;font-size:24px;color:#234654;margin-top:20px;">{{ t.title }}</h3>
+            <p style="font-size:15.5px;color:#5c6b70;line-height:1.6;margin-top:8px;">{{ t.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5a. ABOUT (authority) -->
+  <section id="about" style="background:#d2fba4;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:56px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1 1 380px;min-width:300px;position:relative;">
+        <image-slot id="apc-about" style="width:100%;height:420px;border-radius:22px;" shape="rounded" radius="22" placeholder="Clinic / team photo"></image-slot>
+      </div>
+      <div style="flex:1 1 420px;min-width:320px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:500;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Alleviate Pain Clinic</div>
+        <h2 style="font-size:40px;font-weight:300;color:#234654;letter-spacing:-.2px;margin-top:12px;line-height:1.1;">The Non-Surgical <span style="font-family:'Canela','Playfair Display',serif;font-style:italic;color:#234654;">Pain Experts</span></h2>
+        <p style="font-size:17px;color:#3b5540;line-height:1.7;margin-top:18px;">Our aim is to treat pain without surgery and help people suffering from chronic pain regain mobility and enjoy life to the fullest. Our experts use modern techniques that relieve pain without surgery — and create awareness about 'Pain Management' as a concept in the country.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px;">
+          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a8191" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 22px;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:16px;color:#234654;font-weight:600;">Evidence-based, minimally invasive care</span></div>
+          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a8191" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 22px;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:16px;color:#234654;font-weight:600;">Personalised treatment plans for every patient</span></div>
+          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a8191" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 22px;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:16px;color:#234654;font-weight:600;">A multidisciplinary team of specialists</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b. TEAM (authority) -->
+  <section id="team" style="background:#f7f5f0;padding:88px 0;position:relative;overflow:hidden;">
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;margin-bottom:48px;">
+        <div style="max-width:560px;">
+          <h2 style="font-size:44px;font-weight:500;letter-spacing:-.4px;color:#234654;line-height:1.05;">Meet the <span style="font-family:'Canela','Playfair Display',serif;font-style:italic;color:#3a8191;">Exceptional Team</span></h2>
+          <p style="font-size:16.5px;color:#5c6b70;line-height:1.6;margin-top:16px;">Fellowship-trained pain physicians with years of specialised, non-surgical experience.</p>
+        </div>
+        <a href="#contact" style="background:#2c2c2c;color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:100px;white-space:nowrap;" style-hover="background:#000">Meet the Team</a>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevDoc }}" style="position:absolute;left:-14px;top:44%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:4px 2px;">
+          <div style="{{ docTrackStyle }}">
+            <sc-for list="{{ doctors }}" as="d" hint-placeholder-count="4">
+              <div style="position:relative;flex:0 0 360px;width:360px;height:440px;border-radius:18px;overflow:hidden;background:#e9efe9;">
+                <image-slot id="{{ d.slot }}" src="{{ d.img }}" style="width:360px;height:440px;" shape="rect" placeholder="{{ d.name }}"></image-slot>
+                <div style="position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(35,70,84,.16);">
+                  <h3 style="font-size:18px;font-weight:700;color:#234654;">{{ d.name }}</h3>
+                  <p style="font-size:13px;color:#66767c;line-height:1.45;margin-top:4px;min-height:36px;">{{ d.quals }}</p>
+                  <div style="height:1px;background:#e3e0d5;margin:12px 0;"></div>
+                  <a href="#contact" style="display:flex;align-items:center;justify-content:space-between;color:#234654;font-weight:700;font-size:14.5px;">View profile<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a8191" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextDoc }}" style="position:absolute;right:-14px;top:44%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5c. FELLOWSHIP (authority) -->
+  <section id="fellowship" style="background:#fff;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:660px;margin:0 auto 50px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Advancing Excellence in Pain Management</div>
+        <h2 style="font-size:40px;font-weight:800;color:#234654;letter-spacing:-1px;margin-top:12px;">Pain Alleviation Fellowship</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;">
+        <div data-split-card style="display:flex;gap:0;border:1px solid #e3e0d5;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(35,70,84,.06);">
+          <image-slot id="apc-fellow1" style="width:200px;height:100%;min-height:210px;flex:0 0 200px;" shape="rect" placeholder="Fellowship"></image-slot>
+          <div style="padding:28px;display:flex;flex-direction:column;justify-content:flex-start;">
+            <h3 style="font-size:22px;font-weight:700;color:#234654;">Join Alleviate Pain Medicine</h3>
+            <p style="font-size:16px;color:#5c6b70;margin-top:8px;">Fellowship Programme — comprehensive training in interventional pain management.</p>
+            <a href="#" style="color:#234654;font-weight:700;margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">Learn more →</a>
+          </div>
+        </div>
+        <div data-split-card style="display:flex;gap:0;border:1px solid #e3e0d5;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(35,70,84,.06);">
+          <image-slot id="apc-fellow2" style="width:200px;height:100%;min-height:210px;flex:0 0 200px;" shape="rect" placeholder="Course"></image-slot>
+          <div style="padding:28px;display:flex;flex-direction:column;justify-content:flex-start;">
+            <h3 style="font-size:22px;font-weight:700;color:#234654;">2-Day Course</h3>
+            <p style="font-size:16px;color:#5c6b70;margin-top:8px;">Musculoskeletal ultrasound of the extremities — hands-on, practical instruction.</p>
+            <a href="#" style="color:#234654;font-weight:700;margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">View course →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6a. VIDEO TESTIMONIALS (strongest proof first) -->
+  <section style="background:#f7f5f0;padding:88px 0;">
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;margin-bottom:46px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Video Testimonials</div>
+        <h2 style="font-size:40px;font-weight:300;letter-spacing:-.2px;margin-top:12px;"><span style="color:#3a8191;">Happy</span> <span style="color:#234654;">Patients</span></h2>
+      </div>
+      <div style="position:relative;">
+        <button onClick="{{ prevVid }}" style="position:absolute;left:-10px;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div style="overflow:hidden;padding:6px 0;">
+          <div style="{{ trackStyle }}">
+            <sc-for list="{{ videos }}" as="v" hint-placeholder-count="4">
+              <div style="position:relative;flex:0 0 280px;width:280px;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(35,70,84,.12);">
+                <image-slot id="{{ v.id }}" style="width:280px;height:340px;" shape="rect" placeholder="Drop patient video / thumbnail"></image-slot>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(to bottom, rgba(35,70,84,0), rgba(35,70,84,.28));">
+                  <div style="width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.92);background:rgba(35,70,84,.22);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ nextVid }}" style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e3e0d5;box-shadow:0 8px 20px rgba(35,70,84,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="background:#f7f5f0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#234654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6b. WRITTEN REVIEWS -->
+  <section style="background:#141414;color:#fff;padding:84px 0;position:relative;overflow:hidden;">
+    <image-slot id="apc-stories-bg" src="images/stories-bg.jpeg" style="position:absolute;inset:0;width:100%;height:100%;" shape="rect" placeholder="Runners / active-life background"></image-slot>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(20,20,20,.95) 0%, rgba(20,20,20,.6) 32%, rgba(20,20,20,.62) 100%);"></div>
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 50px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:500;letter-spacing:2.5px;font-size:13px;color:#e6eeed;text-transform:uppercase;">Success Stories</div>
+        <h2 style="font-family:'Canela','Playfair Display',serif;font-style:italic;font-size:44px;font-weight:300;letter-spacing:-.2px;margin-top:10px;color:#fff;">Real Relief. Real Stories.</h2>
+        <p style="font-size:16.5px;color:#c9c9c4;line-height:1.6;margin-top:14px;">Hear from patients who found lasting relief and regained mobility — without surgery.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <div style="background:rgba(18,20,19,.66);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:28px;backdrop-filter:blur(6px);box-shadow:0 20px 44px rgba(0,0,0,.28);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <h3 style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:500;font-size:22px;color:#fff;line-height:1.15;">Pain Free<br>At Last</h3>
+              <span style="flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#d2fba4;display:flex;align-items:center;justify-content:center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="#234654"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+            </div>
+            <div style="display:flex;gap:14px;margin-top:22px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 18px;margin-top:3px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div>
+                <p style="font-size:14.5px;line-height:1.6;color:#e6eeed;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;">"{{ r.text }}"</p>
+                <div style="display:flex;gap:2px;color:#d2fba4;margin-top:16px;">{{ stars }}</div>
+                <div style="margin-top:6px;font-size:14px;font-weight:500;font-family:'Circular Std','DM Sans',sans-serif;color:#fff;">{{ r.name }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LOCATIONS (local accessibility trust) -->
+  <section id="locations" style="background:#f7f5f0;padding:88px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 50px;">
+        <div style="font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;color:#3a8191;text-transform:uppercase;">Always Nearby</div>
+        <h2 style="font-size:40px;font-weight:800;color:#234654;letter-spacing:-1px;margin-top:12px;">5 Clinics Across Bangalore</h2>
+        <p style="font-size:17px;color:#5c6b70;margin-top:14px;line-height:1.6;">Expert pain care close to home — choose the branch most convenient for you.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;">
+        <sc-for list="{{ locations }}" as="l" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid #e3e0d5;border-radius:16px;padding:26px 22px;box-shadow:0 10px 26px rgba(35,70,84,.05);display:flex;flex-direction:column;">
+            <div style="width:46px;height:46px;border-radius:12px;background:#e3eeea;display:flex;align-items:center;justify-content:center;color:#234654;margin-bottom:14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3 style="font-size:18px;font-weight:700;color:#234654;">{{ l.name }}</h3>
+            <p style="font-size:14px;color:#66767c;line-height:1.5;margin-top:6px;">{{ l.area }}</p>
+            <a href="#" style="display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:14px;color:#3a8191;font-weight:700;font-size:14px;white-space:nowrap;">Get Directions →</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT / CTA -->
+  <section id="contact" style="background:#234654;color:#fff;padding:84px 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 120%, rgba(210,251,164,.16), transparent 60%);"></div>
+    <div style="max-width:1000px;margin:0 auto;padding:0 24px;text-align:center;position:relative;">
+      <h2 style="font-size:42px;font-weight:300;letter-spacing:-.2px;">Ready to Live Pain-Free?</h2>
+      <p style="font-size:18px;color:#c9d8dc;margin-top:14px;">Book a consultation at any of our five Bangalore clinics. Our specialists are ready to help.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;">
+        <a href="tel:+919620244761" style="background:#fff;color:#234654;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:11px;display:inline-flex;align-items:center;gap:9px;" style-hover="background:#e9f1ef"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a8191" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96202 44761</a>
+        <a href="#" style="background:#d2fba4;color:#2c2c2c;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:11px;" style-hover="background:#bfec8e">Book an Appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#2c2c2c;color:#aebfc5;padding:64px 0 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;">
+      <div>
+        <div style="margin-bottom:20px;">
+          <img src="images/logo-white.png" alt="Alleviate Pain Clinic" style="height:52px;width:auto;display:block;" />
+        </div>
+        <p style="font-size:14.5px;line-height:1.7;max-width:300px;">Non-surgical pain management in Bangalore. We treat chronic pain and restore mobility using modern, minimally invasive techniques.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Explore</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;">
+          <a href="#conditions" style-hover="color:#fff">Conditions</a><a href="#treatments" style-hover="color:#fff">Treatments</a><a href="#how" style-hover="color:#fff">How It Works</a><a href="#about" style-hover="color:#fff">About Us</a><a href="#team" style-hover="color:#fff">Our Doctors</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Conditions</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;">
+          <a href="Back and Spine Pain.dc.html" style-hover="color:#fff">Back &amp; Spine</a><a href="#" style-hover="color:#fff">Neck Pain</a><a href="Shoulder Pain.dc.html" style-hover="color:#fff">Shoulder Pain</a><a href="Knee Pain.dc.html" style-hover="color:#fff">Knee Pain</a><a href="#" style-hover="color:#fff">Headaches</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;">Our Clinics</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;">
+          <span>Whitefield</span><span>Indiranagar</span><span>Jayanagar</span><span>Sadashivanagar</span><span>Dasarahalli</span>
+        </div>
+        <div style="margin-top:16px;font-size:14.5px;color:#fff;font-weight:600;">+91 96202 44761</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:48px;">
+      <div style="max-width:1200px;margin:0 auto;padding:22px 24px;font-size:13.5px;color:#8b9ba1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
+        <span>© 2026 Alleviate Pain Clinic. All rights reserved.</span>
+        <span>Privacy Policy · Terms of Service</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#234654">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#234654"/>
+    <g transform="translate(600 340)" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-190 0 h100 l55 130 l100 -300 l55 170 h130"/>
+    </g>
+    <text x="600" y="560" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="86" font-weight="800" fill="#ffffff" letter-spacing="-2">Alleviate</text>
+    <text x="600" y="628" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="600" letter-spacing="12" fill="#3a8191">PAIN CLINIC</text>
+  </svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroTheme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Cream Premium&quot;, &quot;Dark Azure&quot;], &quot;default&quot;: &quot;Cream Premium&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Premium Look&quot;}, &quot;cleanButtons&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Premium Look&quot;}, &quot;backgroundGlows&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Premium Look&quot;}}">
+class Component extends DCLogic {
+  state = { vid: 0, doc: 0, menuOpen: false };
+  componentDidUpdate() { this._applyPremiumCss(); }
+  _applyPremiumCss() {
+    var clean = this.props.cleanButtons ?? true;
+    var glows = this.props.backgroundGlows ?? false;
+    var css = '';
+    if (clean) css += 'a, button { box-shadow: none !important; }\n';
+    if (!glows) css += 'div[style*="radial-gradient"] { opacity: 0 !important; }\n';
+    var el = document.getElementById('apc-premium-css');
+    if (!el) { el = document.createElement('style'); el.id = 'apc-premium-css'; document.head.appendChild(el); }
+    el.textContent = css;
+  }
+  componentDidMount() {
+    this._applyPremiumCss();
+    if (this._anim) return; this._anim = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = function () {
+      var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+      if (!secs.length) { setTimeout(start, 150); return; }
+      Array.prototype.slice.call(document.querySelectorAll('section [style*="box-shadow"]')).forEach(function (c) {
+        if (c.dataset.mi) return; c.dataset.mi = '1';
+        var base = c.style.transition ? c.style.transition + ', ' : '';
+        c.style.transition = base + 'transform .28s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease';
+        c.addEventListener('mouseenter', function () { c.style.transform = 'translateY(-7px)'; });
+        c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+      });
+      Array.prototype.slice.call(document.querySelectorAll('a, button')).forEach(function (b) {
+        if (b.dataset.mi) return; b.dataset.mi = '1';
+        if (!b.style.transition) b.style.transition = 'transform .18s ease, box-shadow .2s ease, background-color .2s ease, filter .2s ease';
+        b.addEventListener('mousedown', function () { b.style.transform = 'scale(.95)'; });
+        b.addEventListener('mouseup', function () { b.style.transform = ''; });
+        b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+      });
+      if (reduce) return;
+      secs.forEach(function (s) { s.style.opacity = '0'; s.style.transform = 'translateY(36px)'; s.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)'; });
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target; el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el);
+          var kids = Array.prototype.slice.call(el.querySelectorAll('[style*="grid-template-columns"] > *'));
+          kids.forEach(function (k, i) {
+            k.style.opacity = '0'; k.style.transform = 'translateY(28px) scale(.97)';
+            var d = (i % 12) * 0.09;
+            k.style.transition = 'opacity .55s ease ' + d + 's, transform .6s cubic-bezier(.22,.61,.36,1) ' + d + 's';
+            requestAnimationFrame(function () { requestAnimationFrame(function () { k.style.opacity = '1'; k.style.transform = 'none'; }); });
+          });
+        });
+      }, { threshold: 0.1 });
+      secs.forEach(function (s) { io.observe(s); });
+      setTimeout(function () {
+        secs.forEach(function (s) { s.style.opacity = '1'; s.style.transform = 'none'; });
+        Array.prototype.slice.call(document.querySelectorAll('[style*="grid-template-columns"] > *')).forEach(function (k) { k.style.opacity = '1'; k.style.transform = 'none'; });
+      }, 4000);
+    };
+    setTimeout(start, 60);
+  }
+  renderVals() {
+    const body = '<circle cx="12" cy="3.6" r="2"/><path d="M12 5.6V13"/><path d="M12 7.6 7.6 10.6M12 7.6 16.4 10.6"/><path d="M12 13 8.6 20M12 13 15.5 20"/>';
+    const icon = (x, y, ring) => React.createElement('svg', { width:32, height:32, viewBox:'0 0 24 24', fill:'none', stroke:'#234654', strokeWidth:1.5, strokeLinecap:'round', strokeLinejoin:'round', style:{ overflow:'visible' }, dangerouslySetInnerHTML:{ __html: (ring ? '<circle cx="12" cy="11.5" r="9.4" stroke="#3a8191" stroke-opacity=".4" stroke-dasharray="2.5 2.5"/>' : '') + body + '<circle class="apc-pulse-dot" cx="' + x + '" cy="' + y + '" r="2.6" fill="#3a8191" stroke="none"/><circle class="apc-pulse-ring" cx="' + x + '" cy="' + y + '" r="4.4" stroke="#3a8191" stroke-opacity=".55" fill="none"/>' } });
+    const conditions = [
+      { name:'Back Pain', href:'Back and Spine Pain.dc.html', icon: icon(12, 10) },
+      { name:'Neck Pain', href:'#', icon: icon(12, 6) },
+      { name:'Shoulder Pain', href:'Shoulder Pain.dc.html', icon: icon(14.2, 8.6) },
+      { name:'Knee Pain', href:'Knee Pain.dc.html', icon: icon(13.8, 16.4) },
+      { name:'Elbow Pain', href:'#', icon: icon(16.4, 10.6) },
+      { name:'Hand & Wrist', href:'#', icon: icon(7.6, 10.6) },
+      { name:'Hip Pain', href:'#', icon: icon(12, 12.8) },
+      { name:'Foot & Ankle', href:'#', icon: icon(15.5, 20) },
+      { name:'Headaches', href:'#', icon: icon(12, 3.6) },
+      { name:'Chronic Pain', href:'#', icon: icon(12, 9.5, true) },
+    ];
+    const doctors = [
+      { slot:'apc-dr1', name:'Dr. Swagatesh Bastia', quals:'MBBS, MS (Ortho), Fellow in Trauma & Orthopaedics (UK), Fellow in Pain Management' },
+      { slot:'apc-dr2', name:'Dr. Santoshi Kurada', quals:'MBBS, MD, Fellow in Critical Care and Pain Medicine (UK)' },
+      { slot:'apc-dr3', name:'Dr. Faraz Ahmed Syed', quals:'MBBS, MS (Orthopaedics), AO Spine Surgery Fellow (UK)' },
+      { slot:'apc-dr4', name:'Dr. Wiquar Ahmed', quals:'MBBS, DA, FIPM, CIPS' },
+      { slot:'apc-dr5', name:'Dr. Roshan Adappa', quals:'MBBS, MD (Anaesthesiology), FIASP, MMed–Pain Management (UK), EDPM (Belgium)' },
+      { slot:'apc-dr6', name:'Dr. Shubha V Hegde', quals:'MBBS, MD, DNB (Anaesthesia), EDPM-1 (Europe), FIAPM, FIPM, CCEPC' },
+      { slot:'apc-dr7', name:'Dr. Tejaswini', quals:'MBBS, MD, Fellowship in Interventional Pain Management (FIPM)' },
+      { slot:'apc-dr8', name:'Dr. Syed Abdul Hadi', quals:'MBBS, MS in Orthopaedics' },
+      { slot:'apc-dr9', name:'Dr. Pravallika Reddy', quals:'MBBS, MD (Anaesthesiology)' },
+    ];
+    const reviews = [
+      { name:'Ramesh K.', text:'I could walk pain-free after just two sessions. I had been putting off surgery for years — I only wish I\'d come sooner.' },
+      { name:'Anjali M.', text:'No surgery, no downtime — just results. The team explained every step and my back pain is finally gone.' },
+      { name:'Suresh P.', text:'After months of frozen shoulder, I can lift my arm again. Genuinely caring doctors who listen.' },
+    ];
+    const locations = [
+      { name:'Whitefield', area:'ITPL Main Road, Whitefield' },
+      { name:'Indiranagar', area:'100 Ft Road, Indiranagar' },
+      { name:'Jayanagar', area:'4th Block, Jayanagar' },
+      { name:'Sadashivanagar', area:'Sankey Road, Sadashivanagar' },
+      { name:'Dasarahalli', area:'Tumkur Road, Dasarahalli' },
+    ];
+    const star = (k) => React.createElement('svg', { key:k, width:18, height:18, viewBox:'0 0 24 24', fill:'#d2fba4', dangerouslySetInnerHTML:{ __html:'<path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/>' } });
+    const stars = [0,1,2,3,4].map(star);
+    const premium = (this.props.heroTheme ?? 'Cream Premium') !== 'Dark Azure';
+    const heroStar = (k) => React.createElement('svg', { key:k, width:18, height:18, viewBox:'0 0 24 24', fill: premium ? '#3a8191' : '#d2fba4', dangerouslySetInnerHTML:{ __html:'<path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/>' } });
+    const heroStars = [0,1,2,3,4].map(heroStar);
+    const heroSecStyle = premium
+      ? 'background:#f7f5f0;color:#234654;position:relative;'
+      : 'background:#234654;color:#ffffff;position:relative;';
+    const heroGlowStyle = premium
+      ? 'display:none;'
+      : 'position:absolute;inset:0;background:radial-gradient(1100px 500px at 78% -10%, rgba(210,251,164,.16), transparent 60%), radial-gradient(700px 500px at 0% 120%, rgba(58,129,145,.28), transparent 55%);';
+    const heroBadgeStyle = premium
+      ? 'display:inline-flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #e3e0d5;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.4px;color:#3a8191;'
+      : 'display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.4px;color:#e9f1f0;';
+    const heroAccentStyle = premium
+      ? "font-family:'Canela','Playfair Display',serif;font-style:italic;font-weight:600;font-size:1.18em;color:#3a8191;background-image:linear-gradient(transparent 80%, #d2fba4 80%, #d2fba4 92%, transparent 92%);background-repeat:no-repeat;padding:0 .08em;"
+      : "font-family:'Canela','Playfair Display',serif;font-style:italic;font-weight:600;font-size:1.18em;color:#d2fba4;";
+    const heroSubStyle = premium
+      ? 'font-size:19px;line-height:1.6;color:#5c6b70;margin:22px 0 0;max-width:520px;'
+      : 'font-size:19px;line-height:1.6;color:#c9d8dc;margin:22px 0 0;max-width:520px;';
+    const heroStrongStyle = premium ? 'color:#234654;font-weight:700;' : 'color:#fff;font-weight:700;';
+    const heroChipStyle = premium
+      ? 'display:inline-flex;align-items:center;gap:12px;background:#ffffff;border:1px solid #e3e0d5;padding:10px 16px;border-radius:12px;margin-top:26px;'
+      : 'display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:10px 16px;border-radius:12px;margin-top:26px;';
+    const heroChipTextStyle = premium ? 'font-size:14px;color:#5c6b70;' : 'font-size:14px;color:#e9f1f0;';
+    const heroChipStrongStyle = premium ? 'font-weight:700;color:#234654;' : 'font-weight:700;color:#fff;';
+    const heroBtn2Style = premium
+      ? "border:1.5px solid #234654;color:#234654;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 28px;border-radius:11px;"
+      : "border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Circular Std','DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 28px;border-radius:11px;";
+    const heroStatNumStyle = premium
+      ? "font-family:'Canela','Playfair Display',serif;font-weight:500;font-size:34px;color:#234654;"
+      : "font-family:'Circular Std','DM Sans',sans-serif;font-weight:800;font-size:32px;color:#fff;";
+    const heroStatLabelStyle = premium ? 'font-size:13.5px;color:#66767c;font-weight:600;' : 'font-size:13.5px;color:#9fb6bd;font-weight:600;';
+    const heroDividerStyle = premium ? 'width:1px;background:#e3e0d5;' : 'width:1px;background:rgba(255,255,255,.16);';
+    var RES = (typeof window !== 'undefined' && window.__resources) || {};
+    doctors.forEach((d, i) => { var n = (i % 3) + 1; d.img = RES['doctor' + n] || ('images/doctor-' + n + '.png'); });
+    const docMax = Math.max(0, doctors.length - 3);
+    const docPos = Math.min(this.state.doc, docMax);
+    const docTrackStyle = 'display:flex;gap:24px;transition:transform .45s ease;transform:translateX(-' + (docPos * 384) + 'px);';
+    const prevDoc = () => this.setState({ doc: Math.max(0, docPos - 1) });
+    const nextDoc = () => this.setState({ doc: Math.min(docMax, docPos + 1) });
+    const trust = [
+      { slot:'apc-trust1', img: RES.trust1 || 'images/trust-1.jpeg', title:'Minimally Invasive', desc:'Precise, image-guided procedures — no open surgery.' },
+      { slot:'apc-trust2', img: RES.trust3 || 'images/trust-3.jpeg', title:'Faster Recovery', desc:'Same-day procedures with long-term relief.' },
+      { slot:'apc-trust3', img: RES.trust2 || 'images/trust-2.jpeg', title:'Personalized Plans', desc:'Root-cause diagnosis for treatment made for you.' },
+    ];
+    const vidIds = ['hp1','hp2','hp3','hp4','hp5','hp6'];
+    const videos = vidIds.map(id => ({ id }));
+    const maxIdx = Math.max(0, vidIds.length - 4);
+    const vidPos = Math.min(this.state.vid, maxIdx);
+    const trackStyle = 'display:flex;gap:18px;transition:transform .45s ease;transform:translateX(-' + (vidPos * 298) + 'px);';
+    const prevVid = () => this.setState({ vid: Math.max(0, vidPos - 1) });
+    const nextVid = () => this.setState({ vid: Math.min(maxIdx, vidPos + 1) });
+    const menuOpen = this.state.menuOpen;
+    const toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+    const closeMenu = () => this.setState({ menuOpen: false });
+    return { conditions, doctors, reviews, locations, trust, stars, heroStars, videos, trackStyle, prevVid, nextVid, docTrackStyle, prevDoc, nextDoc, menuOpen, toggleMenu, closeMenu,
+      heroSecStyle, heroGlowStyle, heroBadgeStyle, heroAccentStyle, heroSubStyle, heroStrongStyle, heroChipStyle, heroChipTextStyle, heroChipStrongStyle, heroBtn2Style, heroStatNumStyle, heroStatLabelStyle, heroDividerStyle };
+  }
+}
+</script>
+</body>
+</html>

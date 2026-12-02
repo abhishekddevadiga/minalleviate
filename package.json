@@ -1,0 +1,42 @@
+{
+  "name": "alleviate-pain-clinic",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "playwright test",
+    "test:unit": "playwright test tests/booking.unit.spec.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.9.0",
+    "next": "^15.5.20",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "browserslist": [
+    "chrome >= 90",
+    "safari >= 15",
+    "firefox >= 90",
+    "edge >= 90",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.20",
+    "beasties": "^0.4.2",
+    "critters": "^0.0.23",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.20",
+    "playwright": "^1.61.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}

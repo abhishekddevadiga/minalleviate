@@ -1,0 +1,24 @@
+{
+  "pins": {
+    "whitefield": {
+      "x": 90,
+      "y": 59.53
+    },
+    "indiranagar": {
+      "x": 53.22,
+      "y": 60.01
+    },
+    "jayanagar": {
+      "x": 34.72,
+      "y": 77.64
+    },
+    "sadashivanagar": {
+      "x": 32.86,
+      "y": 45.91
+    },
+    "dasarahalli": {
+      "x": 10,
+      "y": 30.36
+    }
+  }
+}

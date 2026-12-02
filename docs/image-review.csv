@@ -1,0 +1,56 @@
+Condition,Provided File,Type,Likely AI (verify),Maps To (data field),Proposed Target Path,Status,Doctor Notes / Sign-off
+Knee,(none supplied — knee already live),card/anatomy,,,public/images/kc-*.png / knee-anatomy.png,ALREADY LIVE,
+Back & Spine,understanding back and spine anatomy.png,anatomy diagram,No (3D medical render),anatomy.img,public/images/back-anatomy.webp,WIRED 2026-07-24,Confirmed plausible lumbar-spine render — LIVE (post-hoc sign-off welcome)
+Back & Spine,lower back pain.png,condition card,Likely AI,conditions.items[Low Back Pain].img,public/images/back-low-back-pain.webp,LIVE (verified 2026-07-25),
+Back & Spine,tail bone.png,condition card,Likely AI,conditions.items[Tail Bone Pain].img,public/images/back-tail-bone.webp,LIVE (verified 2026-07-25),
+Back & Spine,sacroiliac (SI) joint dysfunction.png,condition card,Likely AI,conditions.items[Sacroiliac Joint Dysfunction].img,public/images/back-sacroiliac.webp,LIVE (verified 2026-07-25),
+Back & Spine,Piriformis Syndrome.png,condition card,Likely AI,conditions.items[Piriformis Syndrome].img,public/images/back-piriformis.webp,LIVE (verified 2026-07-25),
+Back & Spine,Spondylolisthesis.png,condition card,Likely AI,conditions.items[Spondylolisthesis].img,public/images/back-spondylolisthesis.webp,LIVE (verified 2026-07-25),
+Back & Spine,Spinal Stenosis.png,condition card,Likely AI,conditions.items[Spinal Stenosis].img,public/images/back-spinal-stenosis.webp,LIVE (verified 2026-07-25),
+Back & Spine,Scoliosis.png,condition card,Likely AI,conditions.items[Scoliosis].img,public/images/back-scoliosis.webp,LIVE (verified 2026-07-25),"Also a near-dup ""Scoliosi.png"" supplied — pick one"
+Back & Spine,Scoliosi.png,condition card (DUPLICATE),Likely AI,conditions.items[Scoliosis].img,(dup of back-scoliosis),REVIEW,Duplicate/typo of Scoliosis.png — discard one
+Back & Spine,Herniated Disc.png,condition card,Likely AI,conditions.items[Herniated Discs].img,public/images/back-herniated-disc.webp,LIVE (verified 2026-07-25),
+Back & Spine,Degenerative Disc Disease.png,condition card,Likely AI,conditions.items[Degenerative Disc Disease].img,public/images/back-degenerative-disc.webp,LIVE (verified 2026-07-25),
+Back & Spine,Myofascial Pain Syndrome.png,condition card,Likely AI,conditions.items[Myofascial Pain Syndrome].img,public/images/back-myofascial.webp,LIVE (verified 2026-07-25),
+Back & Spine,Facet Joint Syndrome.png,condition card,Likely AI,conditions.items[Facet Joint Syndrome].img,public/images/back-facet-joint.webp,LIVE (verified 2026-07-25),
+Back & Spine,Post-Laminectomy Syndrom.png,condition card,Likely AI,conditions.items[Post Laminectomy Syndrome].img,public/images/back-post-laminectomy.webp,LIVE (verified 2026-07-25),Filename typo (Syndrom)
+Back & Spine,Lumbar Radiculopathy.png,condition card,Likely AI,conditions.items[Lumbar Radiculopathy].img,public/images/back-lumbar-radiculopathy.webp,LIVE (verified 2026-07-25),
+Back & Spine,Kyphosis.png,condition card,Likely AI,conditions.items[Kyphosis].img,public/images/back-kyphosis.webp,LIVE (verified 2026-07-25),
+Shoulder,Understanding Neck Anatomy .png,anatomy diagram (WRONG),No (3D render),anatomy.img,public/images/shoulder-anatomy.webp,REVIEW,"MISFILE: this is a NECK anatomy image in the Shoulder folder. Shoulder anatomy image is MISSING — request a real shoulder render"
+Shoulder,frozen shoulder.png,condition card,Likely AI,conditions.items[Frozen Shoulder].img,public/images/shoulder-frozen.webp,LIVE (verified 2026-07-25),
+Shoulder,Rotator Cuff Injury.png,condition card,Likely AI,conditions.items[Rotator Cuff Injuries].img,public/images/shoulder-rotator-cuff.webp,LIVE (verified 2026-07-25),
+Shoulder,"glenoid labrum, tears.png",condition card,Likely AI,conditions.items[Glenoid Labral Tears].img,public/images/shoulder-labral-tears.webp,LIVE (verified 2026-07-25),
+Neck,Understanding Neck Anatomy .png,anatomy diagram,No (3D render),anatomy.img,public/images/neck-anatomy.webp,WIRED 2026-07-24,LIVE (post-hoc sign-off welcome)
+Neck,Cervical Radiculopathy.png,condition card,Likely AI,conditions.items[Cervical Radiculopathy].img,public/images/neck-cervical-radiculopathy.webp,LIVE (verified 2026-07-25),
+Neck,Cervical Facet Joint Syndrome..png,condition card,Likely AI,conditions.items[Cervical Facet Joint Syndrome].img,public/images/neck-cervical-facet.webp,LIVE (verified 2026-07-25),Filename has double dot
+Neck,neck pain.png,condition card,Likely AI,conditions.items[Neck Pain / Injury].img,public/images/neck-pain-injury.webp,LIVE (verified 2026-07-25),
+Elbow,understanding elbow anatomy.png,anatomy diagram,No (3D render),anatomy.img,public/images/elbow-anatomy.webp,WIRED 2026-07-24,LIVE (post-hoc sign-off welcome)
+Elbow,tennis elbow.png,condition card,Yes (AI — confirmed),conditions.items[Tennis Elbow].img,public/images/elbow-tennis.webp,LIVE (verified 2026-07-25),"Confirmed AI: Indian woman, mug grip, elbow pain-glow. Good ""intelligent imaging"" style. Verify anatomy of glow"
+Elbow,golfers elbow.png,condition card,Likely AI,conditions.items[Golfer's Elbow].img,public/images/elbow-golfers.webp,LIVE (verified 2026-07-25),
+Elbow,Ulnar Nerve Entrapment.png,condition card,Likely AI,conditions.items[Ulnar Nerve Entrapment].img,public/images/elbow-ulnar-nerve.webp,LIVE (verified 2026-07-25),
+Elbow,Elbow Bursitis.png,condition card,Likely AI,conditions.items[Elbow Bursitis].img,public/images/elbow-bursitis.webp,LIVE (verified 2026-07-25),
+Hand & Wrist,carpal tunnel syndrome.png,condition card,Likely AI,conditions.items[Carpal Tunnel Syndrome].img,public/images/hw-carpal-tunnel.webp,LIVE (verified 2026-07-25),
+Hand & Wrist,De Quervain_s Tenosynovitis.png,condition card,Likely AI,conditions.items[De Quervain's Tenosynovitis].img,public/images/hw-de-quervains.webp,LIVE (verified 2026-07-25),
+Hand & Wrist,wrist tendonitis.png,condition card,Likely AI,conditions.items[Wrist Tendinitis].img,public/images/hw-wrist-tendinitis.webp,LIVE (verified 2026-07-25),
+Hand & Wrist,Hand & wrist Aritiis.png,condition card,Likely AI,conditions.items[Hand & Wrist Arthritis].img,public/images/hw-arthritis.webp,LIVE (verified 2026-07-25),Filename typo (Aritiis)
+Hand & Wrist,(none — no hand/wrist anatomy image supplied),anatomy,,anatomy.img,(currently no anatomy img in data),MISSING,Optional: request a hand/wrist anatomy render
+Hip,Hip osteoarthritis.png,condition card,Likely AI,conditions.items[Hip Osteoarthritis].img,public/images/hip-osteoarthritis.webp,LIVE (verified 2026-07-25),
+Hip,Hip-Bursitis.png,condition card,Likely AI,conditions.items[Hip Bursitis].img,public/images/hip-bursitis.webp,LIVE (verified 2026-07-25),
+Hip,Hip tendonitis.png,condition card,Likely AI,conditions.items[Hip Tendinitis].img,public/images/hip-tendinitis.webp,LIVE (verified 2026-07-25),
+Hip,Hip impingement.png,condition card,Likely AI,conditions.items[Hip Impingement].img,public/images/hip-impingement.webp,LIVE (verified 2026-07-25),
+Hip,"ChatGPT Image Jul 20, 2026, 11_50_58 PM.png",photo (WRONG),Yes (AI),(none — depicts a FOOT),(no hip target),REVIEW,"MISFILE: shows a FOOT physiotherapy scene (foot roller), not a hip. Does not belong in Hip. Possibly for Foot & Ankle"
+Hip,(none — no hip anatomy image supplied),anatomy,,anatomy.img,(currently no anatomy img in data),MISSING,Optional: request a hip anatomy render
+Foot & Ankle,plantar fasciitis.jpg,condition card,Likely AI,conditions.items[Plantar Fasciitis].img,public/images/fa-plantar-fasciitis.webp,LIVE (verified 2026-07-25),Only JPG in batch
+Foot & Ankle,Achilles tendonitis.png,condition card,Likely AI,conditions.items[Achilles Tendonitis].img,public/images/fa-achilles.webp,LIVE (verified 2026-07-25),
+Foot & Ankle,Retrocalcaneal.png,condition card,Likely AI,conditions.items[Retrocalcaneal Bursitis].img,public/images/fa-retrocalcaneal.webp,LIVE (verified 2026-07-25),
+Foot & Ankle,Ankle Sprains & Instability.png,condition card,Likely AI,conditions.items[Ankle Sprains & Instability].img,public/images/fa-ankle-sprains.webp,LIVE (verified 2026-07-25),
+Headaches,Migraine Treatment.png,condition card,Likely AI,conditions.items[Migraine].img,public/images/hd-migraine.webp,LIVE (verified 2026-07-25),
+Headaches,Trigeminal Neuralgia.png,condition card,Likely AI,conditions.items[Trigeminal Neuralgia].img,public/images/hd-trigeminal.webp,LIVE (verified 2026-07-25),
+Headaches,Tension-Type Headache.png,condition card,Likely AI,conditions.items[Tension-Type Headache].img,public/images/hd-tension.webp,LIVE (verified 2026-07-25),
+Headaches,cervicogenic Headache.png,condition card,Likely AI,conditions.items[Cervicogenic Headache].img,public/images/hd-cervicogenic.webp,LIVE (verified 2026-07-25),
+Headaches,Occipital neuralgia.png,condition card,Likely AI,conditions.items[Occipital Neuralgia].img,public/images/hd-occipital.webp,LIVE (verified 2026-07-25),
+Chronic Pain,fibromyalgia.png,condition card,Likely AI,conditions.items[Fibromyalgia].img,public/images/ch-fibromyalgia.webp,LIVE (verified 2026-07-25),
+Chronic Pain,Trigger point therapy.png,condition card,Likely AI,conditions.items[Myofascial Trigger Points].img,public/images/ch-trigger-points.webp,LIVE (verified 2026-07-25),
+Chronic Pain,Peripheral neuralgia.png,condition card,Likely AI,conditions.items[Peripheral Neuralgia].img,public/images/ch-peripheral-neuralgia.webp,LIVE (verified 2026-07-25),
+Chronic Pain,osteoporosis.png,condition card,Likely AI,conditions.items[Osteoporosis].img,public/images/ch-osteoporosis.webp,LIVE (verified 2026-07-25),
+Chronic Pain,Chronic chest pain.png,condition card,Likely AI,conditions.items[Chronic Chest Pain].img,public/images/ch-chest-pain.webp,LIVE (verified 2026-07-25),
