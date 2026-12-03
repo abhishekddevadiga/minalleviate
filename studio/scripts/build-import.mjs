@@ -270,6 +270,10 @@ for (const c of localContentPages) docs.push(articleDoc("contentPage", c, { grou
 for (const c of localStaffProfiles) docs.push(articleDoc("staffProfile", { ...c, faqs: [] }));
 for (const c of localClinics) docs.push(articleDoc("clinicPage", c, { area: c.area, condition: c.condition }));
 
+// The Google reviews, one document each, keeping their number as the id.
+const masterReviews = JSON.parse(readFileSync(join(site, "data", "reviews", "master.json"), "utf8"));
+for (const r of masterReviews) docs.push(clean({ _id: `review-${r.id}`, _type: "patientReview", ...r }));
+
 // The content modules (data/aboutPage.ts, ...): one document each holding the
 // values the module exports, or one per page for a collection
 // (studio/content-modules.mjs).
@@ -297,4 +301,4 @@ for (const t of localTreatments) {
 
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${count("clinicPage")} clinic pages, ${docs.filter((d) => d._type.endsWith("Content")).length} content-module documents, the home page and the site settings.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${count("clinicPage")} clinic pages, ${count("patientReview")} reviews, ${docs.filter((d) => d._type.endsWith("Content")).length} content-module documents, the home page and the site settings.`);

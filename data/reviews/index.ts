@@ -5,6 +5,9 @@
 // thing ships to every visitor's browser. Pick the few reviews on the server and
 // pass them down as props.
 import raw from "./master.json";
+// The same list as edited in Sanity ("Patient review"), written by
+// scripts/sanity-pull.mjs at build time; `[]` when Sanity is not connected.
+import cmsReviews from "@/data/cms/reviews.json";
 import { AD_FLAGGED, AD_FLAGGED_IN_REVIEWS } from "@/data/landingV2/adSafe";
 import { doctors } from "@/data/doctors";
 import { staffProfiles } from "@/data/staff";
@@ -26,7 +29,7 @@ export type MasterReview = {
   suitableForWebsite: string | null;
 };
 
-const all = raw as MasterReview[];
+const all = ((cmsReviews as unknown[]).length ? cmsReviews : raw) as MasterReview[];
 
 export const CONDITION_SLUGS = [
   "back-and-spine-pain",
