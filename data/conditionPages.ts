@@ -1,6 +1,13 @@
 import { treatmentSteps, consultOffer, type TreatmentStep, type ConsultOffer } from "@/data/conversionContent";
+import { withCmsBySlug } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time, keyed by slug; `{}` when
+// Sanity is not connected.
+import cmsConditions from "@/data/cms/conditions.json";
 
-// Content for the condition landing pages. Knee/Shoulder/Back copy is verbatim
+// Content for the condition landing pages. Editors manage it in Sanity
+// ("Condition page"); the copy below is the local version the build falls back
+// on, and what the import copied in (studio/scripts/build-import.mjs).
+// Knee/Shoulder/Back copy is verbatim
 // from the design handoff; the rest is authored in the same voice from the
 // clinic's existing site content. Icons are raw inner-SVG strings.
 
@@ -1241,7 +1248,7 @@ export const chronic: ConditionPage = {
   reviewVideoCount: 6,
 };
 
-export const conditionPages: Record<string, ConditionPage> = {
+export const localConditionPages: Record<string, ConditionPage> = {
   "back-and-spine-pain": back,
   "neck-pain": neck,
   "shoulder-pain": shoulder,
@@ -1253,6 +1260,30 @@ export const conditionPages: Record<string, ConditionPage> = {
   "headaches": headache,
   "chronic-pain": chronic,
 };
+
+/** The ten hubs: Sanity's version laid over the local copy (lib/cms.ts). */
+export const conditionPages: Record<string, ConditionPage> = Object.fromEntries(
+  Object.entries(withCmsBySlug(localConditionPages, cmsConditions)).map(([slug, p]) => [slug, withIcons(p, localConditionPages[slug])]),
+);
+
+/**
+ * Icons stay in code. Each item gets the icon its local twin has (matched by
+ * its text, so reordering keeps them); an item an editor reworded or added
+ * takes the icon of the slot it sits in.
+ */
+function withIcons(p: ConditionPage, local: ConditionPage): ConditionPage {
+  const pick = <T extends { icon?: string }>(items: T[], localItems: T[], key: (x: T) => string) => {
+    const byKey = new Map(localItems.map((x) => [key(x), x.icon]));
+    return items.map((it, i) => ({ ...it, icon: byKey.get(key(it)) ?? localItems[i % localItems.length]?.icon ?? "" }));
+  };
+  const steps = local.treatmentSteps ?? treatmentSteps;
+  return {
+    ...p,
+    warnings: { ...p.warnings, items: pick(p.warnings.items, local.warnings.items, (w) => w.text) },
+    diffs: { ...p.diffs, items: pick(p.diffs.items, local.diffs.items, (d) => d.title) },
+    ...(p.treatmentSteps ? { treatmentSteps: pick(p.treatmentSteps, steps, (t) => t.title) } : {}),
+  };
+}
 
 // Concern dropdown options (booking form). The page's own concern is listed first.
 export const concernOptions = [

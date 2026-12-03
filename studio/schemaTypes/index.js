@@ -6,8 +6,10 @@ import { doctor } from "./doctor.js";
 import { location } from "./location.js";
 import { siteSettings } from "./siteSettings.js";
 import { homePage } from "./homePage.js";
+import { conditionPage } from "./conditionPage.js";
+import { subConditionPage } from "./subConditionPage.js";
 
-export const schemaTypes = [blockContent, figure, photo, siteSettings, homePage, blogPost, doctor, location];
+export const schemaTypes = [blockContent, figure, photo, siteSettings, homePage, conditionPage, subConditionPage, blogPost, doctor, location];
 
 /** Documents there is exactly one of, opened straight from the sidebar. Their id is their type. */
 export const singletons = [

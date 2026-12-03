@@ -33,10 +33,13 @@ if (!projectId && !pullFile) {
   process.exit(0);
 }
 
-// Page documents (there is one of each) and the file each is written to.
+// Page documents and the file each type is written to. A type there is one of
+// is written as that document; a type with one document per page (`bySlug`)
+// as an object keyed by the page's slug.
 const PAGES = {
-  siteSettings: "site.json",
-  homePage: "home.json",
+  siteSettings: { file: "site.json" },
+  homePage: { file: "home.json" },
+  conditionPage: { file: "conditions.json", bySlug: true },
 };
 
 // ------------------------------------------------------------------ fetch
@@ -46,7 +49,7 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const types = ["blogPost", "doctor", "location", ...Object.keys(PAGES)];
+  const types = ["blogPost", "doctor", "location", "subConditionPage", ...Object.keys(PAGES)];
   const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
@@ -233,14 +236,70 @@ const write = (file, data) => writeFileSync(join(root, "data", "cms", file), JSO
 write("blog-posts.json", posts);
 write("doctors.json", doctors);
 write("locations.json", locations);
+// Sub-condition pages: article-shaped, so converted by hand like the posts.
+// Keyed "parent/slug" (data/innerConditions.ts).
+/** Rich text -> the migrated body shape: one {t, text, html?} per paragraph or list item. */
+function articleBody(blocks) {
+  const body = [];
+  for (const b of blocks ?? []) {
+    if (b._type !== "block") continue;
+    const text = (b.children ?? []).map((c) => c.text ?? "").join("");
+    if (!text.trim()) continue;
+    const t = b.listItem ? "li" : "p";
+    const wrapped = html([{ ...b, listItem: undefined, level: undefined, style: "normal" }]);
+    const inner = wrapped.replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+    body.push(inner === escapeHTML(text) ? { t, text } : { t, text, html: inner });
+  }
+  return body;
+}
+const subConditions = Object.fromEntries(
+  of("subConditionPage").map((d) => {
+    const up = asset(d.img?.image);
+    return [
+      `${d.parent}/${slug(d)}`,
+      clean({
+        name: d.name,
+        title: d.title,
+        metaTitle: d.metaTitle,
+        metaDesc: d.metaDesc,
+        img: up?.src ?? d.img?.url,
+        imgWidth: up?.width,
+        imgHeight: up?.height,
+        sections: (d.sections ?? []).map((s) => {
+          const body = articleBody(s.body);
+          return clean({
+            heading: s.heading,
+            level: s.level && s.level > 2 ? s.level : undefined,
+            paragraphs: body.filter((x) => x.t === "p").map((x) => x.text),
+            bullets: body.filter((x) => x.t === "li").map((x) => x.text),
+            figures: figures(s.figures),
+            body,
+          });
+        }),
+        faqs: (d.faqs ?? []).map((f) => clean({ q: f.q ?? "", a: f.a ?? "", bullets: f.bullets })),
+        videos: (d.videos ?? []).map((v) => ({ id: v.id, title: v.title ?? "" })),
+        reviews: (d.reviews ?? []).map((r) => ({ name: r.name ?? "", quote: r.quote ?? "" })),
+      }),
+    ];
+  }),
+);
+write("sub-conditions.json", subConditions);
+
 // A page not imported yet is written as {}, and the site uses its local copy.
 const pages = [];
-for (const [type, file] of Object.entries(PAGES)) {
-  const doc = docs.find((d) => d._type === type);
-  write(file, (doc && plain(doc)) ?? {});
-  if (doc) pages.push(type);
+for (const [type, { file, bySlug }] of Object.entries(PAGES)) {
+  if (bySlug) {
+    const list = of(type);
+    write(file, Object.fromEntries(list.map((d) => [slug(d), plain({ ...d, slug: undefined }) ?? {}])));
+    if (list.length) pages.push(`${list.length} ${type}`);
+  } else {
+    const doc = docs.find((d) => d._type === type);
+    write(file, (doc && plain(doc)) ?? {});
+    if (doc) pages.push(type);
+  }
 }
 console.log(
   `[sanity] pulled ${posts.length} posts, ${doctors.length} doctors, ${locations.length} clinics` +
+    `, ${Object.keys(subConditions).length} sub-condition pages` +
     (pages.length ? `, and ${pages.join(", ")}.` : ". No page documents yet: run the Sanity import."),
 );

@@ -8,6 +8,14 @@
 // hubs (back-and-spine-conditions -> back-and-spine-pain, chronic-pain-conditions
 // -> chronic-pain). `legacyPath` keeps the original URL; next.config.mjs
 // redirects those two prefixes.
+//
+// Once Sanity is connected the pages are edited there ("Sub-condition page"),
+// and this copy is only the fallback and the source of the first import. Re-running
+// the migration would not change what the site shows.
+
+import { withCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cmsInner from "@/data/cms/sub-conditions.json";
 
 export type InnerSection = {
   /** Absent on the lead section — copy that ran before the first subheading. */
@@ -73,7 +81,7 @@ export type InnerCondition = {
   reviews?: { name: string; quote: string }[];
 };
 
-export const innerConditions: InnerCondition[] = [
+export const localInnerConditions: InnerCondition[] = [
   {
     slug: "degenerative-disc-disease",
     parent: "back-and-spine-pain",
@@ -2259,6 +2267,14 @@ export const innerConditions: InnerCondition[] = [
     ],
   },
 ];
+
+/**
+ * The pages as the site shows them: each one's Sanity version ("Sub-condition
+ * page") laid over the copy above (lib/cms.ts). Keyed "parent/slug".
+ */
+export const innerConditions: InnerCondition[] = localInnerConditions.map((c) =>
+  withCms(c, (cmsInner as Record<string, unknown>)[`${c.parent}/${c.slug}`]),
+);
 
 /** All sub-conditions belonging to a hub, in source order. */
 export function innerByParent(parent: string): InnerCondition[] {
