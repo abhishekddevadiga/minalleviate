@@ -7,10 +7,10 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /** Every lead that matches the filters on the page, not only the page shown. */
-export function GET(req: Request) {
+export async function GET(req: Request) {
   if (!isSignedIn(req)) return seeOther("/admin/login/");
   const sp = new URL(req.url).searchParams;
-  const { rows } = findLeads(parseFilters(sp), true);
+  const { rows } = await findLeads(parseFilters(sp), true);
   const name = `alleviate-leads-${clinicToday()}`;
   const headers = (type: string, ext: string) => ({
     ...NO_STORE,

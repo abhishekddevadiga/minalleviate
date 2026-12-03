@@ -40,7 +40,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alleviatepainclinic
 // to be repointed at cutover anyway - which lifts this at the same moment,
 // rather than leaving a separate flag behind to noindex production by accident.
 const PRODUCTION_HOSTS = new Set(["alleviatepainclinic.com", "www.alleviatepainclinic.com"]);
-const isLiveDomain = PRODUCTION_HOSTS.has(new URL(siteUrl).hostname);
+// On Vercel, only the production deployment with the variable set explicitly
+// can be live: a preview build, or a first deploy before anyone has set
+// NEXT_PUBLIC_SITE_URL, would otherwise fall back to the live hostname above.
+const vercelNotLive =
+  !!process.env.VERCEL && (process.env.VERCEL_ENV !== "production" || !process.env.NEXT_PUBLIC_SITE_URL);
+const isLiveDomain = PRODUCTION_HOSTS.has(new URL(siteUrl).hostname) && !vercelNotLive;
 
 const title = "Alleviate Pain Clinic - Non-Surgical Pain Management in Bangalore";
 const description =

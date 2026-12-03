@@ -132,7 +132,7 @@ export async function POST(req: Request) {
 
   // Copies first, CRM second: the client asked that every lead be saved
   // before the hand-off, "no matter what". Neither copy needs the network.
-  // The SQLite row is the copy the team reads on /admin/leads/, and Pabbly's
+  // The database row is the copy the team reads on /admin/leads/, and Pabbly's
   // result goes on that row afterwards, so "did this lead reach the CRM?" has
   // an answer outside Pabbly's dashboard.
   //
@@ -140,9 +140,9 @@ export async function POST(req: Request) {
   // broken webhook or an unreachable database is ours to fix, not theirs to
   // retry, and a second submission would only double up in the CRM.
   await writeLeadFile(record);
-  const stored = recordLead(record, page?.pathname ?? "");
+  const stored = await recordLead(record, page?.pathname ?? "");
   const delivery = await deliverToWebhook(id, record);
-  if (stored) recordDelivery(id, delivery);
+  if (stored) await recordDelivery(id, delivery);
 
   return NextResponse.json({ ok: true, id });
 }

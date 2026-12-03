@@ -81,7 +81,12 @@ export const blogCategories = [
 // Posts migrated from the WordPress site by scripts/migrate-posts.mjs. Kept as
 // JSON rather than a TS literal purely for size — 313 posts as an object
 // literal slows tsc down for nothing, since none of it is authored by hand.
-import migrated from "./blog-posts.json";
+import localPosts from "./blog-posts.json";
+// Written by scripts/sanity-pull.mjs at build time when Sanity is connected.
+// Empty means "not connected": the migrated posts above are used instead.
+import cmsPosts from "./cms/blog-posts.json";
+
+const migrated: BlogPost[] = cmsPosts.length ? (cmsPosts as unknown as BlogPost[]) : (localPosts as BlogPost[]);
 
 /**
  * Template posts, not published content.
@@ -105,7 +110,7 @@ const authoredPosts: BlogPost[] = [];
 const authoredSlugs = new Set(authoredPosts.map((p) => p.slug));
 export const blogPosts: BlogPost[] = [
   ...authoredPosts,
-  ...(migrated as BlogPost[]).filter((p) => !authoredSlugs.has(p.slug)),
+  ...migrated.filter((p) => !authoredSlugs.has(p.slug)),
 ];
 
 

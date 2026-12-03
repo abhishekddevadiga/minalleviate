@@ -1,26 +1,23 @@
-// Durable copies of every callback request, both on the server's own disk: a
-// line in a file, then a row in a SQLite database. The admin page
-// (app/admin/leads) reads the database.
+// Durable copies of every callback request. The admin page (app/admin/leads)
+// reads the database.
 //
-// Why on the server and not a hosted database: the Supabase project this
-// replaced stopped resolving in DNS in October 2026, and every lead after that
-// failed to reach it without anyone noticing. A file on the app's own disk has
-// no network to fail. The cost is that both copies sit on one disk: the
-// off-server backup of /var/lib/alleviate is set up outside this repo.
+// On Vercel (DATABASE_URL set): one row in a hosted Postgres database. A
+// serverless function has no disk that outlives the request.
 //
-// Both paths sit outside /root on purpose: scripts/deploy.sh syncs /root with
-// `rsync --delete`, and a file in a synced folder would vanish on the next
-// deploy. The service runs as root, so it may create the folder. LEAD_FILE and
-// LEAD_DB move them for the test server.
+// Locally and in tests (no DATABASE_URL): a line in LEAD_FILE, then a row in a
+// SQLite file at LEAD_DB. See lib/leadDb.ts.
+//
+// The earlier Supabase store stopped resolving in DNS in October 2026 and
+// leads after that failed silently. Whatever database DATABASE_URL points at,
+// every write failure is logged, and the CRM hand-off still runs.
 
-import Database from "better-sqlite3";
-import { chmodSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { adFields, type SanitizedBooking } from "@/lib/booking";
+import { leadDb, usesPostgres, type LeadDb } from "@/lib/leadDb";
 
 const LEAD_FILE = process.env.LEAD_FILE || "/var/lib/alleviate/leads.jsonl";
-const LEAD_DB = process.env.LEAD_DB || "/var/lib/alleviate/leads.db";
 
 export type Delivery = {
   ok: boolean;
@@ -53,6 +50,8 @@ const reason = (e: unknown) => (e instanceof Error ? ("code" in e ? String(e.cod
  * Never throws: a full disk must not cost the clinic the lead's CRM hand-off.
  */
 export async function writeLeadFile(record: { id: string }): Promise<boolean> {
+  // On Vercel there is no lasting disk: the hosted database is the durable copy.
+  if (usesPostgres()) return false;
   // ponytail: one file that only grows, about 1 KB a lead; rotate it if it ever matters.
   try {
     await mkdir(dirname(LEAD_FILE), { recursive: true, mode: 0o700 });
@@ -64,46 +63,13 @@ export async function writeLeadFile(record: { id: string }): Promise<boolean> {
   }
 }
 
-// Empty strings, not NULL, for a blank field: the dashboard filters compare
-// with `=`, and NULL never equals anything. crm_ok is the one exception.
-const SCHEMA = `
-CREATE TABLE IF NOT EXISTS leads (
-  id             TEXT PRIMARY KEY,   -- APC-..., the same id as the Pabbly task
-  received_at    TEXT NOT NULL,      -- ISO 8601 in UTC, so text order is time order
-  name           TEXT NOT NULL,
-  dial_code      TEXT NOT NULL,      -- '+91'
-  phone          TEXT NOT NULL,      -- the national number, digits only
-  email          TEXT NOT NULL,
-  condition      TEXT NOT NULL,
-  location       TEXT NOT NULL,      -- the clinic picked in the form
-  doctor         TEXT NOT NULL,
-  preferred_date TEXT NOT NULL,      -- YYYY-MM-DD
-  preferred_time TEXT NOT NULL,
-  pain_duration  TEXT NOT NULL,
-  scans          TEXT NOT NULL,
-  notes          TEXT NOT NULL,
-  form           TEXT NOT NULL,      -- which form: lp_hero_form, book_modal, ...
-  lead_source    TEXT NOT NULL,      -- Google / Facebook / Instagram / Website
-  campaign       TEXT NOT NULL,      -- utm_campaign, else the Google Ads campaign name or id
-  landing_page   TEXT NOT NULL,      -- the first page this browser saw on the site, path only
-  page           TEXT NOT NULL,      -- the page the form was sent from, path only
-  payload        TEXT NOT NULL,      -- the exact JSON Pabbly got
-  crm_ok         INTEGER,            -- 1 sent, 0 failed, NULL not recorded
-  crm_status     INTEGER,            -- the HTTP status Pabbly returned
-  crm_error      TEXT                -- timeout or network error, when there was no status
-);
-CREATE INDEX IF NOT EXISTS leads_received_at ON leads (received_at);
-`;
-
 // A lead already there is left as it is, except for a blank page: the first
 // booking after a restart opens the database, and that import copies in the
 // booking's own file line, which has no page, a moment before this insert.
 const INSERT = `INSERT INTO leads (id, received_at, name, dial_code, phone, email, condition,
   location, doctor, preferred_date, preferred_time, pain_duration, scans, notes, form, lead_source,
   campaign, landing_page, page, payload)
-VALUES (@id, @received_at, @name, @dial_code, @phone, @email, @condition, @location, @doctor,
-  @preferred_date, @preferred_time, @pain_duration, @scans, @notes, @form, @lead_source, @campaign,
-  @landing_page, @page, @payload)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT (id) DO UPDATE SET page = excluded.page WHERE leads.page = '' AND excluded.page != ''`;
 
 /**
@@ -138,47 +104,41 @@ function toRow(r: LeadRecord, page = "") {
   };
 }
 
-let db: Database.Database | undefined;
+/** toRow's values in INSERT's column order. */
+const insertArgs = (r: ReturnType<typeof toRow>) => [
+  r.id, r.received_at, r.name, r.dial_code, r.phone, r.email, r.condition, r.location, r.doctor,
+  r.preferred_date, r.preferred_time, r.pain_duration, r.scans, r.notes, r.form, r.lead_source,
+  r.campaign, r.landing_page, r.page, r.payload,
+];
+
+let fileImported = false;
 
 /**
- * The lead database, opened on first use. Never at import time: `next build`
- * loads this module, and the build machine has no /var/lib/alleviate.
+ * The lead database. On local disk (no DATABASE_URL), the first open also
+ * copies in every line of LEAD_FILE the database lacks: it fills a new
+ * database with leads saved before it existed, and heals a row that failed to
+ * write while its line did not.
  */
-export function leadDb(): Database.Database {
-  if (db) return db;
-  mkdirSync(dirname(LEAD_DB), { recursive: true, mode: 0o700 });
-  const conn = new Database(LEAD_DB);
-  // Before WAL mode: SQLite gives the -wal and -shm files the database's mode.
-  chmodSync(LEAD_DB, 0o600);
-  // WAL lets the dashboard read while a booking writes, with no lock between them.
-  conn.pragma("journal_mode = WAL");
-  conn.pragma("busy_timeout = 5000");
-  conn.exec(SCHEMA);
-  importLeadFile(conn);
-  db = conn;
-  return conn;
+export async function openLeads(): Promise<LeadDb> {
+  const db = await leadDb();
+  if (!fileImported && !usesPostgres()) {
+    fileImported = true;
+    await importLeadFile(db);
+  }
+  return db;
 }
 
-/**
- * Copy every line of LEAD_FILE that the database lacks, once per process
- * start. It fills a new database with the leads saved before it existed, and
- * it heals a lead whose row failed to write while its line did not.
- */
-function importLeadFile(conn: Database.Database) {
+async function importLeadFile(db: LeadDb) {
   if (!existsSync(LEAD_FILE)) return;
-  // ponytail: reads the whole file at each start, about 1 KB a lead; fine for years of leads.
-  const insert = conn.prepare(INSERT);
   let added = 0;
-  conn.transaction(() => {
-    for (const line of readFileSync(LEAD_FILE, "utf8").split("\n")) {
-      if (!line.trim()) continue;
-      try {
-        added += insert.run(toRow(JSON.parse(line))).changes;
-      } catch {
-        // A line cut short by a crash mid-write. The rest still count.
-      }
+  for (const line of readFileSync(LEAD_FILE, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    try {
+      added += await db.run(INSERT, insertArgs(toRow(JSON.parse(line))));
+    } catch {
+      // A line cut short by a crash mid-write. The rest still count.
     }
-  })();
+  }
   if (added) console.info(`[lead] imported ${added} from ${LEAD_FILE}`);
 }
 
@@ -189,9 +149,9 @@ function importLeadFile(conn: Database.Database) {
  * Never throws, for the same reason as writeLeadFile. A retried submission
  * carries the same id and is ignored.
  */
-export function recordLead(record: LeadRecord, page = ""): boolean {
+export async function recordLead(record: LeadRecord, page = ""): Promise<boolean> {
   try {
-    leadDb().prepare(INSERT).run(toRow(record, page));
+    await (await openLeads()).run(INSERT, insertArgs(toRow(record, page)));
     return true;
   } catch (e) {
     console.error(`[lead] ${record.id} db insert ${reason(e)}`);
@@ -200,11 +160,12 @@ export function recordLead(record: LeadRecord, page = ""): boolean {
 }
 
 /** Store what the Pabbly hand-off did on the lead's row. */
-export function recordDelivery(id: string, delivery: Delivery): boolean {
+export async function recordDelivery(id: string, delivery: Delivery): Promise<boolean> {
   try {
-    leadDb()
-      .prepare("UPDATE leads SET crm_ok = ?, crm_status = ?, crm_error = ? WHERE id = ?")
-      .run(delivery.ok ? 1 : 0, delivery.status ?? null, delivery.error ?? null, id);
+    await (await openLeads()).run(
+      "UPDATE leads SET crm_ok = ?, crm_status = ?, crm_error = ? WHERE id = ?",
+      [delivery.ok ? 1 : 0, delivery.status ?? null, delivery.error ?? null, id],
+    );
     return true;
   } catch (e) {
     console.error(`[lead] ${id} db update ${reason(e)}`);

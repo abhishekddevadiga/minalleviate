@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/sanity-pull.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -11,8 +12,8 @@
     "test:unit": "playwright test tests/booking.unit.spec.ts"
   },
   "dependencies": {
-    "better-sqlite3": "12.9.0",
     "next": "^15.5.20",
+    "postgres": "^3.4.10",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
@@ -25,6 +26,7 @@
   ],
   "devDependencies": {
     "@playwright/test": "^1.61.1",
+    "@portabletext/to-html": "^6.0.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -38,5 +40,11 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "12.9.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
