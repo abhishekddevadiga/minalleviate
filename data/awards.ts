@@ -2,6 +2,9 @@
 // One array feeds the /awards page, the homepage Awards section, and the
 // WhyChooseUs awards strip on condition pages.
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/awards.json";
 export type Award = {
   title: string;
   /** Awarding body / publication. */
@@ -26,7 +29,7 @@ export type Award = {
   youtube?: string;
 };
 
-export const awards: Award[] = [
+export const awards: Award[] = fromCms(cms, "awards", [
   {
     title: "Millennium Brilliance Award",
     org: "Millennium Brilliance Awards",
@@ -95,4 +98,4 @@ export const awards: Award[] = [
     ],
     img: "/images/award-timeshealth.webp",
   },
-];
+]);

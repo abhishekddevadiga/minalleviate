@@ -1,0 +1,14 @@
+{
+  "aboutPage": { "title": "About us page", "exports": ["ABOUT_HERO", "aboutHero", "managementSection", "teamSection", "awardsSection", "testimonialsSection", "locateSection"] },
+  "contactPage": { "title": "Contact page", "exports": ["contactStats", "associatedLocations", "contactFaqs"] },
+  "awards": { "title": "Awards", "exports": ["awards"] },
+  "fellowship": { "title": "Fellowship page", "exports": ["fellowshipHero", "benefits", "fellowshipTypes", "feesFootnote", "criteria", "duringFellowship", "curriculum", "clinicalRotation", "rotationNotes", "educationalActivities", "postFellowship", "facultySlugs", "applicationSteps", "applicationEmail", "applicationForm", "courseTile", "relatedPosts"] },
+  "courses": { "title": "Courses page", "exports": ["coursesHero", "overview", "objectives", "topics", "courseDate", "agenda", "facultySlugs", "brochure"] },
+  "managementTeam": { "title": "Management team page", "exports": ["managementHero", "foundersHeading", "intro", "visionMission", "whyHeading", "whyReasons"] },
+  "affiliates": { "title": "Affiliates page", "exports": ["affiliatesHero", "whoWeAre", "whyChooseUs", "prpSection", "prpBenefits", "punjabSection", "partnerClinics"] },
+  "testimonials": { "title": "Testimonials page", "exports": ["patientTestimonials", "testimonialVideos"] },
+  "videoSpotlight": { "title": "Video spotlight page", "exports": ["youtubeChannel", "latestVideos"] },
+  "media": { "title": "Media page", "exports": ["pressVideos"] },
+  "homePatientVideos": { "title": "Home page patient videos", "exports": ["homePatientVideos"] },
+  "reviews": { "title": "Patient quotes (home page slider)", "exports": ["reviews"] }
+}

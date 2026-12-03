@@ -59,3 +59,14 @@ export function runs(text: string): Run[] {
 export function withCmsBySlug<T>(local: Record<string, T>, cms: Record<string, unknown>): Record<string, T> {
   return Object.fromEntries(Object.entries(local).map(([slug, page]) => [slug, withCms(page, cms[slug])]));
 }
+
+/**
+ * One exported value of a content module (data/aboutPage.ts, ...), with the
+ * Sanity version laid over it. `cms` is the module's own file
+ * (data/cms/content/<module>.json, written by scripts/sanity-pull.mjs; `{}`
+ * when not connected), so a page only ships its own content. Wraps the value
+ * where it is declared, so the module's other exports read the edited version.
+ */
+export function fromCms<T>(cms: object, key: string, local: T): T {
+  return withCms(local, (cms as Record<string, unknown>)[key]);
+}

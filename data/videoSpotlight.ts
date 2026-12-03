@@ -10,6 +10,9 @@
  * its place in each.
  */
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/videoSpotlight.json";
 import type { VideoTestimonial } from "@/data/conditionPages";
 import { testimonialVideos } from "@/data/testimonials";
 
@@ -21,21 +24,21 @@ import { testimonialVideos } from "@/data/testimonials";
  * site's footer and "View more videos" buttons were never updated, so they send
  * people to a dead page.
  */
-export const youtubeChannel = "https://www.youtube.com/@alleviatepainclinic";
+export const youtubeChannel = fromCms(cms, "youtubeChannel", "https://www.youtube.com/@alleviatepainclinic");
 
 const amruth: VideoTestimonial = {
   id: "JvZV_6o6_AI",
   title: "Hear From Our Patient, Mr Amruth",
 };
 
-export const latestVideos: VideoTestimonial[] = [
+export const latestVideos: VideoTestimonial[] = fromCms(cms, "latestVideos", [
   { id: "Gpjni1w5fBk", title: "5 Easy Exercises to Relieve Biceps Tendinitis Pain" },
   { id: "Ht1vHBXRJgc", title: "What's Causing Your Knee Pain? Types and Causes - Dr. Shubha" },
   { id: "-YCI3n-yDn8", title: "Non-Surgical Solutions for Calcific Tendinitis" },
   amruth,
   { id: "-6-fX35z8Yg", title: "PRP Injections for Knee Recovery: How Many Do You Need?" },
   { id: "ttGjT_iNAC0", title: "Understanding ACL Tear - Dr. Swagatesh's Guide to Treatment" },
-];
+]);
 
 /**
  * Patient stories. Five come straight from data/testimonials.ts rather than

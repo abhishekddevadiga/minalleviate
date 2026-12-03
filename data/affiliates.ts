@@ -8,7 +8,10 @@
  * itself. A reader could see that four clinics existed but not call one.
  */
 
-export const affiliatesHero = {
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/affiliates.json";
+export const affiliatesHero = fromCms(cms, "affiliatesHero", {
   eyebrow: "Affiliates",
   title: "Your Non-Surgical Pain Specialists",
   /**
@@ -24,27 +27,27 @@ export const affiliatesHero = {
   imgAlt: "Amandeep Hospitals",
   imgWidth: 940,
   imgHeight: 212,
-};
+});
 
-export const whoWeAre = {
+export const whoWeAre = fromCms(cms, "whoWeAre", {
   heading: "Who We Are",
   body:
     "Amandeep Hospital & Alleviate Pain Clinic is committed to delivering non-surgical and safe solutions for chronic pain management. The advanced pain management techniques we use help people with back, spine, joint, and hip pain improve their quality of life and regain mobility.",
-};
+});
 
-export const whyChooseUs = {
+export const whyChooseUs = fromCms(cms, "whyChooseUs", {
   heading: "Why Choose Us?",
   body:
     "Our team of professionals specializes in Platelet-Rich Plasma (PRP) therapy, an innovative and advanced treatment that decreases or completely abolishes pain without a surgical procedure. With over nine years of using PRP to treat chronic pain, our team has the skills you need for an accurate and effective experience at a great price.",
-};
+});
 
-export const prpSection = {
+export const prpSection = fromCms(cms, "prpSection", {
   heading: "PRP is right for you for these reasons",
   img: "/wp-content/uploads/2024/11/image-9.png",
-};
+});
 
 /** The five benefit cards. `icon` is the source's own line-art glyph. */
-export const prpBenefits = [
+export const prpBenefits = fromCms(cms, "prpBenefits", [
   {
     icon: "/wp-content/uploads/2024/11/syringe.png",
     title: "Precise Image-Guided Injection Procedures",
@@ -71,9 +74,9 @@ export const prpBenefits = [
     title: "Safe for All Patients",
     body: "PRP is a safe option even for those with a history of other medical conditions.",
   },
-];
+]);
 
-export const punjabSection = {
+export const punjabSection = fromCms(cms, "punjabSection", {
   eyebrow: "Our Clinics In Punjab",
   heading: "Associated with Amandeep Hospital: Your Personalized Healthcare Network",
   partnerHref: "https://amandeephospital.org/",
@@ -87,14 +90,14 @@ export const punjabSection = {
   logoAlt: "Amandeep Hospitals",
   logoWidth: 940,
   logoHeight: 212,
-};
+});
 
 /**
  * `tel` is the digits-only dial string; `phone` is what the page prints. The
  * source stores these already formatted and inconsistently spaced
  * ("+91 9622 9650 50"), so the two are kept apart rather than derived.
  */
-export const partnerClinics = [
+export const partnerClinics = fromCms(cms, "partnerClinics", [
   {
     name: "Amritsar",
     address: "Grand Trunk Rd, Model Town, Rani Ka Bagh, Mohindra Colony, Amritsar, Punjab 143001",
@@ -119,4 +122,4 @@ export const partnerClinics = [
     phone: "+91 96229 65050",
     tel: "+919622965050",
   },
-];
+]);

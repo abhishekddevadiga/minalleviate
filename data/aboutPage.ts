@@ -26,16 +26,20 @@
  * No mobile crop is supplied — it is a landscape source, and HeroBanner caps
  * the band height on phones rather than cropping to a portrait it doesn't have.
  */
-export const ABOUT_HERO = "/images/about-clinic.webp";
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/aboutPage.json";
 
-export const aboutHero = {
+export const ABOUT_HERO = fromCms(cms, "ABOUT_HERO", "/images/about-clinic.webp");
+
+export const aboutHero = fromCms(cms, "aboutHero", {
   eyebrow: "Alleviate Pain Clinic",
   title: "The Non-Surgical Pain Experts",
   lead:
     "Our aim is to treat pain without surgery and help people suffering from chronic pain regain mobility and enjoy life to the fullest. Our experts use modern techniques that help relieve pain without surgery and create awareness about ‘Pain Management’ as a concept in the country.",
-};
+});
 
-export const managementSection = {
+export const managementSection = fromCms(cms, "managementSection", {
   eyebrow: "Management Team",
   title: "Founders at the Helm of Alleviate Pain Clinic",
   body: [
@@ -44,31 +48,31 @@ export const managementSection = {
   ],
   /** The three founders, in the order the live page shows them. */
   slugs: ["dr-santoshi-kurada", "dr-swagatesh-bastia", "dr-faraz-ahmed-syed"],
-};
+});
 
-export const teamSection = {
+export const teamSection = fromCms(cms, "teamSection", {
   eyebrow: "Our Team",
   title: "Non surgical Pain Experts",
   body:
     "Discover breakthrough pain relief at Alleviate, where our non-surgical pain experts specialize in cutting-edge techniques like regenerative medicine and spine care. We go beyond conventional methods, providing effective solutions without surgery. Our mission is to raise awareness about ‘Pain Management,’ offering you a path to relief without surgery.",
   /** The three specialists in the live page's carousel. */
   slugs: ["dr-roshan-adappa", "dr-shubha-v-hegde", "dr-junaid-ahmed-jamadar"],
-};
+});
 
-export const awardsSection = {
+export const awardsSection = fromCms(cms, "awardsSection", {
   eyebrow: "Our Awards",
   title: "Distinguished in Pain Management",
-};
+});
 
-export const testimonialsSection = {
+export const testimonialsSection = fromCms(cms, "testimonialsSection", {
   eyebrow: "Testimonials",
   title: "Words From Our Patients",
-};
+});
 
-export const locateSection = {
+export const locateSection = fromCms(cms, "locateSection", {
   title: "Locate Us",
   intro: "Five clinics across Bangalore - pick the one nearest you.",
-};
+});
 
 /**
  * The About section of the site, as sibling tiles.

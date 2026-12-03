@@ -10,6 +10,9 @@
 //
 // Verbatim Google reviews — do not tidy the spelling. These are real patients.
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/testimonials.json";
 import type { VideoTestimonial } from "@/data/conditionPages";
 
 export type Testimonial = {
@@ -27,7 +30,7 @@ export const testimonialFilters = [
   { id: "neck", label: "Neck pain" },
 ] as const;
 
-export const patientTestimonials: Testimonial[] = [
+export const patientTestimonials: Testimonial[] = fromCms(cms, "patientTestimonials", [
   {
     name: "Kodumudi Padmanabhan",
     text:
@@ -160,21 +163,21 @@ export const patientTestimonials: Testimonial[] = [
       "I heard a lot of positive feedback about Dr Roshan so finally decided to address my chronic shoulder and neck pain. I’m so glad I did. I haven’t come across a doctor who explains as well as he did. I finally understood my pain and how to deal with it. Additionally their team is very polite and welcoming. The physiotherapist, Dr. Sindhu Soma helped release almost all my triggers.",
     tags: ["neck"],
   },
-];
+]);
 
 /**
  * The six clips in the live page's "Video Spotlight" block. Shaped as
  * VideoTestimonial so ConditionVideos can render them unchanged; the old page
  * rendered bare embeds with no captions, so the titles are the videos' own.
  */
-export const testimonialVideos: VideoTestimonial[] = [
+export const testimonialVideos: VideoTestimonial[] = fromCms(cms, "testimonialVideos", [
   { id: "HHCs1SEWvik", title: "Conquering Chondromalacia Patella with PRP" },
   { id: "gjHvQELCMls", title: "Relief from Knee Osteoarthritis: Non-Surgical Treatment Success Story" },
   { id: "33AcOGQ_MV0", title: "Patient Testimonial: Winning Over Knee Pain without Surgery" },
   { id: "GQgXeHQsiZY", title: "Non-Surgical Knee Pain Relief with Injections of PRP & HA" },
   { id: "SJKQ5NgSc_o", title: "Frozen Shoulder Patient Testimonial - Triple Procedure" },
   { id: "UzYMQlQVN60", title: "Snapping Hip Syndrome - Left Hip Prolotherapy" },
-];
+]);
 
 /** The five quotes the About Us page shows — the head of the "All" tab. */
 export const aboutTestimonials = patientTestimonials.slice(0, 5);

@@ -2,7 +2,9 @@
 
 Where the clinic edits the website: the home page, the site settings (phone,
 WhatsApp, footer, social links), the 10 condition pages and their 45
-sub-condition pages, the 44 treatment pages, blog posts, doctors and clinics. Every publish rebuilds
+sub-condition pages, the 44 treatment pages, the about, contact, awards,
+fellowship, courses, management, affiliates, testimonials, media and video
+pages, the staff profiles, blog posts, doctors and clinics. Every publish rebuilds
 the website on Vercel, and the change is live in a few minutes.
 
 ## Run or deploy the studio
@@ -48,3 +50,17 @@ pictures uploaded in the studio are served from Sanity's image CDN.
 In a heading, put `*stars*` around words to show them in the section's accent
 style (the italic or coloured words), and `**two stars**` for bold. A new line
 is a line break.
+
+## Content modules
+
+Smaller pages whose content lives in a data module of the website
+(`data/aboutPage.ts`, `data/fellowship.ts`, ...) are listed in
+`content-modules.json`, one Sanity document each. Their schema is generated
+from the values the module exports:
+
+```bash
+node scripts/gen-content-schema.mjs   # writes schemaTypes/contentModules.generated.js
+```
+
+Run it after adding a module or changing the shape of its exports, and wrap
+each listed export in `fromCms(cms, "<name>", ...)` (see `lib/cms.ts`).

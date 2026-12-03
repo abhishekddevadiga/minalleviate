@@ -11,6 +11,9 @@
 // tidied up is no longer the patient's. Shown on the home page
 // (components/home/Reviews.tsx).
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/reviews.json";
 export type Review = {
   name: string;
   text: string;
@@ -23,7 +26,7 @@ export type Review = {
   fill?: boolean;
 };
 
-export const reviews: Review[] = [
+export const reviews: Review[] = fromCms(cms, "reviews", [
   {
     name: "Lokesh K",
     text:
@@ -54,4 +57,4 @@ export const reviews: Review[] = [
     text:
       "Environment is neat. Listening patient words with paitiance. Went through platelet rich plasma therapy showing good result to my wife.",
   },
-];
+]);

@@ -42,6 +42,8 @@ const PAGES = {
   conditionPage: { file: "conditions.json", bySlug: true },
 };
 
+const CONTENT_TYPES = Object.keys(JSON.parse(readFileSync(join(root, "studio", "content-modules.json"), "utf8"))).map((m) => `${m}Content`);
+
 // ------------------------------------------------------------------ fetch
 
 async function fetchDocs() {
@@ -49,7 +51,7 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", ...Object.keys(PAGES)];
+  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", "contentPage", "staffProfile", ...Object.keys(PAGES), ...CONTENT_TYPES];
   const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
@@ -289,6 +291,15 @@ const treatmentPages = Object.fromEntries(
   ]),
 );
 write("treatments.json", treatmentPages);
+write("content-pages.json", Object.fromEntries(of("contentPage").map((d) => [slug(d), articlePage(d)])));
+write("staff.json", Object.fromEntries(of("staffProfile").map((d) => [slug(d), articlePage(d)])));
+
+// Content modules (data/aboutPage.ts, ...): one file each, read by fromCms().
+const contentModules = JSON.parse(readFileSync(join(root, "studio", "content-modules.json"), "utf8"));
+for (const mod of Object.keys(contentModules)) {
+  const doc = docs.find((d) => d._type === `${mod}Content`);
+  writeFileSync(join(root, "data", "cms", "content", `${mod}.json`), JSON.stringify((doc && plain(doc)) ?? {}, null, 1) + "\n");
+}
 write("sub-conditions.json", subConditions);
 
 // A page not imported yet is written as {}, and the site uses its local copy.
