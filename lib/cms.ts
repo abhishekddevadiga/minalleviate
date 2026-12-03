@@ -23,11 +23,10 @@ export function withCms<T>(local: T, cms: unknown): T {
     for (const [k, v] of Object.entries(cms)) out[k] = k in local ? withCms(local[k], v) : v;
     return out as T;
   }
-  if (Array.isArray(local) && Array.isArray(cms)) {
-    // Items keep the local item's fields the CMS does not carry, matched by
-    // position (icons, positions on the figure and the like stay in code).
-    return cms.map((item, i) => (isObject(item) && isObject(local[i]) ? withCms(local[i], item) : item)) as T;
-  }
+  // A list is taken whole, items as the editor left them: filling an item's
+  // empty field from the local item in the same position would hand it a
+  // neighbour's picture once an item is removed. Fields that stay in code
+  // (icons, markers) are put back by the data module that owns them.
   return cms as T;
 }
 
@@ -50,4 +49,13 @@ export function runs(text: string): Run[] {
     }
   });
   return out;
+}
+
+/**
+ * A set of pages keyed by slug (condition hubs, ...), each laid over its local
+ * copy. Pages exist because the code routes them, so a slug only in the CMS is
+ * ignored rather than becoming a page with no template behind it.
+ */
+export function withCmsBySlug<T>(local: Record<string, T>, cms: Record<string, unknown>): Record<string, T> {
+  return Object.fromEntries(Object.entries(local).map(([slug, page]) => [slug, withCms(page, cms[slug])]));
 }

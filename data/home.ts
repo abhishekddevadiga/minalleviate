@@ -23,18 +23,19 @@ export const conditionCards: ConditionCard[] = home.conditions.cards.map((c) => 
   return { ...c, dot: c.dot ?? { x: 12, y: 10 } };
 });
 
-// Same for the treatment icons, matched by title; a new card takes the icon of
-// the card that was in its place.
+// Same for the treatment icons, matched by title; a renamed or new card takes
+// the icon of the card that was in its place.
 const iconByTitle = new Map(localHome.treatments.cards.map((t) => [t.title, t.icon]));
-export const treatmentCards: TreatmentCard[] = home.treatments.cards.map((t) => ({
+const localTreatments = localHome.treatments.cards;
+export const treatmentCards: TreatmentCard[] = home.treatments.cards.map((t, i) => ({
   ...t,
-  icon: iconByTitle.get(t.title) ?? t.icon ?? localHome.treatments.cards[0].icon,
+  icon: iconByTitle.get(t.title) ?? localTreatments[i % localTreatments.length].icon,
 }));
 
 export const steps: Step[] = home.how.steps.map((s, i) => ({
   ...s,
   num: String(i + 1).padStart(2, "0"),
-  icon: s.icon ?? localHome.how.steps[i % localHome.how.steps.length].icon,
+  icon: localHome.how.steps[i % localHome.how.steps.length].icon,
 }));
 
 export const trustCards: TrustCard[] = home.trust.cards;

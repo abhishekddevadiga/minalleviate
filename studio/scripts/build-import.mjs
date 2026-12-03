@@ -14,6 +14,7 @@
 // Needs Node 22.18+ (it imports the site's .ts data files directly).
 
 import { createHash } from "node:crypto";
+import { register } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,11 +27,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const site = join(here, "..", "..");
 const out = join(here, "..", "import.ndjson");
 
+// The site's data modules import each other as "@/data/...": resolve that.
+register("./site-loader.mjs", import.meta.url);
+
 const posts = JSON.parse(readFileSync(join(site, "data", "blog-posts.json"), "utf8"));
 const { localDoctors } = await import(join(site, "data", "local", "doctors.ts"));
 const { localLocations } = await import(join(site, "data", "local", "locations.ts"));
 const { localSite } = await import(join(site, "data", "local", "site.ts"));
 const { localHome } = await import(join(site, "data", "local", "home.ts"));
+const { localConditionPages } = await import(join(site, "data", "conditionPages.ts"));
+const { localInnerConditions } = await import(join(site, "data", "innerConditions.ts"));
 
 // ------------------------------------------------------------------ helpers
 
@@ -104,6 +110,9 @@ function toSanity(value, t) {
   if (t.jsonType === "object") {
     const out = {};
     for (const f of t.fields) {
+      // The slug is set by the caller; skipping absent fields also avoids
+      // resolving built-in types (slug, image) this compiled schema lacks.
+      if (f.name === "slug" || value[f.name] === undefined) continue;
       const v = toSanity(value[f.name], f.type);
       if (v !== undefined) out[f.name] = v;
     }
@@ -209,7 +218,49 @@ localLocations.forEach((l, i) => {
 
 docs.push(page("siteSettings", localSite));
 docs.push(page("homePage", localHome));
+for (const [slug, p] of Object.entries(localConditionPages)) {
+  docs.push({ ...page("conditionPage", p), _id: `conditionPage-${slug}`, slug: { _type: "slug", current: slug } });
+}
+
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** A migrated section's body ({t: "p" | "li", text, html?}[]) -> HTML, list items grouped. */
+function bodyHtml(items) {
+  let html = "";
+  let inList = false;
+  for (const x of items ?? []) {
+    const inner = x.html ?? esc(x.text);
+    if (x.t === "li" && !inList) (html += "<ul>"), (inList = true);
+    if (x.t !== "li" && inList) (html += "</ul>"), (inList = false);
+    html += x.t === "li" ? `<li>${inner}</li>` : `<p>${inner}</p>`;
+  }
+  return inList ? html + "</ul>" : html;
+}
+
+for (const c of localInnerConditions) {
+  docs.push(
+    clean({
+      _id: `subConditionPage-${c.parent}-${c.slug}`,
+      _type: "subConditionPage",
+      parent: c.parent,
+      slug: { _type: "slug", current: c.slug },
+      legacyPath: c.legacyPath,
+      name: c.name,
+      title: c.title,
+      metaTitle: c.metaTitle,
+      metaDesc: c.metaDesc,
+      img: c.img ? { _type: "photo", url: c.img } : undefined,
+      sections: keyed(
+        c.sections.map((s) =>
+          clean({ _type: "articleSection", heading: s.heading, level: s.level, body: toBlocks(bodyHtml(s.body)), figures: figures(s.figures) }),
+        ),
+      ),
+      faqs: keyed(c.faqs.map((f) => clean({ _type: "faq", q: f.q, a: f.a, bullets: f.bullets }))),
+      videos: keyed((c.videos ?? []).map((v) => ({ _type: "video", ...v }))),
+      reviews: keyed((c.reviews ?? []).map((r) => ({ _type: "review", ...r }))),
+    }),
+  );
+}
 
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, the home page and the site settings.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, the home page and the site settings.`);

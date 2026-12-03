@@ -1,7 +1,8 @@
 # Alleviate content studio (Sanity)
 
 Where the clinic edits the website: the home page, the site settings (phone,
-WhatsApp, footer, social links), blog posts, doctors and clinics. Every publish rebuilds
+WhatsApp, footer, social links), the 10 condition pages and their 45
+sub-condition pages, blog posts, doctors and clinics. Every publish rebuilds
 the website on Vercel, and the change is live in a few minutes.
 
 ## Run or deploy the studio
@@ -26,7 +27,7 @@ GitHub → Actions → **Sanity** → Run workflow:
 ## Content import
 
 Copies the site's existing content into Sanity: blog posts, doctors, clinics,
-the home page and the site settings. It only adds documents Sanity does not
+condition and sub-condition pages, the home page and the site settings. It only adds documents Sanity does not
 have yet (`--missing`), so running it again after more of the site becomes
 editable brings in the new pages and leaves every edit made in the studio
 alone. `--replace` instead overwrites Sanity with the copy in the code, edits
