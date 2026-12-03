@@ -1,11 +1,12 @@
 import { str, txt, pic } from "./fields.js";
 import { video } from "./conditionPage.js";
 
-// One per sub-condition page (/knee-pain/knee-osteoarthritis/, ...), 45 of
-// them, migrated from the WordPress site. The address is fixed by the website.
-export const subConditionPage = {
-  name: "subConditionPage",
-  title: "Sub-condition page",
+// The article-shaped pages migrated from WordPress: a heading, a picture, then
+// sections of rich text with their pictures, FAQs, videos and reviews. The
+// address is fixed by the website.
+const articlePage = ({ name, title, parentTitle, extra = [] }) => ({
+  name,
+  title,
   type: "document",
   groups: [
     { name: "content", title: "Content", default: true },
@@ -13,11 +14,12 @@ export const subConditionPage = {
   ],
   orderings: [{ title: "Condition", name: "parent", by: [{ field: "parent", direction: "asc" }, { field: "name", direction: "asc" }] }],
   fields: [
-    str("parent", "Condition page", { readOnly: true, group: "content", description: "The condition this page sits under. Set by the website." }),
+    str("parent", parentTitle, { readOnly: true, group: "content", description: "The page this one sits under. Set by the website." }),
     { name: "slug", type: "slug", readOnly: true, group: "content", description: "The page address. Set by the website." },
     str("name", "Short name", { group: "content", description: "Used on cards, links and the breadcrumb." }),
     str("title", "Main heading", { group: "content" }),
     { ...pic("img", "Main picture"), group: "content" },
+    ...extra,
     {
       name: "sections",
       type: "array",
@@ -69,4 +71,23 @@ export const subConditionPage = {
     str("legacyPath", "Old WordPress address", { group: "meta", readOnly: true }),
   ],
   preview: { select: { title: "name", subtitle: "parent", media: "img.image" } },
-};
+});
+
+/** /knee-pain/knee-osteoarthritis/ and the other 44. */
+export const subConditionPage = articlePage({ name: "subConditionPage", title: "Sub-condition page", parentTitle: "Condition page" });
+
+/** The 5 treatment hubs, 7 standalone therapies and the procedures under each hub. */
+export const treatmentPage = articlePage({
+  name: "treatmentPage",
+  title: "Treatment page",
+  parentTitle: "Treatment hub",
+  extra: [
+    str("kind", "Type", {
+      readOnly: true,
+      group: "content",
+      options: { list: [{ title: "Hub", value: "hub" }, { title: "Procedure", value: "inner" }, { title: "Standalone therapy", value: "standalone" }] },
+    }),
+    txt("blurb", "Card summary", 2, { group: "content", description: "Shown on the treatment cards." }),
+    { ...pic("cardImg", "Card picture"), group: "content", description: "Leave empty to use the main picture." },
+  ],
+});

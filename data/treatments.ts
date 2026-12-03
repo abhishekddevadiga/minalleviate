@@ -6,6 +6,13 @@
 //
 // Hub `title` values are marketing slogans on the source pages ("Pulsing Away
 // Pain, Powering Lives"), so `name` is what nav, cards and breadcrumbs use.
+//
+// Once Sanity is connected the pages are edited there ("Treatment page"), and
+// this copy is only the fallback and the source of the first import.
+
+import { withCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cmsTreatments from "@/data/cms/treatments.json";
 
 export type TreatmentSection = {
   /** Absent on the lead section — copy that ran before the first subheading. */
@@ -69,7 +76,7 @@ export type TreatmentPage = {
   reviews?: { name: string; quote: string }[];
 };
 
-export const treatments: TreatmentPage[] = [
+export const localTreatments: TreatmentPage[] = [
   {
     slug: "non-surgical-injections-and-blocks",
     kind: "hub",
@@ -1578,6 +1585,15 @@ export const treatments: TreatmentPage[] = [
     ],
   },
 ];
+
+/**
+ * The pages as the site shows them: each one's Sanity version ("Treatment
+ * page") laid over the copy above (lib/cms.ts). Keyed by slug, or "hub/slug"
+ * for a procedure.
+ */
+export const treatments: TreatmentPage[] = localTreatments.map((t) =>
+  withCms(t, (cmsTreatments as Record<string, unknown>)[t.parent ? `${t.parent}/${t.slug}` : t.slug]),
+);
 
 /**
  * Live URLs that duplicate a canonical page exactly — the same procedure

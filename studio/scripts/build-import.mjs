@@ -37,6 +37,7 @@ const { localSite } = await import(join(site, "data", "local", "site.ts"));
 const { localHome } = await import(join(site, "data", "local", "home.ts"));
 const { localConditionPages } = await import(join(site, "data", "conditionPages.ts"));
 const { localInnerConditions } = await import(join(site, "data", "innerConditions.ts"));
+const { localTreatments } = await import(join(site, "data", "treatments.ts"));
 
 // ------------------------------------------------------------------ helpers
 
@@ -236,31 +237,41 @@ function bodyHtml(items) {
   return inList ? html + "</ul>" : html;
 }
 
-for (const c of localInnerConditions) {
-  docs.push(
-    clean({
-      _id: `subConditionPage-${c.parent}-${c.slug}`,
-      _type: "subConditionPage",
-      parent: c.parent,
-      slug: { _type: "slug", current: c.slug },
-      legacyPath: c.legacyPath,
-      name: c.name,
-      title: c.title,
-      metaTitle: c.metaTitle,
-      metaDesc: c.metaDesc,
-      img: c.img ? { _type: "photo", url: c.img } : undefined,
-      sections: keyed(
-        c.sections.map((s) =>
-          clean({ _type: "articleSection", heading: s.heading, level: s.level, body: toBlocks(bodyHtml(s.body)), figures: figures(s.figures) }),
-        ),
+/** A migrated article-shaped page (sub-condition, treatment) -> its document. */
+const articleDoc = (type, c, extra = {}) =>
+  clean({
+    _id: `${type}-${c.parent ? `${c.parent}-` : ""}${c.slug}`,
+    _type: type,
+    parent: c.parent,
+    slug: { _type: "slug", current: c.slug },
+    legacyPath: c.legacyPath,
+    name: c.name,
+    title: c.title,
+    metaTitle: c.metaTitle,
+    metaDesc: c.metaDesc,
+    img: c.img ? { _type: "photo", url: c.img } : undefined,
+    ...extra,
+    sections: keyed(
+      c.sections.map((s) =>
+        clean({ _type: "articleSection", heading: s.heading, level: s.level, body: toBlocks(bodyHtml(s.body)), figures: figures(s.figures) }),
       ),
-      faqs: keyed(c.faqs.map((f) => clean({ _type: "faq", q: f.q, a: f.a, bullets: f.bullets }))),
-      videos: keyed((c.videos ?? []).map((v) => ({ _type: "video", ...v }))),
-      reviews: keyed((c.reviews ?? []).map((r) => ({ _type: "review", ...r }))),
+    ),
+    faqs: keyed(c.faqs.map((f) => clean({ _type: "faq", q: f.q, a: f.a, bullets: f.bullets }))),
+    videos: keyed((c.videos ?? []).map((v) => ({ _type: "video", ...v }))),
+    reviews: keyed((c.reviews ?? []).map((r) => ({ _type: "review", ...r }))),
+  });
+
+for (const c of localInnerConditions) docs.push(articleDoc("subConditionPage", c));
+for (const t of localTreatments) {
+  docs.push(
+    articleDoc("treatmentPage", t, {
+      kind: t.kind,
+      blurb: t.blurb,
+      cardImg: t.cardImg ? { _type: "photo", url: t.cardImg } : undefined,
     }),
   );
 }
 
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, the home page and the site settings.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, the home page and the site settings.`);
