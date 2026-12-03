@@ -138,3 +138,24 @@ export function adSafe<T>(name: string, record: T, fixes: AdFix[], shared: AdFix
   }
   return out;
 }
+
+/**
+ * The same refusal for a record as edited in Sanity: no rewrites, just the
+ * check. A flagged word typed into an ad page stops the build, so the edit
+ * never reaches the page an ad points at; the live site stays as it was.
+ */
+export function assertAdSafe<T>(name: string, record: T): T {
+  const left: string[] = [];
+  mapCopy(record, (s) => {
+    if (AD_FLAGGED.test(s)) left.push(s);
+    return s;
+  });
+  if (left.length) {
+    throw new Error(
+      `Ad page "${name}" as edited in Sanity uses a word Google Ads refuses ` +
+        `(cure, guarantee, best, PRP, stem cell, regenerative, prolotherapy, a percentage, ...). ` +
+        `Change it in Sanity and publish again:\n  ${left.join("\n  ")}\n`,
+    );
+  }
+  return record;
+}

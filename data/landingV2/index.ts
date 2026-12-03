@@ -1,3 +1,7 @@
+import { checkedCms } from "./cmsGuard";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingV2-index.json";
+
 import type { LandingV2Record } from "./record";
 import { backAndSpinePainV2 } from "./back-and-spine-pain";
 import { neckPainV2 } from "./neck-pain";
@@ -14,7 +18,7 @@ import { chronicPainV2 } from "./chronic-pain";
  * The record of each /lp/{condition}/ page, by the slug in the URL. The keys
  * are the keys of `conditionPages`, which is what the route builds from.
  */
-export const lpConditionRecords: Record<string, LandingV2Record> = {
+export const lpConditionRecords: Record<string, LandingV2Record> = checkedCms(cms, "lpConditionRecords", {
   "back-and-spine-pain": backAndSpinePainV2,
   "neck-pain": neckPainV2,
   // The approved record itself. Only the callback form's page name differs
@@ -27,4 +31,4 @@ export const lpConditionRecords: Record<string, LandingV2Record> = {
   "foot-and-ankle-pain": footAndAnklePainV2,
   headaches: headachesV2,
   "chronic-pain": chronicPainV2,
-};
+});

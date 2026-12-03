@@ -42,7 +42,8 @@ const PAGES = {
   conditionPage: { file: "conditions.json", bySlug: true },
 };
 
-const CONTENT_TYPES = Object.keys(JSON.parse(readFileSync(join(root, "studio", "content-modules.json"), "utf8"))).map((m) => `${m}Content`);
+const { contentModules, typeName, fileName } = await import("../studio/content-modules.mjs");
+const CONTENT_TYPES = Object.keys(contentModules).map(typeName);
 
 // ------------------------------------------------------------------ fetch
 
@@ -290,17 +291,25 @@ const treatmentPages = Object.fromEntries(
     articlePage(d, { blurb: d.blurb, cardImg: asset(d.cardImg?.image)?.src ?? d.cardImg?.url }),
   ]),
 );
+write("sub-conditions.json", subConditions);
 write("treatments.json", treatmentPages);
 write("content-pages.json", Object.fromEntries(of("contentPage").map((d) => [slug(d), articlePage(d)])));
 write("staff.json", Object.fromEntries(of("staffProfile").map((d) => [slug(d), articlePage(d)])));
 
 // Content modules (data/aboutPage.ts, ...): one file each, read by fromCms().
-const contentModules = JSON.parse(readFileSync(join(root, "studio", "content-modules.json"), "utf8"));
-for (const mod of Object.keys(contentModules)) {
-  const doc = docs.find((d) => d._type === `${mod}Content`);
-  writeFileSync(join(root, "data", "cms", "content", `${mod}.json`), JSON.stringify((doc && plain(doc)) ?? {}, null, 1) + "\n");
+// A collection module's file holds its pages under the export's name, by slug.
+for (const [mod, { collection }] of Object.entries(contentModules)) {
+  const type = typeName(mod);
+  let data;
+  if (collection) {
+    const pages = of(type);
+    data = pages.length ? { [collection]: Object.fromEntries(pages.map((d) => [slug(d), plain({ ...d, slug: undefined }) ?? {}])) } : {};
+  } else {
+    const doc = docs.find((d) => d._type === type);
+    data = (doc && plain(doc)) ?? {};
+  }
+  writeFileSync(join(root, "data", "cms", "content", fileName(mod)), JSON.stringify(data, null, 1) + "\n");
 }
-write("sub-conditions.json", subConditions);
 
 // A page not imported yet is written as {}, and the site uses its local copy.
 const pages = [];

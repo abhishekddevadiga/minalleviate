@@ -1,3 +1,7 @@
+import { checkedCms } from "./cmsGuard";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingV2-shoulder-and-neck-pain.json";
+
 import { conditionLanes } from "@/data/conversion";
 import { campaignRecord } from "./build";
 import { shoulderV2 } from "./shoulder";
@@ -14,7 +18,7 @@ import { shoulderV2 } from "./shoulder";
  * pain alone is better served by /lp/neck-pain/.
  */
 
-export const lpShoulderAndNeckPainV2 = campaignRecord(shoulderV2, {
+export const lpShoulderAndNeckPainV2 = checkedCms(cms, "lpShoulderAndNeckPainV2", campaignRecord(shoulderV2, {
   classicKey: "shoulder-and-neck-pain",
   // The pill this route's hero has today.
   eyebrow: "SURGERY-FREE SHOULDER CARE",
@@ -28,4 +32,4 @@ export const lpShoulderAndNeckPainV2 = campaignRecord(shoulderV2, {
     page: "lp-shoulder-and-neck-pain",
     waMessage: "Hi, I want to know more about non-surgical treatment for shoulder and neck pain.",
   },
-});
+}));

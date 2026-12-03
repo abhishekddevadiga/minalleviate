@@ -5,7 +5,7 @@ import { blogPost } from "./blogPost.js";
 import { doctor } from "./doctor.js";
 import { location } from "./location.js";
 import { siteSettings } from "./siteSettings.js";
-import { contentModuleTypes } from "./contentModules.generated.js";
+import { contentModuleTypes, contentSingletons } from "./contentModules.generated.js";
 import { homePage } from "./homePage.js";
 import { conditionPage } from "./conditionPage.js";
 import { subConditionPage, treatmentPage, contentPage, staffProfile } from "./articlePages.js";
@@ -16,5 +16,5 @@ export const schemaTypes = [blockContent, figure, photo, siteSettings, homePage,
 export const singletons = [
   { type: "siteSettings", title: "Site settings" },
   { type: "homePage", title: "Home page" },
-  ...contentModuleTypes.map((t) => ({ type: t.name, title: t.title })),
+  ...contentSingletons,
 ];

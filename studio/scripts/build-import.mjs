@@ -40,7 +40,7 @@ const { localInnerConditions } = await import(join(site, "data", "innerCondition
 const { localTreatments } = await import(join(site, "data", "treatments.ts"));
 const { localContentPages } = await import(join(site, "data", "contentPages.ts"));
 const { localStaffProfiles } = await import(join(site, "data", "staff.ts"));
-const contentModules = JSON.parse(readFileSync(join(here, "..", "content-modules.json"), "utf8"));
+const { contentModules, typeName } = await import("../content-modules.mjs");
 
 // ------------------------------------------------------------------ helpers
 
@@ -268,11 +268,19 @@ for (const c of localInnerConditions) docs.push(articleDoc("subConditionPage", c
 for (const c of localContentPages) docs.push(articleDoc("contentPage", c, { group: c.group }));
 for (const c of localStaffProfiles) docs.push(articleDoc("staffProfile", { ...c, faqs: [] }));
 
-// The content modules (data/aboutPage.ts, ...): one document each, holding the
-// values the module exports (studio/content-modules.json).
-for (const [mod, { exports }] of Object.entries(contentModules)) {
+// The content modules (data/aboutPage.ts, ...): one document each holding the
+// values the module exports, or one per page for a collection
+// (studio/content-modules.mjs).
+for (const [mod, { exports, collection }] of Object.entries(contentModules)) {
   const m = await import(join(site, "data", `${mod}.ts`));
-  docs.push(page(`${mod}Content`, Object.fromEntries(exports.map((k) => [k, m[k]]))));
+  const type = typeName(mod);
+  if (collection) {
+    for (const [slug, value] of Object.entries(m[collection])) {
+      docs.push({ ...page(type, value), _id: `${type}-${slug}`, slug: { _type: "slug", current: slug } });
+    }
+  } else {
+    docs.push(page(type, Object.fromEntries(exports.map((k) => [k, m[k]]))));
+  }
 }
 
 for (const t of localTreatments) {
@@ -287,4 +295,4 @@ for (const t of localTreatments) {
 
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${Object.keys(contentModules).length} content modules, the home page and the site settings.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${docs.filter((d) => d._type.endsWith("Content")).length} content-module documents, the home page and the site settings.`);

@@ -4,7 +4,12 @@ Where the clinic edits the website: the home page, the site settings (phone,
 WhatsApp, footer, social links), the 10 condition pages and their 45
 sub-condition pages, the 44 treatment pages, the about, contact, awards,
 fellowship, courses, management, affiliates, testimonials, media and video
-pages, the staff profiles, blog posts, doctors and clinics. Every publish rebuilds
+pages, the staff profiles, the ad landing pages, blog posts, doctors and clinics.
+
+Ad landing pages (/lp/..., /lp-knee-pain/, ...) are checked for the words
+Google Ads refuses (cure, guarantee, best, PRP, stem cell, regenerative,
+prolotherapy, percentages). If an edit uses one, the website build stops and
+the live page stays as it was: change the word and publish again. Every publish rebuilds
 the website on Vercel, and the change is live in a few minutes.
 
 ## Run or deploy the studio
@@ -55,7 +60,7 @@ is a line break.
 
 Smaller pages whose content lives in a data module of the website
 (`data/aboutPage.ts`, `data/fellowship.ts`, ...) are listed in
-`content-modules.json`, one Sanity document each. Their schema is generated
+`content-modules.mjs`, one Sanity document each (or one per page, for a set of pages such as the ad landing pages). Their schema is generated
 from the values the module exports:
 
 ```bash

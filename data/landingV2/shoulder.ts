@@ -1,3 +1,7 @@
+import { checkedCms } from "./cmsGuard";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingV2-shoulder.json";
+
 import { conditionLanes } from "@/data/conversion";
 import { shoulder } from "@/data/conditionPages";
 import { comparisonRows } from "@/data/conversionContent";
@@ -346,7 +350,7 @@ export const pageDoctors = doctors
   .slice(0, 8)
   .map(({ slug, name, quals, img }) => ({ slug, name, quals, img }));
 
-export const shoulderV2: LandingV2Record = adSafe("lp-shoulder-v2", {
+export const shoulderV2: LandingV2Record = checkedCms(cms, "shoulderV2", adSafe("lp-shoulder-v2", {
   lanes: conditionLanes[data.slug],
   concernDefault: data.concernDefault,
 
@@ -387,4 +391,4 @@ export const shoulderV2: LandingV2Record = adSafe("lp-shoulder-v2", {
   // Not emitted: this page is noindex and repeats /shoulder-pain/'s questions.
   faqJsonLd: false,
   closing: { sub: data.cta.subhead },
-}, fixes);
+}, fixes));
