@@ -28,6 +28,27 @@ Set these in Vercel → Project → Settings → Environment Variables (see
 | `NEXT_PUBLIC_SITE_URL` | `https://alleviatepainclinic.com` once the domain points here. Until then the site serves `noindex`. |
 | `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Tracking. |
 
+| `SANITY_PROJECT_ID` | Turns on the CMS (see below). Unset: the site uses its local content files. |
+| `SANITY_DATASET` | Default `production`. |
+
+## Content (Sanity)
+
+Blog posts, doctors and clinics are edited in the Sanity studio (`studio/`,
+see `studio/README.md`). The site stays fully static:
+
+1. `npm run build` first runs `scripts/sanity-pull.mjs` (npm `prebuild`).
+2. With `SANITY_PROJECT_ID` set, it downloads the published content and writes
+   `data/cms/*.json`, which `data/blog.ts`, `data/doctors.ts` and
+   `data/locations.ts` use in place of the local copies. If Sanity can't be
+   reached the build fails, so old content is never published over new edits.
+3. A publish in Sanity has to trigger a rebuild: create a **Deploy Hook** in
+   Vercel (Settings → Git → Deploy Hooks, branch `main`) and add its URL as a
+   **webhook** in Sanity (sanity.io/manage → API → Webhooks, on create, update
+   and delete).
+
+Keep `data/cms/*.json` committed as `[]`. The local copies (`data/blog-posts.json`,
+`data/local/*.ts`) are the fallback and the source of the one-time import.
+
 `workers/lp-proxy.js` is a Cloudflare Worker from the previous setup, where the
 main domain stayed on WordPress and only `/lp/*` was forwarded to this app. It
 is only needed while that split lasts.

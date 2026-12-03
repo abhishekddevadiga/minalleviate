@@ -116,6 +116,8 @@ const nextConfig = {
     // extra fidelity is invisible while the bytes are on the LCP critical path.
     qualities: [50, 60, 75],
     minimumCacheTTL: 31536000,
+    // Pictures uploaded in the Sanity studio.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   async redirects() {
     return [

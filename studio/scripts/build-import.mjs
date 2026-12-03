@@ -1,0 +1,169 @@
+// One-time copy of the website's existing content into Sanity.
+//
+// Reads the site's current data (blog posts, doctors, clinics) and writes
+// studio/import.ndjson, one Sanity document per line. Then:
+//
+//   npx sanity dataset import import.ndjson production --replace
+//
+// Document ids are derived from slugs, so running it again updates the same
+// documents instead of creating duplicates. Run from the studio folder:
+//
+//   node scripts/build-import.mjs
+//
+// Needs Node 22.18+ (it imports the site's .ts data files directly).
+
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { htmlToBlocks } from "@portabletext/block-tools";
+import { Schema } from "@sanity/schema";
+import { JSDOM } from "jsdom";
+import { schemaTypes } from "../schemaTypes/index.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const site = join(here, "..", "..");
+const out = join(here, "..", "import.ndjson");
+
+const posts = JSON.parse(readFileSync(join(site, "data", "blog-posts.json"), "utf8"));
+const { localDoctors } = await import(join(site, "data", "local", "doctors.ts"));
+const { localLocations } = await import(join(site, "data", "local", "locations.ts"));
+
+// ------------------------------------------------------------------ helpers
+
+let n = 0;
+const key = () => (++n).toString(36).padStart(6, "0");
+const keyed = (arr) => (arr ?? []).map((x) => ({ _key: key(), ...x }));
+const postId = (slug) => `post-${createHash("sha1").update(slug).digest("hex").slice(0, 24)}`;
+
+const blockType = Schema.compile({ name: "alleviate", types: schemaTypes })
+  .get("blogPost")
+  .fields.find((f) => f.name === "intro").type;
+
+// Tables have no Portable Text equivalent the editor handles well, so each is
+// kept whole as an `htmlTable` block and written back out as-is.
+const rules = [
+  {
+    deserialize(el, _next, block) {
+      if (el.nodeName?.toLowerCase() !== "table") return undefined;
+      return block({ _type: "htmlTable", _key: key(), html: el.outerHTML });
+    },
+  },
+];
+
+const toBlocks = (html) =>
+  html && html.trim()
+    ? htmlToBlocks(`<body>${html}</body>`, blockType, {
+        parseHtml: (h) => new JSDOM(h).window.document,
+        rules,
+        keyGenerator: key,
+      })
+    : [];
+
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+/** "Aug 21, 2026" -> "2026-08-21" */
+function isoDate(s) {
+  const m = /^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(s ?? "");
+  if (!m) return undefined;
+  return `${m[3]}-${String(MONTHS[m[1]]).padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+}
+
+const figures = (list) => keyed((list ?? []).map((f) => ({ _type: "figure", src: f.src, alt: f.alt, width: f.width, height: f.height })));
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
+
+// ------------------------------------------------------------------ documents
+
+const docs = [];
+
+const bySlug = new Map(posts.map((p) => [p.slug, p]));
+posts.forEach((p, i) => {
+  docs.push(
+    clean({
+      _id: postId(p.slug),
+      _type: "blogPost",
+      title: p.title,
+      slug: { _type: "slug", current: p.slug },
+      category: p.category,
+      author: p.author ? { name: p.author.name, quals: p.author.quals } : undefined,
+      publishedAt: isoDate(p.date),
+      // Several posts share a date; the order the site listed them in breaks the tie.
+      sortIndex: i,
+      readMins: Number(p.readMins) || undefined,
+      excerpt: p.excerpt,
+      heroImgUrl: p.heroImg,
+      intro: toBlocks(p.intro),
+      introFigures: figures(p.introFigures),
+      topVideo: p.topVideo,
+      introVideo: p.introVideo,
+      videos: keyed(p.videos),
+      sections: keyed(
+        (p.sections ?? []).map((s) =>
+          clean({
+            _type: "section",
+            id: s.id,
+            heading: s.heading,
+            body: toBlocks(s.html),
+            figures: figures(s.figures),
+            youtube: s.youtube,
+            cta: s.cta,
+          }),
+        ),
+      ),
+      faqs: keyed((p.faqs ?? []).map((f) => clean({ _type: "faq", q: f.q, a: f.a, bullets: f.bullets }))),
+      related: keyed(
+        (p.related ?? []).filter((s) => bySlug.has(s)).map((s) => ({ _type: "reference", _ref: postId(s) })),
+      ),
+      legacyPath: p.legacyPath,
+    }),
+  );
+});
+
+localDoctors.forEach((d, i) => {
+  docs.push(
+    clean({
+      _id: `doctor-${d.slug}`,
+      _type: "doctor",
+      name: d.name,
+      slug: { _type: "slug", current: d.slug },
+      order: i + 1,
+      title: d.title,
+      quals: d.quals,
+      imgUrl: d.img,
+      expertise: d.expertise,
+      bio: d.bio,
+      metaDesc: d.metaDesc,
+      education: d.education,
+      experience: d.experience,
+      awards: d.awards,
+      caseVolume: keyed(d.caseVolume),
+      testimonials: keyed(d.testimonials),
+    }),
+  );
+});
+
+localLocations.forEach((l, i) => {
+  docs.push(
+    clean({
+      _id: `location-${l.slug}`,
+      _type: "location",
+      name: l.name,
+      slug: { _type: "slug", current: l.slug },
+      order: i + 1,
+      area: l.area,
+      address: l.address,
+      street: l.street,
+      postalCode: l.postalCode,
+      phone: l.phone,
+      hours: l.hours,
+      intro: l.intro,
+      metaDesc: l.metaDesc,
+      googleUrl: l.googleUrl,
+      placeId: l.placeId,
+      rating: l.rating,
+    }),
+  );
+});
+
+writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
+const count = (t) => docs.filter((d) => d._type === t).length;
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics.`);
