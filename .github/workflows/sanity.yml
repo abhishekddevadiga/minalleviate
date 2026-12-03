@@ -1,0 +1,61 @@
+# Sanity jobs, run by hand: Actions tab > "Sanity" > Run workflow.
+#
+#   import         copy the site's existing blog posts, doctors and clinics into
+#                  Sanity (studio/scripts/build-import.mjs). Safe to re-run:
+#                  documents are matched by slug and replaced, never doubled.
+#                  Needs the repository secret SANITY_AUTH_TOKEN (an Editor token).
+#   deploy-studio  publish the editing studio at https://alleviate.sanity.studio.
+#                  Needs the repository secret SANITY_DEPLOY_TOKEN (a
+#                  "Deploy Studio" token).
+#
+# Tokens are made at sanity.io/manage > the project > API > Tokens, and added at
+# GitHub > this repository > Settings > Secrets and variables > Actions.
+name: Sanity
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "What to run"
+        type: choice
+        options: [import, deploy-studio]
+        default: import
+
+env:
+  SANITY_STUDIO_PROJECT_ID: cp17rdst
+  SANITY_STUDIO_DATASET: production
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - run: npm ci
+
+      - name: Import content
+        if: inputs.job == 'import'
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: |
+          test -n "$SANITY_AUTH_TOKEN" || { echo "::error::Add the SANITY_AUTH_TOKEN repository secret first (an Editor token)."; exit 1; }
+          node scripts/build-import.mjs
+          npx sanity dataset import import.ndjson --dataset "$SANITY_STUDIO_DATASET" --replace
+
+      - name: Deploy studio
+        if: inputs.job == 'deploy-studio'
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
+        run: |
+          test -n "$SANITY_AUTH_TOKEN" || { echo "::error::Add the SANITY_DEPLOY_TOKEN repository secret first (a Deploy Studio token)."; exit 1; }
+          npx sanity deploy --yes

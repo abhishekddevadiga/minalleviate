@@ -13,6 +13,14 @@ npm run dev       # http://localhost:3333
 npm run deploy    # publishes it at https://alleviate.sanity.studio
 ```
 
+The project id (`cp17rdst`) is set in `sanity.config.js` and `sanity.cli.js`.
+
+## From GitHub (no terminal needed)
+
+GitHub → Actions → **Sanity** → Run workflow:
+- `import` copies the existing content in (needs the repository secret `SANITY_AUTH_TOKEN`, an Editor token)
+- `deploy-studio` publishes the studio (needs `SANITY_DEPLOY_TOKEN`, a Deploy Studio token)
+
 ## One-time content import
 
 Copies the site's existing 346 blog posts, 10 doctors and 5 clinics into Sanity.
