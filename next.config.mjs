@@ -88,9 +88,12 @@ const htmlCacheControl = "public, max-age=0, s-maxage=30";
 // media migrated off the old site, and an image cannot carry a meta tag - only
 // this header keeps the staging copies out of Google Images.
 const PRODUCTION_HOSTS = new Set(["alleviatepainclinic.com", "www.alleviatepainclinic.com"]);
-const isLiveDomain = PRODUCTION_HOSTS.has(
-  new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://alleviatepainclinic.com").hostname,
-);
+// On Vercel, previews and a production deploy without the variable set stay noindex.
+const vercelNotLive =
+  !!process.env.VERCEL && (process.env.VERCEL_ENV !== "production" || !process.env.NEXT_PUBLIC_SITE_URL);
+const isLiveDomain =
+  PRODUCTION_HOSTS.has(new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://alleviatepainclinic.com").hostname) &&
+  !vercelNotLive;
 const indexingHeaders = isLiveDomain
   ? []
   : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];

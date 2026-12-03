@@ -5,7 +5,7 @@
 // column added here shows up in all three.
 
 import { adFields, clinicToday } from "@/lib/booking";
-import { leadDb } from "@/lib/leadStore";
+import { openLeads } from "@/lib/leadStore";
 import { xlsx, type XlsxCell } from "@/lib/xlsx";
 
 export type LeadRow = {
@@ -54,7 +54,7 @@ type CrmState = keyof typeof CRM_STATES;
 /** The sortable columns. Only these expressions ever reach ORDER BY. */
 const SORTS = {
   received: "received_at",
-  name: "name COLLATE NOCASE",
+  name: "LOWER(name)",
   condition: "condition",
   clinic: "location",
   date: "preferred_date",
@@ -130,7 +130,8 @@ function where(f: Filters): { sql: string; args: unknown[] } {
   const args: unknown[] = [];
   if (f.q) {
     const like = contains(f.q);
-    const fields = ["name", "email", "notes", "id"].map((c) => `${c} LIKE ? ESCAPE '\\'`);
+    // LOWER on both sides: SQLite's LIKE ignores case, Postgres's does not.
+    const fields = ["name", "email", "notes", "id"].map((c) => `LOWER(${c}) LIKE LOWER(?) ESCAPE '\\'`);
     args.push(like, like, like, like);
     // A phone is stored as bare digits, so "98450 12345" must match too.
     const digits = f.q.replace(/\D/g, "");
@@ -158,39 +159,43 @@ function where(f: Filters): { sql: string; args: unknown[] } {
 }
 
 /** The leads that match `f`, sorted, one page of them or all with `all`. */
-export function findLeads(f: Filters, all = false): { rows: LeadRow[]; total: number } {
-  const db = leadDb();
+export async function findLeads(f: Filters, all = false): Promise<{ rows: LeadRow[]; total: number }> {
+  const db = await openLeads();
   const w = where(f);
-  const total = (db.prepare(`SELECT COUNT(*) AS n FROM leads ${w.sql}`).get(...w.args) as { n: number }).n;
+  const total = (await db.get<{ n: number }>(`SELECT CAST(COUNT(*) AS INTEGER) AS n FROM leads ${w.sql}`, w.args))?.n ?? 0;
   const order = `ORDER BY ${SORTS[f.sort]} ${f.dir === "asc" ? "ASC" : "DESC"}, received_at DESC`;
   const page = all ? "" : `LIMIT ${PAGE_SIZE} OFFSET ${(f.page - 1) * PAGE_SIZE}`;
-  const rows = db.prepare(`SELECT * FROM leads ${w.sql} ${order} ${page}`).all(...w.args) as LeadRow[];
+  const rows = await db.all<LeadRow>(`SELECT * FROM leads ${w.sql} ${order} ${page}`, w.args);
   return { rows, total };
 }
 
 /** Each dropdown's values, most leads first, with their counts. */
-export function choiceValues(): Record<ChoiceKey, { value: string; count: number }[]> {
-  const db = leadDb();
-  return Object.fromEntries(
-    CHOICES.map((c) => [
-      c.key,
-      db.prepare(`SELECT ${c.column} AS value, COUNT(*) AS count FROM leads WHERE ${c.column} != '' GROUP BY 1 ORDER BY 2 DESC, 1`).all(),
-    ]),
-  ) as Record<ChoiceKey, { value: string; count: number }[]>;
+export async function choiceValues(): Promise<Record<ChoiceKey, { value: string; count: number }[]>> {
+  const db = await openLeads();
+  const lists = await Promise.all(
+    CHOICES.map((c) =>
+      db.all<{ value: string; count: number }>(
+        `SELECT ${c.column} AS value, CAST(COUNT(*) AS INTEGER) AS count FROM leads WHERE ${c.column} != '' GROUP BY 1 ORDER BY 2 DESC, 1`,
+      ),
+    ),
+  );
+  return Object.fromEntries(CHOICES.map((c, i) => [c.key, lists[i]])) as Record<ChoiceKey, { value: string; count: number }[]>;
 }
 
 /** The numbers above the table. "Today" is the clinic's day, in IST. */
-export function leadCounts(now = new Date()) {
+export async function leadCounts(now = new Date()) {
   const today = clinicToday(now);
-  return leadDb()
-    .prepare(
-      `SELECT COUNT(*) AS total,
-        COALESCE(SUM(received_at >= ?), 0) AS today,
-        COALESCE(SUM(received_at >= ?), 0) AS week,
-        COALESCE(SUM(crm_ok = 0), 0) AS failed
-      FROM leads`,
-    )
-    .get(istStart(today), istStart(addDays(today, -6))) as { total: number; today: number; week: number; failed: number };
+  const db = await openLeads();
+  const n = (cond: string) => `CAST(COALESCE(SUM(CASE WHEN ${cond} THEN 1 ELSE 0 END), 0) AS INTEGER)`;
+  const row = await db.get<{ total: number; today: number; week: number; failed: number }>(
+    `SELECT CAST(COUNT(*) AS INTEGER) AS total,
+      ${n("received_at >= ?")} AS today,
+      ${n("received_at >= ?")} AS week,
+      ${n("crm_ok = 0")} AS failed
+    FROM leads`,
+    [istStart(today), istStart(addDays(today, -6))],
+  );
+  return row ?? { total: 0, today: 0, week: 0, failed: 0 };
 }
 
 // ---------------------------------------------------------------- formats

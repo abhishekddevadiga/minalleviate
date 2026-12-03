@@ -4,9 +4,8 @@ import { v2Pages } from "../restructure-lp/pages";
 import nextConfig from "../next.config.mjs";
 import lpProxy from "../workers/lp-proxy.js";
 
-// Site-wide checks that run twice: in CI against a local production build
-// before merge, and against the live origin right after every deploy
-// (playwright.deploy.config.ts). So everything here must be read-only - no
+// Site-wide checks, run in CI against a local production build before merge.
+// Written to be safe against a live site too, so everything here is read-only - no
 // booking is ever submitted, and third-party tags are blocked so no test visit
 // lands in GA, Ads, Meta or Clarity.
 

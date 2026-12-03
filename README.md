@@ -11,6 +11,30 @@ npm run build    # production build (all routes prerender static)
 npm start
 ```
 
+## Hosting (Vercel)
+
+The site deploys on **Vercel**: every push to `main` goes to production, every
+other branch gets a preview URL. GitHub Actions (`.github/workflows/ci.yml`)
+only lints, typechecks and tests.
+
+Set these in Vercel → Project → Settings → Environment Variables (see
+`.env.example` for the full list):
+
+| Variable | What for |
+|---|---|
+| `DATABASE_URL` | Postgres for leads and the `/admin` dashboard. **Required**: Vercel has no lasting disk. Add one from Vercel's Storage tab (Neon). |
+| `ADMIN_PASSWORD_SHA256` | Leads dashboard password, as its SHA-256 hex. |
+| `BOOKING_WEBHOOK_URL` | Pabbly webhook that forwards each lead to the CRM. |
+| `NEXT_PUBLIC_SITE_URL` | `https://alleviatepainclinic.com` once the domain points here. Until then the site serves `noindex`. |
+| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Tracking. |
+
+`workers/lp-proxy.js` is a Cloudflare Worker from the previous setup, where the
+main domain stayed on WordPress and only `/lp/*` was forwarded to this app. It
+is only needed while that split lasts.
+
+> The sections below describe the original build and are partly out of date.
+> `docs/HANDOFF.md` is the detailed engineering history.
+
 ## Pages
 
 | Route | Content |

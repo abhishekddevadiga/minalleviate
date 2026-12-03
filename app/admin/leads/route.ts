@@ -56,11 +56,9 @@ function td(label: string, r: LeadRow, text: string) {
   }
 }
 
-function dashboard(f: Filters) {
+async function dashboard(f: Filters) {
   const today = clinicToday();
-  const counts = leadCounts();
-  const values = choiceValues();
-  const { rows, total } = findLeads(f);
+  const [counts, values, { rows, total }] = await Promise.all([leadCounts(), choiceValues(), findLeads(f)]);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const first = (f.page - 1) * PAGE_SIZE;
   const cols = COLUMNS.filter((c) => c.table);
@@ -136,11 +134,11 @@ function dashboard(f: Filters) {
 </main>`;
 }
 
-export function GET(req: Request) {
+export async function GET(req: Request) {
   if (!isSignedIn(req)) return seeOther("/admin/login/");
   const f = parseFilters(new URL(req.url).searchParams);
   try {
-    return adminPage("Leads", dashboard(f));
+    return adminPage("Leads", await dashboard(f));
   } catch (e) {
     console.error(`[admin] leads page ${e instanceof Error ? e.message : "unknown"}`);
     return adminPage("Leads", html`<main><div class="empty">The lead database could not be read. The server log has the cause.</div></main>`, 500);
