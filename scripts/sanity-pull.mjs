@@ -49,7 +49,7 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const types = ["blogPost", "doctor", "location", "subConditionPage", ...Object.keys(PAGES)];
+  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", ...Object.keys(PAGES)];
   const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
@@ -236,8 +236,8 @@ const write = (file, data) => writeFileSync(join(root, "data", "cms", file), JSO
 write("blog-posts.json", posts);
 write("doctors.json", doctors);
 write("locations.json", locations);
-// Sub-condition pages: article-shaped, so converted by hand like the posts.
-// Keyed "parent/slug" (data/innerConditions.ts).
+// Sub-condition and treatment pages: article-shaped, so converted by hand like
+// the posts. Keyed by slug, or "parent/slug" under a hub.
 /** Rich text -> the migrated body shape: one {t, text, html?} per paragraph or list item. */
 function articleBody(blocks) {
   const body = [];
@@ -252,37 +252,43 @@ function articleBody(blocks) {
   }
   return body;
 }
-const subConditions = Object.fromEntries(
-  of("subConditionPage").map((d) => {
-    const up = asset(d.img?.image);
-    return [
-      `${d.parent}/${slug(d)}`,
-      clean({
-        name: d.name,
-        title: d.title,
-        metaTitle: d.metaTitle,
-        metaDesc: d.metaDesc,
-        img: up?.src ?? d.img?.url,
-        imgWidth: up?.width,
-        imgHeight: up?.height,
-        sections: (d.sections ?? []).map((s) => {
-          const body = articleBody(s.body);
-          return clean({
-            heading: s.heading,
-            level: s.level && s.level > 2 ? s.level : undefined,
-            paragraphs: body.filter((x) => x.t === "p").map((x) => x.text),
-            bullets: body.filter((x) => x.t === "li").map((x) => x.text),
-            figures: figures(s.figures),
-            body,
-          });
-        }),
-        faqs: (d.faqs ?? []).map((f) => clean({ q: f.q ?? "", a: f.a ?? "", bullets: f.bullets })),
-        videos: (d.videos ?? []).map((v) => ({ id: v.id, title: v.title ?? "" })),
-        reviews: (d.reviews ?? []).map((r) => ({ name: r.name ?? "", quote: r.quote ?? "" })),
-      }),
-    ];
-  }),
+/** An article-shaped page (sub-condition, treatment) -> the shape data/*.ts reads. */
+const articlePage = (d, extra = {}) => {
+  const up = asset(d.img?.image);
+  return clean({
+    name: d.name,
+    title: d.title,
+    metaTitle: d.metaTitle,
+    metaDesc: d.metaDesc,
+    img: up?.src ?? d.img?.url,
+    imgWidth: up?.width,
+    imgHeight: up?.height,
+    ...extra,
+    sections: (d.sections ?? []).map((s) => {
+      const body = articleBody(s.body);
+      return clean({
+        heading: s.heading,
+        level: s.level && s.level > 2 ? s.level : undefined,
+        paragraphs: body.filter((x) => x.t === "p").map((x) => x.text),
+        bullets: body.filter((x) => x.t === "li").map((x) => x.text),
+        figures: figures(s.figures),
+        body,
+      });
+    }),
+    faqs: (d.faqs ?? []).map((f) => clean({ q: f.q ?? "", a: f.a ?? "", bullets: f.bullets })),
+    videos: (d.videos ?? []).map((v) => ({ id: v.id, title: v.title ?? "" })),
+    reviews: (d.reviews ?? []).map((r) => ({ name: r.name ?? "", quote: r.quote ?? "" })),
+  });
+};
+const keyOf = (d) => (d.parent ? `${d.parent}/${slug(d)}` : slug(d));
+const subConditions = Object.fromEntries(of("subConditionPage").map((d) => [keyOf(d), articlePage(d)]));
+const treatmentPages = Object.fromEntries(
+  of("treatmentPage").map((d) => [
+    keyOf(d),
+    articlePage(d, { blurb: d.blurb, cardImg: asset(d.cardImg?.image)?.src ?? d.cardImg?.url }),
+  ]),
 );
+write("treatments.json", treatmentPages);
 write("sub-conditions.json", subConditions);
 
 // A page not imported yet is written as {}, and the site uses its local copy.
@@ -300,6 +306,6 @@ for (const [type, { file, bySlug }] of Object.entries(PAGES)) {
 }
 console.log(
   `[sanity] pulled ${posts.length} posts, ${doctors.length} doctors, ${locations.length} clinics` +
-    `, ${Object.keys(subConditions).length} sub-condition pages` +
+    `, ${Object.keys(subConditions).length} sub-condition pages, ${Object.keys(treatmentPages).length} treatment pages` +
     (pages.length ? `, and ${pages.join(", ")}.` : ". No page documents yet: run the Sanity import."),
 );
