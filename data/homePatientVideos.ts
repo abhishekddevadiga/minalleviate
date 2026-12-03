@@ -16,6 +16,10 @@
  * `about` are what the card says: the patient's name where the title gives
  * it, and the pain the reel files the clip under. Nothing more.
  */
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/homePatientVideos.json";
+
 export type HomePatientVideo = {
   id: string;
   title: string;
@@ -24,7 +28,7 @@ export type HomePatientVideo = {
   poster: string;
 };
 
-export const homePatientVideos: HomePatientVideo[] = [
+export const homePatientVideos: HomePatientVideo[] = fromCms(cms, "homePatientVideos", [
   {
     id: "RDeoD7n7EbI",
     title: "Happy Patient - Rajendra Kumar",
@@ -46,4 +50,4 @@ export const homePatientVideos: HomePatientVideo[] = [
     about: "Neck and back pain",
     poster: "/images/home/testimonials/yt-neck-and-back-2026-11-27.webp",
   },
-];
+]);

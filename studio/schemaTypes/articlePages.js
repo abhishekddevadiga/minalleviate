@@ -91,3 +91,22 @@ export const treatmentPage = articlePage({
     { ...pic("cardImg", "Card picture"), group: "content", description: "Leave empty to use the main picture." },
   ],
 });
+
+/** About, contact, testimonials, symptom and education pages migrated from WordPress (/about-us/, ...). */
+export const contentPage = articlePage({
+  name: "contentPage",
+  title: "Other page",
+  parentTitle: "Under",
+  extra: [str("group", "Breadcrumb section", { readOnly: true, group: "content" })],
+});
+
+/** The staff profile pages (/dr-akhila/, ...). The ten doctors have their own, richer "Doctor" documents. */
+export const staffProfile = articlePage({ name: "staffProfile", title: "Staff profile", parentTitle: "Under" });
+
+/** "Knee pain clinic in Whitefield" and the other condition × branch pages (/whitefield/knee-pain-clinic/, ...). */
+export const clinicPage = articlePage({
+  name: "clinicPage",
+  title: "Clinic page",
+  parentTitle: "Under",
+  extra: [str("area", "Branch", { readOnly: true, group: "content" }), str("condition", "Condition", { readOnly: true, group: "content" })],
+});

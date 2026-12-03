@@ -12,6 +12,9 @@
 // hand-edit it), but app/[slug]/page.tsx dispatches this slug to
 // components/page/ContactPage.tsx before it reaches the MigratedPage branch.
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/contactPage.json";
 import type { Faq } from "@/data/conditionPages";
 
 /** Headline figures under the hero. */
@@ -27,12 +30,12 @@ export type ContactStat = { value: string; label: string };
  * The other two are checkable: five branches are in data/locations.ts, and the
  * 4.8/1000+ is the site-wide Google badge in data/conversion.ts.
  */
-export const contactStats: ContactStat[] = [
+export const contactStats: ContactStat[] = fromCms(cms, "contactStats", [
   { value: "1,00,000+", label: "patients treated" },
   { value: "4.8 / 5", label: "from 1,000+ Google reviews" },
   { value: "5", label: "clinics across Bengaluru" },
   { value: "50,000+", label: "surgeries avoided" },
-];
+]);
 
 /** A clinic we work with but do not run. */
 export type AssociatedLocation = {
@@ -55,7 +58,7 @@ export type AssociatedLocation = {
  * here rather than published unverified — add a fourth entry if the client
  * confirms it. No hours were ever published for any of these; omitted, not guessed.
  */
-export const associatedLocations: AssociatedLocation[] = [
+export const associatedLocations: AssociatedLocation[] = fromCms(cms, "associatedLocations", [
   {
     name: "Amritsar",
     address: "Grand Trunk Rd, Model Town, Rani Ka Bagh, Mohindra Colony, Amritsar, Punjab 143001",
@@ -77,10 +80,10 @@ export const associatedLocations: AssociatedLocation[] = [
     phoneHref: "tel:+916280648821",
     network: "Amandeep Hospital",
   },
-];
+]);
 
 /** Questions people ask before they get in touch, not after they arrive. */
-export const contactFaqs: Faq[] = [
+export const contactFaqs: Faq[] = fromCms(cms, "contactFaqs", [
   {
     q: "Do I need an appointment, or can I walk in?",
     a: "An appointment is recommended so a specialist is free to see you at your chosen time. Call ahead or use the form on this page and our team will fit you into the clinic's schedule.",
@@ -105,4 +108,4 @@ export const contactFaqs: Faq[] = [
     q: "Is this line for medical emergencies?",
     a: "No. For a medical emergency, call your local emergency services or go to the nearest hospital's emergency department rather than waiting for a callback from us.",
   },
-];
+]);

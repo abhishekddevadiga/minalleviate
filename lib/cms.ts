@@ -26,7 +26,8 @@ export function withCms<T>(local: T, cms: unknown): T {
   // A list is taken whole, items as the editor left them: filling an item's
   // empty field from the local item in the same position would hand it a
   // neighbour's picture once an item is removed. Fields that stay in code
-  // (icons, markers) are put back by the data module that owns them.
+  // (icons, markers) are put back by the data module that owns them, or below.
+  if (Array.isArray(local) && Array.isArray(cms)) return withIcons(local, cms) as T;
   return cms as T;
 }
 
@@ -58,4 +59,32 @@ export function runs(text: string): Run[] {
  */
 export function withCmsBySlug<T>(local: Record<string, T>, cms: Record<string, unknown>): Record<string, T> {
   return Object.fromEntries(Object.entries(local).map(([slug, page]) => [slug, withCms(page, cms[slug])]));
+}
+
+/**
+ * One exported value of a content module (data/aboutPage.ts, ...), with the
+ * Sanity version laid over it. `cms` is the module's own file
+ * (data/cms/content/<module>.json, written by scripts/sanity-pull.mjs; `{}`
+ * when not connected), so a page only ships its own content. Wraps the value
+ * where it is declared, so the module's other exports read the edited version.
+ */
+export function fromCms<T>(cms: object, key: string, local: T): T {
+  return withCms(local, (cms as Record<string, unknown>)[key]);
+}
+
+const ITEM_KEYS = ["title", "name", "label", "text", "q"];
+
+/**
+ * SVG icons stay in code (Sanity has no field for them). A list item from the
+ * CMS takes the icon of its local twin, found by its title or name, or of the
+ * item that was in its place.
+ */
+function withIcons(local: unknown[], cms: unknown[]): unknown[] {
+  const withIcon = local.filter((x): x is Plain => isObject(x) && typeof x.icon === "string");
+  if (!withIcon.length) return cms;
+  return cms.map((item, i) => {
+    if (!isObject(item) || typeof item.icon === "string") return item;
+    const twin = withIcon.find((l) => ITEM_KEYS.some((k) => typeof l[k] === "string" && l[k] === item[k]));
+    return { ...item, icon: (twin ?? withIcon[i % withIcon.length]).icon };
+  });
 }

@@ -128,7 +128,7 @@ export default function FellowshipProgrammePage() {
               {fellowshipTypes.map((f) => (
                 <tr key={f.duration} className="border-t border-card-border">
                   <th scope="row" className="px-6 py-4 text-[15px] font-bold text-azure">{f.duration}</th>
-                  {f.usd === null ? (
+                  {f.usd == null ? (
                     <td colSpan={2} className="px-6 py-4 text-[15px] text-body">{f.inr}</td>
                   ) : (
                     <>

@@ -1,3 +1,7 @@
+import { checkedCms } from "./cmsGuard";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingV2-back-and-spine-pain.json";
+
 import { back } from "@/data/conditionPages";
 import { conditionLanes } from "@/data/conversion";
 import { buildLandingV2, campaignRecord } from "./build";
@@ -45,11 +49,11 @@ export const backAndSpinePainV2 = buildLandingV2(back, {
  * /lp-back-pain/: the same body under the campaign route's own tracking key
  * and its own headline.
  */
-export const lpBackPainV2 = campaignRecord(backAndSpinePainV2, {
+export const lpBackPainV2 = checkedCms(cms, "lpBackPainV2", campaignRecord(backAndSpinePainV2, {
   classicKey: "back-pain",
   lanes: {
     ...conditionLanes["back-and-spine-pain"],
     page: "lp-back-pain",
     waMessage: "Hi, I want to know more about non-surgical treatment for back pain.",
   },
-});
+}));

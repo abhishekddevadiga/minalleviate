@@ -1,6 +1,9 @@
 // GENERATED from the live WordPress landing pages — see docs/lp-classic.md.
 // Content only; the section components live in components/landing-classic/.
 
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingClassic.json";
 export type ClassicIconItem = { icon: string; text: string };
 export type ClassicHeading = { pill: string; h2: string };
 export type ClassicCta = { label: string; href: string } | null;
@@ -37,7 +40,7 @@ export type ClassicLandingPage = {
   footerBlurb: string[];
 };
 
-export const classicLandingPages: Record<string, ClassicLandingPage> = {
+export const classicLandingPages: Record<string, ClassicLandingPage> = fromCms(cms, "classicLandingPages", {
   "back-pain": {
     "slug": "back-pain",
     "hero": {
@@ -1055,7 +1058,7 @@ export const classicLandingPages: Record<string, ClassicLandingPage> = {
       "We specialise in root cause pain relief treatments that help you avoid the need for surgery."
     ]
   }
-};
+});
 
 /**
  * Chrome shared by all three pages: header, footer, exit popup, sticky tab.

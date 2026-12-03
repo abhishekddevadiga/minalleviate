@@ -1,3 +1,7 @@
+import { checkedCms } from "./cmsGuard";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/landingV2-knee-pain.json";
+
 import { knee } from "@/data/conditionPages";
 import { conditionLanes } from "@/data/conversion";
 import { buildLandingV2, campaignRecord } from "./build";
@@ -95,7 +99,7 @@ export const kneePainV2 = buildLandingV2(knee, {
  * /lp-knee-pain/: the same body under the campaign route's own tracking key
  * and its own headline.
  */
-export const lpKneePainV2 = campaignRecord(kneePainV2, {
+export const lpKneePainV2 = checkedCms(cms, "lpKneePainV2", campaignRecord(kneePainV2, {
   classicKey: "knee-pain",
   lanes: {
     ...conditionLanes["knee-pain"],
@@ -103,4 +107,4 @@ export const lpKneePainV2 = campaignRecord(kneePainV2, {
     // This route's opener named PRP too. It now reads as the back route's does.
     waMessage: "Hi, I want to know more about non-surgical treatment for knee pain.",
   },
-});
+}));

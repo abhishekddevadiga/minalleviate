@@ -7,13 +7,16 @@
  * agenda lived in two Elementor tab tables, which a text pass cannot see.
  */
 
-export const coursesHero = {
+import { fromCms } from "@/lib/cms";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when Sanity is not connected.
+import cms from "@/data/cms/content/courses.json";
+export const coursesHero = fromCms(cms, "coursesHero", {
   eyebrow: "Alleviate's 2 Day Hands-on Course",
   title: "Exclusive (1:1 Attendee:Faculty) on Musculoskeletal Ultrasound: Upper and Lower Extremities",
   img: "/wp-content/uploads/2024/05/Our-team2.png",
-};
+});
 
-export const overview = {
+export const overview = fromCms(cms, "overview", {
   heading: "Exclusive Hands-On Introduction to Musculoskeletal Ultrasound",
   paragraphs: [
     "Upper and Lower Extremities Training Course provides participants a comprehensive introduction to musculoskeletal ultrasound.",
@@ -22,17 +25,17 @@ export const overview = {
     "The key to learning Musculoskeletal Ultrasound will be a strong anatomical knowledge which will be achieved through live lectures by faculty with anatomical models and power point presentations. You will further learn how to scan anatomical structures of the upper/ lower extremity according to standardized protocols and the different techniques or approach for the interventions including regenerative medicine.",
     "These courses are specifically designed for physicians, sonographers and other medical professionals who need musculoskeletal ultrasound training. For the best ultrasound education experience, completion of the online course prior to hands on scanning is recommended.",
   ],
-};
+});
 
-export const objectives = [
+export const objectives = fromCms(cms, "objectives", [
   "Increase the participant's knowledge and competence to better perform ultrasound examinations.",
   "Demonstrate appropriate scan techniques and protocols for performing ultrasound examinations.",
   "Improve scanning skills and increase diagnostic confidence.",
   "Perform examinations under supervised conditions.",
   "Hands-on intervention for selected cases.",
-];
+]);
 
-export const topics = [
+export const topics = fromCms(cms, "topics", [
   "Musculoskeletal Ultrasound Imaging Fundamentals and Tissue Characterization",
   "Ultrasound Evaluation of the Shoulder",
   "Ultrasound Evaluation of Shoulder Pathology",
@@ -45,9 +48,9 @@ export const topics = [
   "Ultrasound Evaluation of the Hip",
   "Ultrasound Evaluation of Peripheral nerves",
   "Ultrasound-Guided Injection Techniques in Musculoskeletal Medicine Injection Techniques",
-];
+]);
 
-export const courseDate = "Two (2) days [dates of your choice] depending upon the availability.";
+export const courseDate = fromCms(cms, "courseDate", "Two (2) days [dates of your choice] depending upon the availability.");
 
 /**
  * The agenda, as the source's two day-tabs. A `break` row is the lunch divider,
@@ -57,7 +60,7 @@ export type AgendaRow =
   | { kind: "session"; time: string; session: string; detail: string; region: string; handsOn: boolean }
   | { kind: "break"; label: string };
 
-export const agenda: { day: string; rows: AgendaRow[] }[] = [
+export const agenda: { day: string; rows: AgendaRow[] }[] = fromCms(cms, "agenda", [
   {
     day: "Day 1",
     rows: [
@@ -78,16 +81,16 @@ export const agenda: { day: string; rows: AgendaRow[] }[] = [
       { kind: "session", time: "5 pm", session: "Session 8", detail: "Interventional techniques", region: "Knee / Hip / Foot / Ankle", handsOn: false },
     ],
   },
-];
+]);
 
 /** Same six consultants the fellowship lists, in the course page's own order. */
-export const facultySlugs = [
+export const facultySlugs = fromCms(cms, "facultySlugs", [
   "dr-swagatesh-bastia",
   "dr-santoshi-kurada",
   "dr-faraz-ahmed-syed",
   "dr-wiquar-ahmed",
   "dr-roshan-adappa",
   "dr-shubha-v-hegde",
-];
+]);
 
-export const brochure = "/wp-content/uploads/2024/05/Exclusive-course-Musculoskeletal-Ultrasound-2.pdf";
+export const brochure = fromCms(cms, "brochure", "/wp-content/uploads/2024/05/Exclusive-course-Musculoskeletal-Ultrasound-2.pdf");

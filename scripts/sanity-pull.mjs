@@ -42,6 +42,9 @@ const PAGES = {
   conditionPage: { file: "conditions.json", bySlug: true },
 };
 
+const { contentModules, typeName, fileName } = await import("../studio/content-modules.mjs");
+const CONTENT_TYPES = Object.keys(contentModules).map(typeName);
+
 // ------------------------------------------------------------------ fetch
 
 async function fetchDocs() {
@@ -49,7 +52,7 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", ...Object.keys(PAGES)];
+  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", "contentPage", "staffProfile", "clinicPage", "patientReview", ...Object.keys(PAGES), ...CONTENT_TYPES];
   const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
@@ -288,8 +291,42 @@ const treatmentPages = Object.fromEntries(
     articlePage(d, { blurb: d.blurb, cardImg: asset(d.cardImg?.image)?.src ?? d.cardImg?.url }),
   ]),
 );
-write("treatments.json", treatmentPages);
 write("sub-conditions.json", subConditions);
+write("treatments.json", treatmentPages);
+write("content-pages.json", Object.fromEntries(of("contentPage").map((d) => [slug(d), articlePage(d)])));
+write("staff.json", Object.fromEntries(of("staffProfile").map((d) => [slug(d), articlePage(d)])));
+// The Google reviews, in the shape of data/reviews/master.json (absent -> null).
+const REVIEW_FIELDS = ["branch", "name", "date", "strength", "primaryCondition", "secondaryCondition", "bodyPart", "suitableForWebsite"];
+write(
+  "reviews.json",
+  docs
+    .filter((d) => d._type === "patientReview")
+    .sort((a, b) => (a.id ?? 0) - (b.id ?? 0))
+    .map((r) => ({
+      id: r.id,
+      ...Object.fromEntries(REVIEW_FIELDS.map((k) => [k, r[k] ?? null])),
+      rating: r.rating ?? 5,
+      text: r.text ?? "",
+      prp: !!r.prp,
+      regenerative: !!r.regenerative,
+    })),
+);
+write("clinic-pages.json", Object.fromEntries(of("clinicPage").map((d) => [slug(d), articlePage(d)])));
+
+// Content modules (data/aboutPage.ts, ...): one file each, read by fromCms().
+// A collection module's file holds its pages under the export's name, by slug.
+for (const [mod, { collection }] of Object.entries(contentModules)) {
+  const type = typeName(mod);
+  let data;
+  if (collection) {
+    const pages = of(type);
+    data = pages.length ? { [collection]: Object.fromEntries(pages.map((d) => [slug(d), plain({ ...d, slug: undefined }) ?? {}])) } : {};
+  } else {
+    const doc = docs.find((d) => d._type === type);
+    data = (doc && plain(doc)) ?? {};
+  }
+  writeFileSync(join(root, "data", "cms", "content", fileName(mod)), JSON.stringify(data, null, 1) + "\n");
+}
 
 // A page not imported yet is written as {}, and the site uses its local copy.
 const pages = [];
