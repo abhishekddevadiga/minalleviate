@@ -51,10 +51,14 @@ const rules = [
   },
 ];
 
+// One DOM for the whole run: a fresh JSDOM per fragment (thousands of them)
+// runs a GitHub runner out of memory.
+const parser = new new JSDOM("").window.DOMParser();
+
 const toBlocks = (html) =>
   html && html.trim()
     ? htmlToBlocks(`<body>${html}</body>`, blockType, {
-        parseHtml: (h) => new JSDOM(h).window.document,
+        parseHtml: (h) => parser.parseFromString(h, "text/html"),
         rules,
         keyGenerator: key,
       })
