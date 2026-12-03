@@ -52,7 +52,7 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", "contentPage", "staffProfile", ...Object.keys(PAGES), ...CONTENT_TYPES];
+  const types = ["blogPost", "doctor", "location", "subConditionPage", "treatmentPage", "contentPage", "staffProfile", "clinicPage", ...Object.keys(PAGES), ...CONTENT_TYPES];
   const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
@@ -295,6 +295,7 @@ write("sub-conditions.json", subConditions);
 write("treatments.json", treatmentPages);
 write("content-pages.json", Object.fromEntries(of("contentPage").map((d) => [slug(d), articlePage(d)])));
 write("staff.json", Object.fromEntries(of("staffProfile").map((d) => [slug(d), articlePage(d)])));
+write("clinic-pages.json", Object.fromEntries(of("clinicPage").map((d) => [slug(d), articlePage(d)])));
 
 // Content modules (data/aboutPage.ts, ...): one file each, read by fromCms().
 // A collection module's file holds its pages under the export's name, by slug.

@@ -4,7 +4,7 @@ Where the clinic edits the website: the home page, the site settings (phone,
 WhatsApp, footer, social links), the 10 condition pages and their 45
 sub-condition pages, the 44 treatment pages, the about, contact, awards,
 fellowship, courses, management, affiliates, testimonials, media and video
-pages, the staff profiles, the ad landing pages, blog posts, doctors and clinics.
+pages, the staff profiles, the 20 clinic-by-condition pages, the ad landing pages, blog posts, doctors and clinics.
 
 Ad landing pages (/lp/..., /lp-knee-pain/, ...) are checked for the words
 Google Ads refuses (cure, guarantee, best, PRP, stem cell, regenerative,

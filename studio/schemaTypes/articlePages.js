@@ -102,3 +102,11 @@ export const contentPage = articlePage({
 
 /** The staff profile pages (/dr-akhila/, ...). The ten doctors have their own, richer "Doctor" documents. */
 export const staffProfile = articlePage({ name: "staffProfile", title: "Staff profile", parentTitle: "Under" });
+
+/** "Knee pain clinic in Whitefield" and the other condition × branch pages (/whitefield/knee-pain-clinic/, ...). */
+export const clinicPage = articlePage({
+  name: "clinicPage",
+  title: "Clinic page",
+  parentTitle: "Under",
+  extra: [str("area", "Branch", { readOnly: true, group: "content" }), str("condition", "Condition", { readOnly: true, group: "content" })],
+});

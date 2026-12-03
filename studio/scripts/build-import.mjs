@@ -40,6 +40,7 @@ const { localInnerConditions } = await import(join(site, "data", "innerCondition
 const { localTreatments } = await import(join(site, "data", "treatments.ts"));
 const { localContentPages } = await import(join(site, "data", "contentPages.ts"));
 const { localStaffProfiles } = await import(join(site, "data", "staff.ts"));
+const { localClinics } = await import(join(site, "data", "clinics.ts"));
 const { contentModules, typeName } = await import("../content-modules.mjs");
 
 // ------------------------------------------------------------------ helpers
@@ -267,6 +268,7 @@ const articleDoc = (type, c, extra = {}) =>
 for (const c of localInnerConditions) docs.push(articleDoc("subConditionPage", c));
 for (const c of localContentPages) docs.push(articleDoc("contentPage", c, { group: c.group }));
 for (const c of localStaffProfiles) docs.push(articleDoc("staffProfile", { ...c, faqs: [] }));
+for (const c of localClinics) docs.push(articleDoc("clinicPage", c, { area: c.area, condition: c.condition }));
 
 // The content modules (data/aboutPage.ts, ...): one document each holding the
 // values the module exports, or one per page for a collection
@@ -295,4 +297,4 @@ for (const t of localTreatments) {
 
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${docs.filter((d) => d._type.endsWith("Content")).length} content-module documents, the home page and the site settings.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, ${count("conditionPage")} condition pages, ${count("subConditionPage")} sub-condition pages, ${count("treatmentPage")} treatment pages, ${count("contentPage")} other pages, ${count("staffProfile")} staff profiles, ${count("clinicPage")} clinic pages, ${docs.filter((d) => d._type.endsWith("Content")).length} content-module documents, the home page and the site settings.`);

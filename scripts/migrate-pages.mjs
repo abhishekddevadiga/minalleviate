@@ -1,6 +1,6 @@
 /**
- * NOTE (Sanity): data/staff.ts and data/contentPages.ts were since edited by
- * hand: the generated array is named localStaffProfiles / localContentPages and
+ * NOTE (Sanity): data/staff.ts, data/clinics.ts and data/contentPages.ts were
+ * since edited by hand: the generated array is named local* and
  * the Sanity version is laid over it underneath. Re-running this would undo
  * that; carry it over if you ever need to. Editors change these pages in
  * Sanity now, so there should be no need.
