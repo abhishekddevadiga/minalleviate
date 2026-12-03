@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { home } from "@/data/home";
 import bigfm from "@/public/images/press-bigfm.png";
 import timesGroup from "@/public/images/press-timesgroup.png";
 import timesOfIndia from "@/public/images/press-timesofindia.png";
@@ -27,10 +28,10 @@ export default function FeaturedIn() {
     <div className="bg-ink">
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-center gap-x-[52px] gap-y-6 px-6 py-[22px] max-[600px]:gap-x-8">
         <span className="font-sans text-[12px] font-bold uppercase tracking-[2.5px] text-footer max-[600px]:w-full max-[600px]:text-center">
-          As Featured In
+          {home.featuredIn.label}
         </span>
         <span className="font-display text-[17px] font-medium tracking-[.2px] text-white/90">
-          Millennium Brilliance Awards
+          {home.featuredIn.award}
         </span>
         {logos.map((l) => (
           <Image

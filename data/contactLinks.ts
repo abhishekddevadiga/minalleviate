@@ -9,9 +9,8 @@
 // for everything else. Keep this file's imports small.
 import { site } from "@/data/site";
 
-// WhatsApp Business number (digits only, country code first). Swap for the
-// clinic's real WhatsApp API number when the account is live (Playbook §4.1).
-export const WHATSAPP_NUMBER = "919620244761";
+// WhatsApp number, from the site settings (Sanity, or data/local/site.ts).
+export const WHATSAPP_NUMBER = site.whatsappNumber;
 
 /** Build a wa.me deep-link with a page-specific pre-filled message. */
 export function whatsappHref(message: string): string {

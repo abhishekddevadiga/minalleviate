@@ -3,8 +3,10 @@
 // publish in Sanity triggers a Vercel rebuild (see README, "Sanity"), and this
 // script brings the new content into that build.
 //
-// Writes data/cms/blog-posts.json, data/cms/doctors.json and
-// data/cms/locations.json in the exact shapes the site already reads. When
+// Writes data/cms/blog-posts.json, doctors.json and locations.json in the
+// exact shapes the site already reads, and one file per page document
+// (home.json, site.json, ...) that data/*.ts lays over the local copy
+// (lib/cms.ts). When
 // SANITY_PROJECT_ID is not set it does nothing, and the site uses its local
 // copies (data/blog-posts.json, data/local/*.ts).
 //
@@ -31,6 +33,12 @@ if (!projectId && !pullFile) {
   process.exit(0);
 }
 
+// Page documents (there is one of each) and the file each is written to.
+const PAGES = {
+  siteSettings: "site.json",
+  homePage: "home.json",
+};
+
 // ------------------------------------------------------------------ fetch
 
 async function fetchDocs() {
@@ -38,7 +46,8 @@ async function fetchDocs() {
     return readFileSync(pullFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   }
   // Published documents only: drafts live under the drafts. prefix.
-  const query = `*[_type in ["blogPost", "doctor", "location"] && !(_id in path("drafts.**"))]`;
+  const types = ["blogPost", "doctor", "location", ...Object.keys(PAGES)];
+  const query = `*[_type in ${JSON.stringify(types)} && !(_id in path("drafts.**"))]`;
   const url = `https://${projectId}.api.sanity.io/v2025-01-01/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`;
   const headers = process.env.SANITY_READ_TOKEN ? { authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {};
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(60_000) });
@@ -200,8 +209,38 @@ for (const [name, list] of [["blog posts", posts], ["doctors", doctors], ["clini
   }
 }
 
+/**
+ * A page document -> the plain shape the site reads: Sanity's own fields
+ * (_id, _key, ...) dropped, every picture turned into its address, empty
+ * values dropped so the local copy fills them.
+ */
+function plain(v) {
+  if (Array.isArray(v)) return v.map(plain).filter((x) => x !== undefined);
+  if (v && typeof v === "object") {
+    if (v._type === "photo") return asset(v.image)?.src ?? (v.url || undefined);
+    const out = {};
+    for (const [k, x] of Object.entries(v)) {
+      if (k.startsWith("_")) continue;
+      const y = plain(x);
+      if (y !== undefined && y !== null && y !== "" && !(Array.isArray(y) && !y.length)) out[k] = y;
+    }
+    return Object.keys(out).length ? out : undefined;
+  }
+  return v;
+}
+
 const write = (file, data) => writeFileSync(join(root, "data", "cms", file), JSON.stringify(data, null, 1) + "\n");
 write("blog-posts.json", posts);
 write("doctors.json", doctors);
 write("locations.json", locations);
-console.log(`[sanity] pulled ${posts.length} posts, ${doctors.length} doctors, ${locations.length} clinics.`);
+// A page not imported yet is written as {}, and the site uses its local copy.
+const pages = [];
+for (const [type, file] of Object.entries(PAGES)) {
+  const doc = docs.find((d) => d._type === type);
+  write(file, (doc && plain(doc)) ?? {});
+  if (doc) pages.push(type);
+}
+console.log(
+  `[sanity] pulled ${posts.length} posts, ${doctors.length} doctors, ${locations.length} clinics` +
+    (pages.length ? `, and ${pages.join(", ")}.` : ". No page documents yet: run the Sanity import."),
+);

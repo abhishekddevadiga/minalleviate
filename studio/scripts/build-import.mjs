@@ -1,6 +1,7 @@
 // One-time copy of the website's existing content into Sanity.
 //
-// Reads the site's current data (blog posts, doctors, clinics) and writes
+// Reads the site's current data (blog posts, doctors, clinics, the home page
+// and the site settings) and writes
 // studio/import.ndjson, one Sanity document per line. Then:
 //
 //   npx sanity dataset import import.ndjson production --replace
@@ -28,6 +29,8 @@ const out = join(here, "..", "import.ndjson");
 const posts = JSON.parse(readFileSync(join(site, "data", "blog-posts.json"), "utf8"));
 const { localDoctors } = await import(join(site, "data", "local", "doctors.ts"));
 const { localLocations } = await import(join(site, "data", "local", "locations.ts"));
+const { localSite } = await import(join(site, "data", "local", "site.ts"));
+const { localHome } = await import(join(site, "data", "local", "home.ts"));
 
 // ------------------------------------------------------------------ helpers
 
@@ -36,7 +39,8 @@ const key = () => (++n).toString(36).padStart(6, "0");
 const keyed = (arr) => (arr ?? []).map((x) => ({ _key: key(), ...x }));
 const postId = (slug) => `post-${createHash("sha1").update(slug).digest("hex").slice(0, 24)}`;
 
-const blockType = Schema.compile({ name: "alleviate", types: schemaTypes })
+const schema = Schema.compile({ name: "alleviate", types: schemaTypes });
+const blockType = schema
   .get("blogPost")
   .fields.find((f) => f.name === "intro").type;
 
@@ -74,6 +78,41 @@ function isoDate(s) {
 
 const figures = (list) => keyed((list ?? []).map((f) => ({ _type: "figure", src: f.src, alt: f.alt, width: f.width, height: f.height })));
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
+
+/** True when `t` is, or is built on, the schema type called `name`. */
+function isType(t, name) {
+  for (let x = t; x; x = x.type) if (x.name === name) return true;
+  return false;
+}
+
+/**
+ * The site's own content shape -> a Sanity document of schema type `t`,
+ * guided by the schema: a picture path becomes a `photo`, list items get the
+ * _key and _type Sanity needs, and fields the schema does not have (icons,
+ * positions: they stay in code) are left out.
+ */
+function toSanity(value, t) {
+  if (value === undefined || value === null) return undefined;
+  if (isType(t, "photo")) return typeof value === "string" ? { _type: "photo", url: value } : undefined;
+  if (t.jsonType === "array") {
+    const member = t.of[0];
+    return value.map((v) => {
+      const item = toSanity(v, member);
+      return member.jsonType === "object" ? { _key: key(), _type: member.name, ...item } : item;
+    });
+  }
+  if (t.jsonType === "object") {
+    const out = {};
+    for (const f of t.fields) {
+      const v = toSanity(value[f.name], f.type);
+      if (v !== undefined) out[f.name] = v;
+    }
+    return out;
+  }
+  return value;
+}
+
+const page = (type, content) => ({ _id: type, _type: type, ...toSanity(content, schema.get(type)) });
 
 // ------------------------------------------------------------------ documents
 
@@ -168,6 +207,9 @@ localLocations.forEach((l, i) => {
   );
 });
 
+docs.push(page("siteSettings", localSite));
+docs.push(page("homePage", localHome));
+
 writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 const count = (t) => docs.filter((d) => d._type === t).length;
-console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics.`);
+console.log(`Wrote ${docs.length} documents to ${out}: ${count("blogPost")} posts, ${count("doctor")} doctors, ${count("location")} clinics, the home page and the site settings.`);

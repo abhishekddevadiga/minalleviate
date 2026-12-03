@@ -1,16 +1,14 @@
 import Image from "next/image";
 import Stars from "@/components/ui/Stars";
 import LaneLink from "@/components/ui/LaneLink";
+import Rich from "@/components/ui/Rich";
 import { homeLanes } from "@/data/conversion";
+import { home } from "@/data/home";
 
-const stats = [
-  { num: "1,00,000+", label: "Patients Treated Successfully" },
-  { num: "5", label: "Clinics in Bangalore" },
-  { num: "100%", label: "Non-Surgical Focus" },
-];
+const { hero } = home;
 
-// Patient portraits cut from the "100,000+ patients" collage
-// (scripts/patient-avatars.mjs). x and size are % of the scatter box's width, y
+// Where the patient portraits sit (the pictures themselves are editable:
+// hero.patientPhotos, in Sanity or data/local/home.ts). x and size are % of the scatter box's width, y
 // is % of its height, so the whole arrangement scales with the column. Every
 // circle dodges the middle band where the trust line sits.
 //
@@ -18,16 +16,17 @@ const stats = [
 // bottom corners it left empty. Opacity tracks size on purpose - the big
 // foreground faces stay near-solid while the small outer ones sit back into the
 // cream, so eight faces read as depth rather than as clutter.
-const patientCircles = [
-  { src: "/images/patient-1.webp", x: 40, y: 1, size: 19, opacity: 0.85 },
-  { src: "/images/patient-2.webp", x: 1, y: 15, size: 26, opacity: 0.95 },
-  { src: "/images/patient-3.webp", x: 75, y: 24, size: 15, opacity: 0.7 },
-  { src: "/images/patient-4.webp", x: 14, y: 63, size: 22, opacity: 0.88 },
-  { src: "/images/patient-5.webp", x: 60, y: 69, size: 28, opacity: 0.95 },
-  { src: "/images/patient-6.webp", x: 79, y: 3, size: 13, opacity: 0.6 },
-  { src: "/images/patient-7.webp", x: 2, y: 88, size: 12, opacity: 0.6 },
-  { src: "/images/patient-8.webp", x: 42, y: 84, size: 14, opacity: 0.65 },
+const circleSpots = [
+  { x: 40, y: 1, size: 19, opacity: 0.85 },
+  { x: 1, y: 15, size: 26, opacity: 0.95 },
+  { x: 75, y: 24, size: 15, opacity: 0.7 },
+  { x: 14, y: 63, size: 22, opacity: 0.88 },
+  { x: 60, y: 69, size: 28, opacity: 0.95 },
+  { x: 79, y: 3, size: 13, opacity: 0.6 },
+  { x: 2, y: 88, size: 12, opacity: 0.6 },
+  { x: 42, y: 84, size: 14, opacity: 0.65 },
 ];
+const patientCircles = hero.patientPhotos.slice(0, circleSpots.length).map((src, i) => ({ src, ...circleSpots[i] }));
 
 // Deliberately not a `reveal-section`: that class starts a section at opacity:0
 // until JS adds `is-visible`, which would gate the above-the-fold paint on the
@@ -43,24 +42,21 @@ export default function Hero() {
         <div className="min-w-[320px] flex-1 basis-[460px]">
           <div className="inline-flex items-center gap-2 rounded-full border border-card-border bg-white px-[14px] py-[7px] text-[13px] font-semibold tracking-[.4px] text-teal">
             <span className="h-[7px] w-[7px] rounded-full bg-lime" />
-            PRECISION INTERVENTIONAL ORTHOPAEDICS
+            {hero.badge}
           </div>
 
           <h1 className="mt-[22px] font-sans text-[56px] font-normal leading-[1.06] tracking-[-.2px] max-[600px]:text-[38px]">
-            Where Pain Ends
-            <br />
-            and <span className="accent-word accent-swipe">Healing</span> Begins.
+            <Rich text={hero.title} accent="accent-word accent-swipe" />
           </h1>
 
           <p className="mt-[22px] max-w-[520px] text-[19px] leading-[1.6] text-body">
-            Experience world-class care in interventional pain management. We relieve chronic pain and
-            restore mobility - <strong className="font-bold text-azure">surgery-free.</strong>
+            <Rich text={hero.intro} bold="font-bold text-azure" />
           </p>
 
           <div className="mt-[26px] inline-flex items-center gap-3 rounded-[12px] border border-card-border bg-white px-4 py-[10px]">
             <Stars size={18} color="#3a8191" />
             <div className="text-[14px] text-body">
-              <strong className="font-bold text-azure">4.8/5</strong> · rated by 1000+ patients
+              <strong className="font-bold text-azure">{hero.ratingScore}</strong> · {hero.ratingText}
             </div>
           </div>
 
@@ -72,13 +68,13 @@ export default function Hero() {
               page={homeLanes.page}
               className="press rounded-[11px] bg-lime px-7 py-[15px] font-sans text-[16px] font-bold text-ink hover:bg-lime-hover"
             >
-              Book Your Consultation
+              {hero.primaryCta}
             </LaneLink>
             <a
               href="#conditions"
               className="press rounded-[11px] border-[1.5px] border-azure px-7 py-[15px] font-sans text-[16px] font-bold text-azure hover:bg-teal/[.12]"
             >
-              Explore Conditions We Treat
+              {hero.secondaryCta}
             </a>
           </div>
 
@@ -87,7 +83,7 @@ export default function Hero() {
               indents items 2 and 3, so it's dropped and the column runs flush
               left. */}
           <div className="mt-10 flex flex-wrap gap-9 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-6">
-            {stats.map((s, i) => (
+            {hero.stats.map((s, i) => (
               <div key={s.label} className="flex gap-9 max-[600px]:gap-0">
                 {i > 0 && <div className="w-px bg-card-border max-[600px]:hidden" />}
                 <div>
@@ -105,13 +101,11 @@ export default function Hero() {
         <div className="relative flex min-w-[300px] flex-1 basis-[380px] items-center">
           <div className="relative mx-auto aspect-[1/1.05] w-full max-w-[500px]">
             <p className="absolute inset-x-[6%] top-1/2 -translate-y-1/2 text-center font-display text-[clamp(22px,2.4vw,32px)] font-medium leading-[1.25] text-azure">
-              Trusted By
-              <br />
-              1,00,000+ Happy Patients
+              <Rich text={hero.trustLine} />
             </p>
             {patientCircles.map((c, i) => (
               <div
-                key={c.src}
+                key={i}
                 // apc-float is the existing bob keyframe (and is already covered
                 // by the reduced-motion block). Per-circle delay and duration so
                 // they drift out of sync instead of bobbing as one block.
