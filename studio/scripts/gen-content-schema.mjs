@@ -1,5 +1,5 @@
 // Writes schemaTypes/contentModules.generated.js: one Sanity document type per
-// content module listed in content-modules.json (data/aboutPage.ts, ...),
+// content module listed in content-modules.mjs (data/aboutPage.ts, ...),
 // its fields inferred from the values the module exports today.
 //
 // Run it after adding a module to content-modules.mjs, or after changing the
