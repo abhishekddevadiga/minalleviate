@@ -1,4 +1,4 @@
-import { treatmentCards } from "@/data/home";
+import { treatmentCards, home } from "@/data/home";
 import { PathIcon } from "@/components/icons";
 import { Photo } from "@/components/ui/Photo";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -8,9 +8,9 @@ export default function Treatments() {
     <section id="treatments" className="reveal-section bg-white py-[88px] max-[600px]:py-[58px]">
       <div className="mx-auto max-w-content px-6">
         <SectionHeading
-          eyebrow="Regenerative Treatments"
-          title="Discover the Future of Healing"
-          intro="Harness your body's own repair mechanisms to relieve pain, promote healing, and deliver lasting relief."
+          eyebrow={home.treatments.eyebrow}
+          title={home.treatments.title}
+          intro={home.treatments.intro}
           className="mb-[52px]"
         />
         <div

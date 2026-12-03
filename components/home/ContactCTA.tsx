@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { home } from "@/data/home";
 import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import LaneLink from "@/components/ui/LaneLink";
 import { homeLanes, whatsappHref } from "@/data/conversion";
@@ -8,10 +9,10 @@ export default function ContactCTA() {
     <section id="contact" className="reveal-section relative overflow-hidden bg-azure py-[84px] text-white max-[600px]:py-[58px]">
       <div className="relative mx-auto max-w-[1000px] px-6 text-center">
         <h2 className="text-[42px] font-light tracking-[-.2px] max-[600px]:text-[29px]">
-          Ready to Live Pain-Free?
+          {home.contact.title}
         </h2>
         <p className="mt-[14px] text-[18px] text-[#c9d8dc]">
-          Book a consultation at any of our five Bangalore clinics. Our specialists are ready to help.
+          {home.contact.intro}
         </p>
         {/* Final CTA block carries all three lanes (Playbook §2.2). */}
         <div className="mt-[30px] flex flex-wrap justify-center gap-[14px]">

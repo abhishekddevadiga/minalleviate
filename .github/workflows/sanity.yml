@@ -1,8 +1,11 @@
 # Sanity jobs, run by hand: Actions tab > "Sanity" > Run workflow.
 #
-#   import         copy the site's existing blog posts, doctors and clinics into
-#                  Sanity (studio/scripts/build-import.mjs). Safe to re-run:
-#                  documents are matched by slug and replaced, never doubled.
+#   both           deploy-studio, then import. Run this after a change that
+#                  makes more of the site editable.
+#   import         copy the site's existing content into Sanity
+#                  (studio/scripts/build-import.mjs). Only documents Sanity does
+#                  not have yet are added: anything already there, and every
+#                  edit made in the studio, is left alone. Safe to re-run.
 #                  Needs the repository secret SANITY_AUTH_TOKEN (an Editor token).
 #   deploy-studio  publish the editing studio at https://alleviate.sanity.studio.
 #                  Needs the repository secret SANITY_DEPLOY_TOKEN (a
@@ -18,8 +21,8 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [import, deploy-studio]
-        default: import
+        options: [both, import, deploy-studio]
+        default: both
 
 env:
   SANITY_STUDIO_PROJECT_ID: cp17rdst
@@ -43,19 +46,20 @@ jobs:
 
       - run: npm ci
 
-      - name: Import content
-        if: inputs.job == 'import'
-        env:
-          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
-        run: |
-          test -n "$SANITY_AUTH_TOKEN" || { echo "::error::Add the SANITY_AUTH_TOKEN repository secret first (an Editor token)."; exit 1; }
-          node scripts/build-import.mjs
-          npx sanity dataset import import.ndjson --dataset "$SANITY_STUDIO_DATASET" --replace
-
       - name: Deploy studio
-        if: inputs.job == 'deploy-studio'
+        if: inputs.job == 'deploy-studio' || inputs.job == 'both'
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
         run: |
           test -n "$SANITY_AUTH_TOKEN" || { echo "::error::Add the SANITY_DEPLOY_TOKEN repository secret first (a Deploy Studio token)."; exit 1; }
           npx sanity deploy --yes
+
+      - name: Import content
+        if: inputs.job == 'import' || inputs.job == 'both'
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: |
+          test -n "$SANITY_AUTH_TOKEN" || { echo "::error::Add the SANITY_AUTH_TOKEN repository secret first (an Editor token)."; exit 1; }
+          node scripts/build-import.mjs
+          # --missing: add what is new, never overwrite what editors changed.
+          npx sanity dataset import import.ndjson --dataset "$SANITY_STUDIO_DATASET" --missing

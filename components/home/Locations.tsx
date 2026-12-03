@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { locations, mapsHref, reviewHref } from "@/data/locations";
+import { home } from "@/data/home";
 import { PinIcon, StarIcon } from "@/components/icons";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -8,9 +9,9 @@ export default function Locations() {
     <section id="locations" className="reveal-section bg-cream py-[88px] max-[600px]:py-[58px]">
       <div className="mx-auto max-w-content px-6">
         <SectionHeading
-          eyebrow="Always Nearby"
-          title="5 Clinics Across Bangalore"
-          intro="Expert pain care close to home - choose the branch most convenient for you."
+          eyebrow={home.locations.eyebrow}
+          title={home.locations.title}
+          intro={home.locations.intro}
           className="mb-[50px]"
         />
         <div

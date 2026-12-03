@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { conditionCards } from "@/data/home";
+import { conditionCards, home } from "@/data/home";
 import { BodyIcon } from "@/components/icons";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -8,9 +8,9 @@ export default function Conditions() {
     <section id="conditions" className="reveal-section bg-white py-[88px] max-[600px]:py-[58px]">
       <div className="mx-auto max-w-content px-6">
         <SectionHeading
-          eyebrow="Conditions We Treat"
-          title="Where Does It Hurt?"
-          intro="Select your area of pain to see how we can help you find relief - without surgery."
+          eyebrow={home.conditions.eyebrow}
+          title={home.conditions.title}
+          intro={home.conditions.intro}
           className="mb-[50px]"
         />
         <div

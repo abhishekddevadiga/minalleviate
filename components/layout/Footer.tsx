@@ -8,7 +8,7 @@ import {
   YouTubeIcon, InstagramIcon, FacebookIcon, LinkedInIcon, XIcon,
 } from "@/components/icons";
 
-/** Keyed by the label in data/site.ts, so that list stays the single source. */
+/** Keyed by the label in the site settings (Sanity offers exactly these five). */
 const SOCIAL_ICONS: Record<string, (p: { size?: number }) => React.ReactElement> = {
   YouTube: YouTubeIcon,
   Instagram: InstagramIcon,
@@ -33,10 +33,7 @@ export default function Footer({
           <div className="mb-5">
             <Image src={logoWhite} alt="Alleviate Pain Clinic" sizes="140px" className="block h-[72px] w-auto" />
           </div>
-          <p className="max-w-[300px] text-[14.5px] leading-[1.7]">
-            Non-surgical pain management in Bangalore. We treat chronic pain and restore mobility using
-            modern, minimally invasive techniques.
-          </p>
+          <p className="max-w-[300px] text-[14.5px] leading-[1.7]">{site.footerBlurb}</p>
 
           {/* The old site's footer carried these; the rebuild's had no social
               links at all, so the clinic's channels were unreachable from the
@@ -44,6 +41,7 @@ export default function Footer({
           <div className="mt-6 flex flex-wrap gap-3">
             {socialLinks.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
+              if (!Icon) return null;
               return (
                 <a
                   key={s.label}

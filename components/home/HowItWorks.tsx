@@ -1,4 +1,4 @@
-import { steps } from "@/data/home";
+import { steps, home } from "@/data/home";
 import { PathIcon } from "@/components/icons";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -7,9 +7,9 @@ export default function HowItWorks() {
     <section id="how" className="reveal-section bg-cream py-[88px] max-[600px]:py-[58px]">
       <div className="mx-auto max-w-content px-6">
         <SectionHeading
-          eyebrow="Simple & Reassuring"
-          title="Your Journey to Pain-Free Living"
-          intro="Four clear steps - no confusion, no surprises, no surgery."
+          eyebrow={home.how.eyebrow}
+          title={home.how.title}
+          intro={home.how.intro}
           maxWidth={660}
           className="mb-[52px]"
         />

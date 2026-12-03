@@ -1,24 +1,36 @@
-// Global site content. In production these are natural CMS candidates.
+// Global site content. The editable part (phone, WhatsApp, footer, social
+// links) is managed in Sanity's "Site settings"; data/local/site.ts holds the
+// copy used when Sanity is not connected.
+
+import { withCms } from "@/lib/cms";
+import { localSite } from "@/data/local/site";
+// Written by scripts/sanity-pull.mjs at build time; `{}` when not connected.
+import cmsSite from "@/data/cms/site.json";
+
+const settings = withCms(localSite, cmsSite);
+
+/** "080-25256878" -> "tel:+918025256878". Dialled with +91 so the link works from outside India. */
+export function telHref(phone: string): string {
+  let d = phone.replace(/[^\d+]/g, "");
+  if (d.startsWith("+")) return `tel:${d}`;
+  if (d.startsWith("91") && d.length === 12) return `tel:+${d}`;
+  d = d.replace(/^0/, "");
+  return `tel:+91${d}`;
+}
 
 export const site = {
-  name: "Alleviate Pain Clinic",
-  /**
-   * The general enquiry line. Every CTA that is not tied to a branch reads it
-   * from here — the header, the sticky bar, the floating call button, the exit
-   * popup, the contact page and the booking form's failure message.
-   *
-   * The five branch numbers live in data/locations.ts and are NOT this: a
-   * location page and its clinic pages pass `location.phone` into the same
-   * components, so /whitefield and /whitefield/knee-pain-clinic keep answering
-   * on Whitefield's own line.
-   *
-   * Dialled as +91 80 for the href so the link works from outside India; the
-   * "080" form is what the clinic prints, so that is what the page shows.
-   */
-  phone: "080-25256878",
-  phoneHref: "tel:+918025256878",
+  name: settings.name,
+  /** The general enquiry line (see data/local/site.ts). Branch numbers are on the clinics. */
+  phone: settings.phone,
+  phoneHref: telHref(settings.phone),
+  whatsappNumber: settings.whatsappNumber.replace(/\D/g, ""),
+  footerBlurb: settings.footerBlurb,
   clinicList: ["Whitefield", "Indiranagar", "Jayanagar", "Sadashivanagar", "Dasarahalli"],
 };
+
+export const footerExplore = settings.footerExplore;
+export const footerConditions = settings.footerConditions;
+export const socialLinks = settings.socialLinks;
 
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
@@ -71,55 +83,4 @@ export const conditionNav: NavItem[] = [
   { label: "Doctors", href: "/our-team/" },
   { label: "Awards", href: "/awards/" },
   { label: "Blog", href: "/blog/" },
-];
-
-/**
- * The footer's "Explore" column — the old site's "Quick Links", which is what
- * people look for down here.
- *
- * "About Us" used to point at /#about, a band on the home page, so the footer
- * link and the header link of the same name went to two different places and
- * the real /about-us page was reachable only from the header dropdown. It now
- * points at the page. Testimonials and Media are listed for the same reason:
- * both are pages a visitor goes looking for by name, and neither had a footer
- * entry.
- */
-export const footerExplore = [
-  { label: "Conditions", href: "/conditions/" },
-  { label: "Treatments", href: "/treatment/" },
-  { label: "About Us", href: "/about-us/" },
-  { label: "Our Team", href: "/our-team/" },
-  { label: "Testimonials", href: "/testimonials/" },
-  { label: "Awards", href: "/awards/" },
-  { label: "Media", href: "/media/" },
-  { label: "Blog", href: "/blog/" },
-];
-
-export const footerConditions = [
-  { label: "Back & Spine", href: "/back-and-spine-pain/" },
-  { label: "Neck Pain", href: "/neck-pain/" },
-  { label: "Shoulder Pain", href: "/shoulder-pain/" },
-  { label: "Knee Pain", href: "/knee-pain/" },
-  { label: "Headaches", href: "/headaches/" },
-];
-
-/**
- * Social profiles, as the old site's footer listed them — the new footer had
- * none at all, so the clinic's channels were unreachable from the site.
- *
- * The YouTube handle is NOT the one the old site links to. Its
- * @alleviatepainmanagement2656 now returns 404: the channel was renamed and
- * every link to it on the old site was left pointing at a dead page. Verified
- * live at the handle below.
- *
- * These also feed the sameAs array in the organisation JSON-LD, which is how
- * search engines tie the site to the channels — so a dead handle there was
- * costing more than a broken click.
- */
-export const socialLinks = [
-  { label: "YouTube", href: "https://www.youtube.com/@alleviatepainclinic" },
-  { label: "Instagram", href: "https://www.instagram.com/alleviatepainclinic/" },
-  { label: "Facebook", href: "https://www.facebook.com/alleviatepainclinic" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/alleviate-pain-management-center/" },
-  { label: "X", href: "https://x.com/alleviateclinic" },
 ];

@@ -1,4 +1,5 @@
-import { trustCards } from "@/data/home";
+import { trustCards, home } from "@/data/home";
+import Rich from "@/components/ui/Rich";
 import { Photo } from "@/components/ui/Photo";
 
 export default function Trust() {
@@ -7,13 +8,13 @@ export default function Trust() {
       <div className="mx-auto max-w-content px-6">
         <div className="mx-auto mb-12 max-w-[640px] text-center">
           <div className="font-sans text-[13px] font-medium uppercase tracking-[2.5px] text-teal">
-            Why Choose Us
+            {home.trust.eyebrow}
           </div>
           <h2 className="mt-3 text-[44px] font-light leading-[1.05] tracking-[-.2px] text-azure max-[600px]:text-[29px]">
-            Why Patients <span className="font-display italic text-teal">Trust Us</span>
+            <Rich text={home.trust.title} accent="font-display italic text-teal" />
           </h2>
           <p className="mt-[14px] text-[16.5px] leading-[1.6] text-body">
-            Expert specialists, modern techniques, and care built entirely around avoiding surgery.
+            {home.trust.intro}
           </p>
         </div>
 

@@ -1,4 +1,6 @@
 import { doctors } from "@/data/doctors";
+import { home } from "@/data/home";
+import Rich from "@/components/ui/Rich";
 import { Photo } from "@/components/ui/Photo";
 import { ArrowUpRight } from "@/components/icons";
 import Carousel from "@/components/ui/Carousel";
@@ -10,17 +12,17 @@ export default function Team() {
         <div className="mb-12 flex flex-wrap items-start justify-between gap-8">
           <div className="max-w-[560px]">
             <h2 className="text-[44px] font-medium leading-[1.05] tracking-[-.4px] text-azure max-[600px]:text-[29px]">
-              Meet the <span className="font-display italic text-teal">Exceptional Team</span>
+              <Rich text={home.team.title} accent="font-display italic text-teal" />
             </h2>
             <p className="mt-4 text-[16.5px] leading-[1.6] text-body">
-              A highly experienced team of pain specialists with years of specialised, non-surgical expertise.
+              {home.team.intro}
             </p>
           </div>
           <a
             href="#contact"
             className="press whitespace-nowrap rounded-full bg-ink px-7 py-[14px] font-sans text-[15px] font-bold text-white hover:bg-black"
           >
-            Meet the Team
+            {home.team.cta}
           </a>
         </div>
 

@@ -2,6 +2,7 @@ import GoogleG from "@/components/landing-v2/GoogleG";
 import PatientVideos from "@/components/home/PatientVideos";
 import { homePatientVideos } from "@/data/homePatientVideos";
 import { locations } from "@/data/locations";
+import { home } from "@/data/home";
 import { homeReviews, type HomeReview } from "@/lib/homeTestimonials";
 import { frame, headGap, panelDark, sectionY, type } from "@/components/home/tokens";
 
@@ -104,10 +105,10 @@ export default function Testimonials() {
       <div className={`${frame} ${sectionY}`}>
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <h2 id="e-patients-title" className={`${type.h2} max-w-[640px] text-[#f7f5f0]`}>
-            Patients, in their own words.
+            {home.testimonials.title}
           </h2>
           <p className={`${type.lead} text-[#a9c0c6]`}>
-            Five-star Google reviews, shown whole and as written, and patients on video.
+            {home.testimonials.intro}
           </p>
         </div>
 
